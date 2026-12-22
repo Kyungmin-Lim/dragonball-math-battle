@@ -1856,6 +1856,11 @@ button:active {
     object-fit: contain;
     object-position: center center;
   }
+  .fx-callout,
+  .battle-1p .fx-callout {
+    top: auto;
+    bottom: 8%;
+  }
 }
 
 /* ==================== RESULT SCREEN ==================== */
@@ -2802,6 +2807,8 @@ button:active {
     if (typeof resetAllFx === 'function') resetAllFx();
     const cdWrap = document.getElementById('fx-countdown');
     if (cdWrap) cdWrap.classList.remove('show');
+    const cpuFill = document.getElementById('cpu-think-fill');
+    if (cpuFill) cpuFill.style.width = '0%';
   }
 
   function startBattle() {
@@ -2842,6 +2849,8 @@ button:active {
     document.getElementById('fighter-p2').className = 'fighter p2';
     document.getElementById('stun-p1').classList.remove('show');
     document.getElementById('stun-p2').classList.remove('show');
+    const cpuFillStart = document.getElementById('cpu-think-fill');
+    if (cpuFillStart) cpuFillStart.style.width = '0%';
 
     updateBattleHud();
     showScreen('screen-battle');
