@@ -783,8 +783,10 @@ button:active {
 .battle-1p .arena-ctrl {
   top: calc(env(safe-area-inset-top) + 8px);
   left: 8px;
+  right: 8px;
   transform: none;
   flex-direction: row;
+  justify-content: flex-end;
 }
 
 .ctrl-pill {
@@ -803,11 +805,11 @@ button:active {
 /* 1P Top HUD inside Arena */
 .cpu-hud {
   display: none;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: calc(env(safe-area-inset-top) + 2px) 4px 0 88px;
+  padding: calc(env(safe-area-inset-top) + 48px) 6px 0 6px;
   z-index: 12;
 }
 
@@ -817,11 +819,19 @@ button:active {
 
 .cpu-hud-card {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   background: rgba(255, 248, 231, 0.94);
   border: 2.5px solid var(--ink);
   border-radius: 12px;
   box-shadow: 0 3px 0 var(--ink);
   padding: 5px 8px;
+}
+
+.cpu-think-track.spacer {
+  visibility: hidden;
 }
 
 .cpu-think-track {
@@ -2098,6 +2108,7 @@ button:active {
             <span class="hud-hp-num" id="hud1p-p1-hp">100</span>
           </div>
           <div class="hp-track"><div class="hp-fill" id="bar1p-p1"></div></div>
+          <div class="cpu-think-track spacer"><div class="cpu-think-fill"></div></div>
         </div>
         <div class="cpu-hud-card">
           <div class="hud-top">
