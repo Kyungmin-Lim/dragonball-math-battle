@@ -2096,9 +2096,9 @@ button:active {
       color: '#38bdf8',
       dark: '#0369a1',
       skills: [
-        { name: '계왕권 러시!', kind: 'rush', min: 16, max: 21, color: '#ef4444', dark: '#991b1b' },
-        { name: '에네르기파!!', kind: 'beam', min: 19, max: 24, color: '#38bdf8', dark: '#0369a1' },
-        { name: '원기옥!!!', kind: 'spirit', ult: true, min: 28, max: 34, color: '#7dd3fc', dark: '#0284c7' }
+        { name: '계왕권 러시!', kind: 'rush', min: 16, max: 21, color: '#ef4444', dark: '#991b1b', atkImg: 'assets/goku_kaioken_atk.jpg', pos: 'center 22%' },
+        { name: '에네르기파!!', kind: 'beam', min: 19, max: 24, color: '#38bdf8', dark: '#0369a1', atkImg: 'assets/goku_atk.jpg', pos: 'center 22%' },
+        { name: '원기옥!!!', kind: 'spirit', ult: true, min: 28, max: 34, color: '#7dd3fc', dark: '#0284c7', atkImg: 'assets/goku_spirit_atk.jpg', pos: 'center 32%' }
       ]
     },
     {
@@ -2489,6 +2489,7 @@ button:active {
       hp: { 1: state.maxHp, 2: state.maxHp },
       combo: { 1: 0, 2: 0 },
       maxCombo: { 1: 0, 2: 0 },
+      skillTurn: { 1: 0, 2: 0 },
       hits: { 1: 0, 2: 0 },
       times: { 1: [], 2: [] },
       stunned: { 1: false, 2: false },
@@ -2621,10 +2622,14 @@ button:active {
 
       const attackerChar = player === 1 ? match.c1 : match.c2;
       const useUlt = match.combo[player] >= 2;
-      const pool = useUlt
-        ? [attackerChar.skills[2]]
-        : [attackerChar.skills[0], attackerChar.skills[1]];
-      const skill = pool[randInt(0, pool.length - 1)];
+      let skill;
+      if (useUlt) {
+        skill = attackerChar.skills[2];
+      } else {
+        const idx = match.skillTurn[player] % 2;
+        match.skillTurn[player] += 1;
+        skill = attackerChar.skills[idx];
+      }
       const dmg = randInt(skill.min, skill.max);
 
       match.hp[opp] = Math.max(0, match.hp[opp] - dmg);
@@ -2668,10 +2673,11 @@ button:active {
     const fxColor = skill.color || attackerChar.color;
     const fxDark = skill.dark || attackerChar.dark;
 
-    // 1) Action cut-in panel showing character's full attack pose!
+    // 1) Action cut-in panel showing the EXACT skill's attack pose!
     const cutin = document.getElementById('fx-cutin');
     const cutinImg = document.getElementById('fx-cutin-img');
-    cutinImg.src = attackerChar.atkImg || attackerChar.img;
+    cutinImg.src = skill.atkImg || attackerChar.atkImg || attackerChar.img;
+    cutinImg.style.objectPosition = skill.pos || 'center 22%';
     cutin.className = 'fx-cutin ' + dir + (skill.ult ? ' ult' : '');
     void cutin.offsetWidth;
     cutin.classList.add('show');
