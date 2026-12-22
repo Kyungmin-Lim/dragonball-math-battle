@@ -2003,6 +2003,15 @@ button:active {
             <button class="mini-btn" data-hp="300">300 (장기전)</button>
           </div>
         </div>
+        <div class="opt-group" id="cpu-lv-row" style="margin-top:8px; display:none;">
+          <span class="opt-label">CPU 실력</span>
+          <div class="mini-segs">
+            <button class="mini-btn" data-cpulv="relaxed">느긋</button>
+            <button class="mini-btn active" data-cpulv="normal">보통</button>
+            <button class="mini-btn" data-cpulv="fast">빠름</button>
+            <button class="mini-btn" data-cpulv="ssj">초사이어인</button>
+          </div>
+        </div>
       </div>
 
       <div class="versus-strip">
@@ -2337,6 +2346,10 @@ button:active {
       const v = parseInt(LS.get('dmb_max_hp', '100'), 10);
       return [100, 150, 200, 300].includes(v) ? v : 100;
     })(),
+    cpuLv: (() => {
+      const v = LS.get('dmb_cpu_lv', 'normal');
+      return ['relaxed', 'normal', 'fast', 'ssj'].includes(v) ? v : 'normal';
+    })(),
     sound: LS.get('dmb_sound', '1') === '1',
     bgm: LS.get('dmb_bgm', '1') === '1',
     p1Char: LS.get('dmb_p1_char', 'goku'),
@@ -2489,6 +2502,11 @@ button:active {
     document.querySelectorAll('[data-hp]').forEach(b => {
       b.classList.toggle('active', parseInt(b.dataset.hp, 10) === state.maxHp);
     });
+    const cpuLvRow = document.getElementById('cpu-lv-row');
+    if (cpuLvRow) cpuLvRow.style.display = state.mode === '1p' ? '' : 'none';
+    document.querySelectorAll('[data-cpulv]').forEach(b => {
+      b.classList.toggle('active', b.dataset.cpulv === state.cpuLv);
+    });
 
     const p1 = findChar(state.p1Char);
     const p2 = findChar(state.p2Char);
@@ -2579,6 +2597,15 @@ button:active {
       playSfx('tap');
       state.maxHp = parseInt(btn.dataset.hp, 10);
       LS.set('dmb_max_hp', state.maxHp);
+      renderLobby();
+    });
+  });
+
+  document.querySelectorAll('[data-cpulv]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('tap');
+      state.cpuLv = btn.dataset.cpulv;
+      LS.set('dmb_cpu_lv', state.cpuLv);
       renderLobby();
     });
   });
@@ -2837,8 +2864,14 @@ button:active {
     const fill = document.getElementById('cpu-think-fill');
     if (fill) fill.style.width = '0%';
     if (state.mode === '1p') {
-      const baseMs = state.diff === 'easy' ? 4200 : state.diff === 'hard' ? 3000 : 3500;
-      const delay = baseMs + randInt(-600, 1400);
+      const cpuMap = {
+        relaxed: [5000, 7000],
+        normal: [3200, 4800],
+        fast: [2000, 3200],
+        ssj: [1200, 2000]
+      };
+      const [minMs, maxMs] = cpuMap[state.cpuLv] || cpuMap.normal;
+      const delay = randInt(minMs, maxMs);
       const start = Date.now();
       cpuTickTimer = setInterval(() => {
         if (!match || match.locked || match.ended) return;
