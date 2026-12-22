@@ -2598,6 +2598,9 @@ button:active {
   let cpuTickTimer = null;
   let nextQTimer = null;
   let cdTimer = null;
+  let koTimer = null;
+  let resTimer = null;
+  let matchSeq = 0;
   let stunTimers = { 1: null, 2: null };
 
   function clearAllTimers() {
@@ -2605,8 +2608,11 @@ button:active {
     if (cpuTickTimer) { clearInterval(cpuTickTimer); cpuTickTimer = null; }
     if (nextQTimer) { clearTimeout(nextQTimer); nextQTimer = null; }
     if (cdTimer) { clearTimeout(cdTimer); cdTimer = null; }
+    if (koTimer) { clearTimeout(koTimer); koTimer = null; }
+    if (resTimer) { clearTimeout(resTimer); resTimer = null; }
     if (stunTimers[1]) { clearTimeout(stunTimers[1]); stunTimers[1] = null; }
     if (stunTimers[2]) { clearTimeout(stunTimers[2]); stunTimers[2] = null; }
+    if (typeof resetAllFx === 'function') resetAllFx();
     const cdWrap = document.getElementById('fx-countdown');
     if (cdWrap) cdWrap.classList.remove('show');
   }
@@ -2616,6 +2622,7 @@ button:active {
     const c1 = findChar(state.p1Char);
     const c2 = findChar(state.p2Char);
     match = {
+      id: ++matchSeq,
       maxHp: state.maxHp,
       hp: { 1: state.maxHp, 2: state.maxHp },
       combo: { 1: 0, 2: 0 },
@@ -2820,12 +2827,17 @@ button:active {
 
       if (match.hp[opp] <= 0) {
         match.ended = true;
+        const myMatchId = match.id;
         stopBgm();
-        setTimeout(() => {
+        koTimer = setTimeout(() => {
+          if (!match || match.id !== myMatchId) return;
           document.getElementById(`fighter-p${opp}`).classList.add('ko');
           playSfx('ko');
         }, 1050);
-        setTimeout(() => showResult(player), 2600);
+        resTimer = setTimeout(() => {
+          if (!match || match.id !== myMatchId) return;
+          showResult(player);
+        }, 2600);
       } else {
         nextQTimer = setTimeout(startCountdownThenQuestion, 1950);
       }
@@ -2873,6 +2885,11 @@ button:active {
   }
   function resetAllFx() {
     clearFxTimers();
+    const cutinImg = document.getElementById('fx-cutin-img');
+    if (cutinImg) {
+      cutinImg.onload = null;
+      cutinImg.style.visibility = '';
+    }
     const ids = ['fx-cutin', 'fx-callout', 'fx-flash', 'fx-beam', 'fx-drill', 'fx-laser', 'fx-orb', 'fx-spirit', 'fx-slash', 'fx-impact', 'fx-dmg'];
     ids.forEach(id => {
       const el = document.getElementById(id);
@@ -2888,6 +2905,7 @@ button:active {
 
   function fireAttackFx(attacker, defender, skill, dmg, attackerChar) {
     resetAllFx();
+    const myMatchId = match ? match.id : -1;
     const dir = attacker === 1 ? 'from-left' : 'from-right';
     const fxColor = skill.color || attackerChar.color;
     const fxDark = skill.dark || attackerChar.dark;
@@ -2897,7 +2915,7 @@ button:active {
     const cutinImg = document.getElementById('fx-cutin-img');
     const targetSrc = skill.atkImg || attackerChar.atkImg || attackerChar.img;
     const showCutinNow = () => {
-      if (!match) return;
+      if (!match || match.id !== myMatchId) return;
       cutinImg.style.objectPosition = skill.pos || 'center 22%';
       cutin.className = 'fx-cutin ' + dir + (skill.ult ? ' ult' : '');
       void cutin.offsetWidth;
@@ -2912,7 +2930,7 @@ button:active {
       if (!cached) { loader.src = targetSrc; imgCache[targetSrc] = loader; }
       cutinImg.style.visibility = 'hidden';
       cutinImg.onload = () => {
-        if (!match) return;
+        if (!match || match.id !== myMatchId) return;
         cutinImg.style.visibility = '';
         showCutinNow();
         cutinImg.onload = null;
@@ -2933,7 +2951,7 @@ button:active {
 
     // 2) Actual dash/beam strike across the arena right after cut-in flashes
     const t1 = setTimeout(() => {
-      if (!match) return;
+      if (!match || match.id !== myMatchId) return;
       const atkEl = document.getElementById(`fighter-p${attacker}`);
       const defEl = document.getElementById(`fighter-p${defender}`);
       const arena = document.getElementById('arena');
@@ -2976,7 +2994,7 @@ button:active {
 
       // 3) Punchy impact burst + hit SFX + knockback!
       const t2 = setTimeout(() => {
-        if (!match) return;
+        if (!match || match.id !== myMatchId) return;
         playSfx('hit');
         defEl.classList.add('hurt');
         arena.classList.add('shake');
