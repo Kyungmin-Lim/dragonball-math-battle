@@ -1620,6 +1620,64 @@ button:active {
   100% { opacity: 0; left: 50%; top: 78%; transform: translate(-50%, -50%) scale(1.85); }
 }
 
+/* Symmetrical Dragon Ball-style 3-2-1 countdown before every question */
+.fx-countdown {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 28;
+  background: rgba(15, 23, 42, 0.28);
+}
+.fx-countdown.show { display: flex; }
+
+.cd-num {
+  font-family: 'Black Han Sans', var(--font-display), sans-serif;
+  font-style: italic;
+  font-size: clamp(72px, 19vw, 118px);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fffde4 0%, #fde047 38%, #fb923c 72%, #dc2626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 4px #111827;
+  filter: drop-shadow(0 6px 0 #7f1d1d) drop-shadow(0 0 18px rgba(251, 146, 60, 0.95));
+  padding: 0 14px;
+  transform: scale(0.4);
+  opacity: 0;
+}
+.cd-num.pop { animation: cdPop 0.54s cubic-bezier(0.2, 1.35, 0.35, 1) forwards; }
+.cd-num.cd-top { display: none; }
+
+@media (max-width: 779px) {
+  .battle-2p .cd-num.cd-top {
+    display: block;
+    transform: rotate(180deg) scale(0.4);
+  }
+  .battle-2p .cd-num.cd-top.pop {
+    animation: cdPopFlip 0.54s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+  }
+}
+
+@keyframes cdPop {
+  0% { opacity: 0; transform: scale(1.7) skewX(-6deg); }
+  32% { opacity: 1; transform: scale(0.96) skewX(-6deg); }
+  75% { opacity: 1; transform: scale(1.04) skewX(-6deg); }
+  100% { opacity: 0; transform: scale(0.75) skewX(-6deg); }
+}
+@keyframes cdPopFlip {
+  0% { opacity: 0; transform: rotate(180deg) scale(1.7) skewX(-6deg); }
+  32% { opacity: 1; transform: rotate(180deg) scale(0.96) skewX(-6deg); }
+  75% { opacity: 1; transform: rotate(180deg) scale(1.04) skewX(-6deg); }
+  100% { opacity: 0; transform: rotate(180deg) scale(0.75) skewX(-6deg); }
+}
+
 /* Wide-screen side-by-side 2P layout (tablets & web view) */
 @media (min-width: 780px) {
   .battle-2p {
@@ -2051,6 +2109,10 @@ button:active {
         <div class="fx-impact" id="fx-impact"></div>
         <div class="fx-callout" id="fx-callout">에네르기파!</div>
         <div class="fx-dmg" id="fx-dmg">-22</div>
+        <div class="fx-countdown" id="fx-countdown">
+          <div class="cd-num cd-top" id="cd-top">3</div>
+          <div class="cd-num cd-bot" id="cd-bot">3</div>
+        </div>
       </div>
     </div>
 
@@ -2535,14 +2597,18 @@ button:active {
   let cpuTimer = null;
   let cpuTickTimer = null;
   let nextQTimer = null;
+  let cdTimer = null;
   let stunTimers = { 1: null, 2: null };
 
   function clearAllTimers() {
     if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
     if (cpuTickTimer) { clearInterval(cpuTickTimer); cpuTickTimer = null; }
     if (nextQTimer) { clearTimeout(nextQTimer); nextQTimer = null; }
+    if (cdTimer) { clearTimeout(cdTimer); cdTimer = null; }
     if (stunTimers[1]) { clearTimeout(stunTimers[1]); stunTimers[1] = null; }
     if (stunTimers[2]) { clearTimeout(stunTimers[2]); stunTimers[2] = null; }
+    const cdWrap = document.getElementById('fx-countdown');
+    if (cdWrap) cdWrap.classList.remove('show');
   }
 
   function startBattle() {
@@ -2586,7 +2652,7 @@ button:active {
     updateBattleHud();
     showScreen('screen-battle');
     startBgm();
-    nextQuestion();
+    startCountdownThenQuestion();
   }
 
   function updateBattleHud() {
@@ -2615,6 +2681,57 @@ button:active {
 
       document.getElementById(`fighter-p${p}`).classList.toggle('charged', match.combo[p] >= 2 && !match.ended);
     });
+  }
+
+  function startCountdownThenQuestion() {
+    if (!match || match.ended) return;
+    clearAllTimers();
+    match.locked = true;
+    match.stunned[1] = false;
+    match.stunned[2] = false;
+    document.getElementById('stun-p1').classList.remove('show');
+    document.getElementById('stun-p2').classList.remove('show');
+    document.getElementById('q-p1').textContent = '준비!';
+    document.getElementById('q-p2').textContent = '준비!';
+    [1, 2].forEach(p => {
+      document.querySelectorAll(`#choices-p${p} .ans-btn`).forEach(b => {
+        b.disabled = true;
+        b.className = 'ans-btn';
+        b.textContent = '•';
+      });
+    });
+    const fill = document.getElementById('cpu-think-fill');
+    if (fill) fill.style.width = '0%';
+
+    const cdWrap = document.getElementById('fx-countdown');
+    const cdTop = document.getElementById('cd-top');
+    const cdBot = document.getElementById('cd-bot');
+    const nums = ['3', '2', '1'];
+    let step = 0;
+
+    function tick() {
+      if (!match || match.ended) {
+        cdWrap.classList.remove('show');
+        return;
+      }
+      if (step >= nums.length) {
+        cdWrap.classList.remove('show');
+        nextQuestion();
+        return;
+      }
+      const n = nums[step++];
+      cdWrap.classList.add('show');
+      cdTop.textContent = n;
+      cdBot.textContent = n;
+      cdTop.classList.remove('pop');
+      cdBot.classList.remove('pop');
+      void cdBot.offsetWidth;
+      cdTop.classList.add('pop');
+      cdBot.classList.add('pop');
+      playSfx('tap');
+      cdTimer = setTimeout(tick, 580);
+    }
+    tick();
   }
 
   function nextQuestion() {
@@ -2710,7 +2827,7 @@ button:active {
         }, 540);
         setTimeout(() => showResult(player), 1650);
       } else {
-        nextQTimer = setTimeout(nextQuestion, 1420);
+        nextQTimer = setTimeout(startCountdownThenQuestion, 1180);
       }
     } else {
       playSfx('wrong');
