@@ -781,7 +781,7 @@ button:active {
 }
 
 .battle-1p .arena-ctrl {
-  top: calc(env(safe-area-inset-top) + 8px);
+  top: max(calc(env(safe-area-inset-top) + 14px), 32px);
   left: 8px;
   right: 8px;
   transform: none;
@@ -809,7 +809,7 @@ button:active {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: calc(env(safe-area-inset-top) + 48px) 6px 0 6px;
+  padding: max(calc(env(safe-area-inset-top) + 56px), 74px) 6px 0 6px;
   z-index: 12;
 }
 
