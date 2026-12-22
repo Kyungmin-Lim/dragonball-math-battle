@@ -1714,8 +1714,8 @@ button:active {
 
 /* Wide-screen side-by-side 2P layout (tablets & web view) */
 @media (min-width: 780px) {
-  .battle-2p {
-    display: grid !important;
+  #screen-battle.active.battle-2p {
+    display: grid;
     grid-template-columns: minmax(220px, 28%) 1fr minmax(220px, 28%);
     grid-template-rows: 1fr;
   }
