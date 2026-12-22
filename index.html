@@ -518,20 +518,13 @@ button:active {
   box-shadow: 0 3px 0 var(--ink);
 }
 
-/* Compact fit when 1P CPU level row is visible so lobby stays zero-scroll */
-#screen-select.is-1p .select-inner { gap: 5px; }
-#screen-select.is-1p .panel { padding: 5px 9px; }
-#screen-select.is-1p .seg-btn { min-height: 33px; font-size: 13px; padding: 3px 8px; }
-#screen-select.is-1p .opt-group { margin-top: 4px !important; }
-#screen-select.is-1p .mini-btn { min-height: 30px; font-size: 12px; padding: 2px 6px; }
-#screen-select.is-1p .slot-card { padding: 5px 7px; }
-#screen-select.is-1p .slot-thumb { width: 38px; height: 38px; }
-#screen-select.is-1p .roster-head { margin-bottom: 4px; font-size: 13px; }
-#screen-select.is-1p .char-card img { aspect-ratio: 1.62 / 1; }
-#screen-select.is-1p .char-card-name { padding: 2px 4px; font-size: 12px; }
-#screen-select.is-1p .skills-preview { margin-top: 4px; }
-#screen-select.is-1p .btn-start,
-#screen-select.is-1p .btn-sound { min-height: 44px; }
+/* Fixed-height options panel so fighter cards NEVER jump when switching 1P/2P */
+#screen-select .select-inner { gap: 6px; }
+#screen-select .panel { padding: 6px 10px; }
+#screen-select .seg-btn { min-height: 34px; font-size: 13.5px; padding: 3px 8px; }
+#screen-select .opt-group { margin-top: 5px !important; }
+#screen-select .mini-btn { min-height: 31px; font-size: 12px; padding: 2px 6px; }
+#cpu-lv-row.inactive { opacity: 0.32; pointer-events: none; filter: grayscale(0.5); }
 
 /* ==================== BATTLE SCREEN ==================== */
 #screen-battle {
@@ -2018,7 +2011,7 @@ button:active {
             <button class="mini-btn" data-hp="300">300 (장기전)</button>
           </div>
         </div>
-        <div class="opt-group" id="cpu-lv-row" style="margin-top:8px; display:none;">
+        <div class="opt-group" id="cpu-lv-row" style="margin-top:5px;">
           <span class="opt-label">CPU 실력</span>
           <div class="mini-segs">
             <button class="mini-btn" data-cpulv="relaxed">느긋</button>
@@ -2518,8 +2511,7 @@ button:active {
       b.classList.toggle('active', parseInt(b.dataset.hp, 10) === state.maxHp);
     });
     const cpuLvRow = document.getElementById('cpu-lv-row');
-    if (cpuLvRow) cpuLvRow.style.display = state.mode === '1p' ? '' : 'none';
-    document.getElementById('screen-select').classList.toggle('is-1p', state.mode === '1p');
+    if (cpuLvRow) cpuLvRow.classList.toggle('inactive', state.mode !== '1p');
     document.querySelectorAll('[data-cpulv]').forEach(b => {
       b.classList.toggle('active', b.dataset.cpulv === state.cpuLv);
     });
