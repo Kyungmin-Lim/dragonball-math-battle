@@ -112,7 +112,7 @@ button:active {
     url('assets/arena.jpg') center / cover no-repeat;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 20px);
+  padding: calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 8px);
 }
 
 .select-inner {
@@ -121,7 +121,7 @@ button:active {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 7px;
 }
 
 .hero-head {
@@ -134,8 +134,8 @@ button:active {
 .logo-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 7vw, 44px);
-  line-height: 1.02;
+  font-size: clamp(24px, 6.2vw, 40px);
+  line-height: 1.0;
   color: var(--gold);
   text-shadow:
     -2px -2px 0 var(--ink),
@@ -182,27 +182,27 @@ button:active {
   background: rgba(255, 248, 231, 0.96);
   border: 3px solid var(--ink);
   box-shadow: var(--shadow-md);
-  border-radius: 18px;
-  padding: 10px 12px;
+  border-radius: 16px;
+  padding: 7px 10px;
 }
 
 .seg-row {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .seg-btn {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 36px;
   background: #fff;
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--ink);
   font-family: var(--font-ui);
-  font-size: 15px;
-  padding: 6px 10px;
+  font-size: 13.5px;
+  padding: 4px 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -375,7 +375,7 @@ button:active {
 .char-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 @media (min-width: 620px) {
@@ -391,26 +391,26 @@ button:active {
   align-items: stretch;
   background: #fff;
   border: 3px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 0 4px 0 var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--ink);
   overflow: hidden;
   transition: transform 0.1s;
 }
 
 .char-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1.32 / 1;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 14%;
   display: block;
-  border-bottom: 2.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
 }
 
 .char-card-name {
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 12.5px;
   text-align: center;
-  padding: 5px 4px;
+  padding: 3px 4px;
   background: #fff;
   white-space: nowrap;
 }
@@ -449,12 +449,12 @@ button:active {
 .sel-badge.b2 { background: var(--p2); }
 
 .skills-preview {
-  margin-top: 8px;
+  margin-top: 5px;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   align-items: center;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .skills-preview-label {
@@ -465,8 +465,8 @@ button:active {
 
 .skill-chip {
   font-family: var(--font-ui);
-  font-size: 12px;
-  padding: 3px 8px;
+  font-size: 11px;
+  padding: 2px 7px;
   border-radius: 99px;
   border: 2px solid var(--ink);
   color: #fff;
@@ -480,14 +480,14 @@ button:active {
 
 .btn-start {
   flex: 1;
-  min-height: 56px;
+  min-height: 48px;
   background: linear-gradient(180deg, #ff7e29 0%, #ff4500 100%);
   color: #fff;
   border: 3.5px solid var(--ink);
-  border-radius: 18px;
-  box-shadow: var(--shadow-lg);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 23px;
   letter-spacing: 1px;
   text-shadow: 0 2px 0 var(--ink);
 }
@@ -498,13 +498,13 @@ button:active {
 }
 
 .btn-sound {
-  width: 56px;
-  min-height: 56px;
+  width: 48px;
+  min-height: 48px;
   background: var(--cream);
   border: 3.5px solid var(--ink);
-  border-radius: 18px;
-  box-shadow: var(--shadow-lg);
-  font-size: 22px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2734,7 +2734,7 @@ button:active {
   // Preload all 18 skill cut-in images immediately so attacks never show a stale previous image!
   const imgCache = {};
   function preloadAllCutins() {
-    CHARS.forEach(c => {
+    CHARACTERS.forEach(c => {
       const winImg = `assets/${c.id}_win.jpg`;
       const loseImg = `assets/${c.id}_lose.jpg`;
       [c.img, c.atkImg, winImg, loseImg, ...c.skills.map(s => s.atkImg)].forEach(url => {
