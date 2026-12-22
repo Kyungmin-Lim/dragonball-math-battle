@@ -3019,22 +3019,22 @@ button:active {
     if (state.mode === '1p') {
       const cpuMatrix = {
         easy: {
-          relaxed: [5800, 7600],
-          normal: [4000, 5400],
-          fast: [2800, 3800],
-          ssj: [1900, 2700]
+          relaxed: [4600, 6100],
+          normal: [3200, 4300],
+          fast: [2200, 3000],
+          ssj: [1500, 2200]
         },
         normal: {
-          relaxed: [8000, 10500],
-          normal: [5500, 7500],
-          fast: [3800, 5300],
-          ssj: [2700, 3800]
+          relaxed: [6400, 8400],
+          normal: [4400, 6000],
+          fast: [3000, 4200],
+          ssj: [2200, 3000]
         },
         hard: {
-          relaxed: [10000, 13000],
-          normal: [7000, 9500],
-          fast: [4800, 6600],
-          ssj: [3500, 4800]
+          relaxed: [8000, 10400],
+          normal: [5600, 7600],
+          fast: [3800, 5300],
+          ssj: [2800, 3800]
         }
       };
       const row = cpuMatrix[state.diff] || cpuMatrix.normal;
