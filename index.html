@@ -2865,10 +2865,10 @@ button:active {
     if (fill) fill.style.width = '0%';
     if (state.mode === '1p') {
       const cpuMap = {
-        relaxed: [5000, 7000],
-        normal: [3200, 4800],
-        fast: [2000, 3200],
-        ssj: [1200, 2000]
+        relaxed: [6500, 9000],
+        normal: [4500, 6200],
+        fast: [3000, 4400],
+        ssj: [2200, 3200]
       };
       const [minMs, maxMs] = cpuMap[state.cpuLv] || cpuMap.normal;
       const delay = randInt(minMs, maxMs);
