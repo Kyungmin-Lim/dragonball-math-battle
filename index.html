@@ -2918,7 +2918,9 @@ button:active {
 
       match.hp[opp] = Math.max(0, match.hp[opp] - dmg);
       fireAttackFx(player, opp, skill, dmg, attackerChar);
-      updateBattleHud();
+      // Update combo/charge right away, defer HP bar drop to exact impact moment!
+      document.getElementById(`fighter-p${player}`).classList.toggle('charged', match.combo[player] >= 2 && !match.ended);
+      document.getElementById(`fighter-p${opp}`).classList.remove('charged');
 
       if (match.hp[opp] <= 0) {
         match.ended = true;
@@ -3087,12 +3089,13 @@ button:active {
         if (skill.ult) target.classList.add('ult');
       }
 
-      // 3) Punchy impact burst + hit SFX + knockback!
+      // 3) Punchy impact burst + hit SFX + knockback + HP bar drop RIGHT on impact!
       const t2 = setTimeout(() => {
         if (!match || match.id !== myMatchId) return;
         playSfx('hit');
         defEl.classList.add('hurt');
         arena.classList.add('shake');
+        updateBattleHud();
 
         const impact = document.getElementById('fx-impact');
         impact.className = 'fx-impact ' + (defender === 1 ? 'left' : 'right');
