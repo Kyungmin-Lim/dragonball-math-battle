@@ -6,9 +6,9 @@
 <title>드래곤볼 연산배틀</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="드래곤볼 연산배틀">
-<meta name="theme-color" content="#1677ff">
+<meta name="theme-color" content="#101726">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,16 +112,18 @@ button:active {
     url('assets/arena.jpg') center / cover no-repeat;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 8px);
+  padding: max(calc(env(safe-area-inset-top) + 10px), 18px) 12px max(calc(env(safe-area-inset-bottom) + 12px), 16px);
 }
 
 .select-inner {
   width: 100%;
   max-width: 760px;
+  min-height: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  justify-content: center;
+  gap: 8px;
 }
 
 .hero-head {
