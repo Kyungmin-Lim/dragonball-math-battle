@@ -1805,6 +1805,17 @@ button:active {
   .fx-cutin img {
     object-position: center center;
   }
+  .battle-1p .fx-cutin,
+  .battle-1p .fx-cutin.ult {
+    left: 0;
+    right: 0;
+    height: clamp(340px, 84%, 560px);
+    background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+  }
+  .battle-1p .fx-cutin img {
+    object-fit: contain;
+    object-position: center center;
+  }
 }
 
 /* ==================== RESULT SCREEN ==================== */
