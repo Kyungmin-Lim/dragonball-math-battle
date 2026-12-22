@@ -2884,13 +2884,28 @@ button:active {
     const fill = document.getElementById('cpu-think-fill');
     if (fill) fill.style.width = '0%';
     if (state.mode === '1p') {
-      const cpuMap = {
-        relaxed: [8000, 10500],
-        normal: [5500, 7500],
-        fast: [3800, 5300],
-        ssj: [2700, 3800]
+      const cpuMatrix = {
+        easy: {
+          relaxed: [5800, 7600],
+          normal: [4000, 5400],
+          fast: [2800, 3800],
+          ssj: [1900, 2700]
+        },
+        normal: {
+          relaxed: [8000, 10500],
+          normal: [5500, 7500],
+          fast: [3800, 5300],
+          ssj: [2700, 3800]
+        },
+        hard: {
+          relaxed: [10000, 13000],
+          normal: [7000, 9500],
+          fast: [4800, 6600],
+          ssj: [3500, 4800]
+        }
       };
-      const [minMs, maxMs] = cpuMap[state.cpuLv] || cpuMap.normal;
+      const row = cpuMatrix[state.diff] || cpuMatrix.normal;
+      const [minMs, maxMs] = row[state.cpuLv] || row.normal;
       const delay = randInt(minMs, maxMs);
       const start = Date.now();
       cpuTickTimer = setInterval(() => {
