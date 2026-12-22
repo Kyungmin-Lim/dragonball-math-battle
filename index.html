@@ -1477,6 +1477,147 @@ button:active {
   100% { opacity: 0; transform: translateX(-50%) rotate(180deg) translateY(-48px) scale(0.95); }
 }
 
+/* Spiral drill beam (마관광살포) */
+.fx-drill {
+  position: absolute;
+  top: 50%;
+  height: 20px;
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #fff 0%, #fde047 50%, #f59e0b 100%);
+  box-shadow: 0 0 18px 6px rgba(250, 204, 21, 0.8);
+}
+.fx-drill::after {
+  content: '';
+  position: absolute;
+  inset: -14px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 16px,
+    rgba(192, 132, 252, 0.92) 16px,
+    rgba(250, 204, 21, 0.92) 22px,
+    transparent 22px,
+    transparent 34px
+  );
+  border-radius: 99px;
+}
+.fx-drill.from-left { left: 20%; right: 18%; transform-origin: left center; }
+.fx-drill.from-right { left: 18%; right: 20%; transform-origin: right center; }
+.fx-drill.fire { animation: beamFire 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Thin high-speed laser beam (데스 빔) */
+.fx-laser {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 8px 4px #f472b6, 0 0 22px 10px #db2777;
+}
+.fx-laser.from-left { left: 20%; right: 18%; transform-origin: left center; }
+.fx-laser.from-right { left: 18%; right: 20%; transform-origin: right center; }
+.fx-laser.fire { animation: laserShot 0.38s ease-out forwards; }
+@keyframes laserShot {
+  0% { opacity: 1; transform: translateY(-50%) scaleX(0.1) scaleY(1.8); }
+  25% { opacity: 1; transform: translateY(-50%) scaleX(1.05) scaleY(1); }
+  78% { opacity: 0.9; transform: translateY(-50%) scaleX(1) scaleY(0.8); }
+  100% { opacity: 0; transform: translateY(-50%) scaleX(1) scaleY(0.1); }
+}
+
+/* Giant growing spirit bomb (원기옥 / 골든 노바) */
+.fx-spirit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(circle at 38% 35%, #fff 0%, var(--beam-color, #7dd3fc) 45%, var(--beam-dark, #0284c7) 85%, transparent 100%);
+  box-shadow: 0 0 42px 18px var(--beam-color, #7dd3fc), inset 0 0 24px #fff;
+  z-index: 20;
+}
+.fx-spirit.from-left.fire { animation: spiritHurlRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.fx-spirit.from-right.fire { animation: spiritHurlLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes spiritHurlRight {
+  0% { opacity: 0.9; left: 22%; top: 18%; transform: translate(-50%, -50%) scale(0.25); }
+  40% { opacity: 1; left: 32%; top: 18%; transform: translate(-50%, -50%) scale(1.05); }
+  82% { opacity: 1; left: 78%; top: 52%; transform: translate(-50%, -50%) scale(1.22); }
+  100% { opacity: 0; left: 82%; top: 52%; transform: translate(-50%, -50%) scale(1.85); }
+}
+@keyframes spiritHurlLeft {
+  0% { opacity: 0.9; left: 78%; top: 18%; transform: translate(-50%, -50%) scale(0.25); }
+  40% { opacity: 1; left: 68%; top: 18%; transform: translate(-50%, -50%) scale(1.05); }
+  82% { opacity: 1; left: 22%; top: 52%; transform: translate(-50%, -50%) scale(1.22); }
+  100% { opacity: 0; left: 18%; top: 52%; transform: translate(-50%, -50%) scale(1.85); }
+}
+
+/* Cross double slash (파이널 호프) */
+.fx-slash.ult::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-bottom: 10px solid #fff;
+  border-left: 10px solid #fde047;
+  border-radius: 50%;
+  transform: rotate(90deg);
+}
+
+/* Vertical overrides for new FX in 2P portrait top-down mode */
+@media (max-width: 779px) {
+  .battle-2p .fx-drill,
+  .battle-2p .fx-laser {
+    left: 50%; right: auto;
+    width: 18px; height: auto;
+    transform: translateX(-50%) scaleY(0);
+  }
+  .battle-2p .fx-laser { width: 8px; }
+  .battle-2p .fx-drill::after {
+    inset: 0 -14px;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 16px,
+      rgba(192, 132, 252, 0.92) 16px,
+      rgba(250, 204, 21, 0.92) 22px,
+      transparent 22px,
+      transparent 34px
+    );
+  }
+  .battle-2p .fx-drill.from-left,
+  .battle-2p .fx-laser.from-left { top: 24%; bottom: 22%; transform-origin: center bottom; }
+  .battle-2p .fx-drill.from-right,
+  .battle-2p .fx-laser.from-right { top: 22%; bottom: 24%; transform-origin: center top; }
+  .battle-2p .fx-drill.fire { animation: beamFireVert 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .battle-2p .fx-laser.fire { animation: laserShotVert 0.38s ease-out forwards; }
+
+  .battle-2p .fx-spirit.from-left.fire { animation: spiritUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .battle-2p .fx-spirit.from-right.fire { animation: spiritDown 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+}
+@keyframes laserShotVert {
+  0% { opacity: 1; transform: translateX(-50%) scaleY(0.1) scaleX(1.8); }
+  25% { opacity: 1; transform: translateX(-50%) scaleY(1.05) scaleX(1); }
+  78% { opacity: 0.9; transform: translateX(-50%) scaleY(1) scaleX(0.8); }
+  100% { opacity: 0; transform: translateX(-50%) scaleY(1) scaleX(0.1); }
+}
+@keyframes spiritUp {
+  0% { opacity: 0.9; left: 50%; top: 76%; transform: translate(-50%, -50%) scale(0.25); }
+  40% { opacity: 1; left: 50%; top: 66%; transform: translate(-50%, -50%) scale(1.05); }
+  84% { opacity: 1; left: 50%; top: 24%; transform: translate(-50%, -50%) scale(1.22); }
+  100% { opacity: 0; left: 50%; top: 22%; transform: translate(-50%, -50%) scale(1.85); }
+}
+@keyframes spiritDown {
+  0% { opacity: 0.9; left: 50%; top: 24%; transform: translate(-50%, -50%) scale(0.25); }
+  40% { opacity: 1; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(1.05); }
+  84% { opacity: 1; left: 50%; top: 76%; transform: translate(-50%, -50%) scale(1.22); }
+  100% { opacity: 0; left: 50%; top: 78%; transform: translate(-50%, -50%) scale(1.85); }
+}
+
 /* Wide-screen side-by-side 2P layout (tablets & web view) */
 @media (min-width: 780px) {
   .battle-2p {
@@ -1846,7 +1987,10 @@ button:active {
         <div class="fx-flash" id="fx-flash"></div>
         <div class="fx-cutin" id="fx-cutin"><img id="fx-cutin-img" src="assets/goku_atk.jpg" alt="공격 액션"></div>
         <div class="fx-beam" id="fx-beam"></div>
+        <div class="fx-drill" id="fx-drill"></div>
+        <div class="fx-laser" id="fx-laser"></div>
         <div class="fx-orb" id="fx-orb"></div>
+        <div class="fx-spirit" id="fx-spirit"></div>
         <div class="fx-slash" id="fx-slash"></div>
         <div class="fx-impact" id="fx-impact"></div>
         <div class="fx-callout" id="fx-callout">에네르기파!</div>
@@ -1954,7 +2098,7 @@ button:active {
       skills: [
         { name: '계왕권 러시!', kind: 'rush', min: 16, max: 21, color: '#ef4444', dark: '#991b1b' },
         { name: '에네르기파!!', kind: 'beam', min: 19, max: 24, color: '#38bdf8', dark: '#0369a1' },
-        { name: '원기옥!!!', kind: 'orb', ult: true, min: 28, max: 34, color: '#7dd3fc', dark: '#0284c7' }
+        { name: '원기옥!!!', kind: 'spirit', ult: true, min: 28, max: 34, color: '#7dd3fc', dark: '#0284c7' }
       ]
     },
     {
@@ -1992,7 +2136,7 @@ button:active {
       dark: '#15803d',
       skills: [
         { name: '폭렬마파!', kind: 'orb', min: 17, max: 22, color: '#4ade80', dark: '#15803d' },
-        { name: '마관광살포!!', kind: 'beam', min: 21, max: 26, color: '#facc15', dark: '#7e22ce' },
+        { name: '마관광살포!!', kind: 'drill', min: 21, max: 26, color: '#facc15', dark: '#7e22ce' },
         { name: '마족 초스매시!!!', kind: 'rush', ult: true, min: 27, max: 32, color: '#34d399', dark: '#047857' }
       ]
     },
@@ -2017,9 +2161,9 @@ button:active {
       color: '#ec4899',
       dark: '#9d174d',
       skills: [
-        { name: '데스 빔!', kind: 'beam', min: 17, max: 22, color: '#f472b6', dark: '#be185d' },
+        { name: '데스 빔!', kind: 'laser', min: 17, max: 22, color: '#f472b6', dark: '#be185d' },
         { name: '데스 볼!!', kind: 'orb', min: 21, max: 26, color: '#e879f9', dark: '#6b21a8' },
-        { name: '골든 노바!!!', kind: 'orb', ult: true, min: 28, max: 34, color: '#facc15', dark: '#a16207' }
+        { name: '골든 노바!!!', kind: 'spirit', ult: true, min: 28, max: 34, color: '#facc15', dark: '#a16207' }
       ]
     }
   ];
@@ -2241,11 +2385,9 @@ button:active {
         if (state.picking === 1) {
           state.p1Char = c.id;
           LS.set('dmb_p1_char', c.id);
-          state.picking = 2;
         } else {
           state.p2Char = c.id;
           LS.set('dmb_p2_char', c.id);
-          state.picking = 1;
         }
         renderLobby();
       });
@@ -2566,14 +2708,21 @@ button:active {
       flash.classList.remove('show'); void flash.offsetWidth; flash.classList.add('show');
 
       const beam = document.getElementById('fx-beam');
+      const drill = document.getElementById('fx-drill');
+      const laser = document.getElementById('fx-laser');
       const orb = document.getElementById('fx-orb');
+      const spirit = document.getElementById('fx-spirit');
       const slash = document.getElementById('fx-slash');
       beam.className = 'fx-beam';
+      drill.className = 'fx-drill';
+      laser.className = 'fx-laser';
       orb.className = 'fx-orb';
+      spirit.className = 'fx-spirit';
       slash.className = 'fx-slash';
 
-      if (skill.kind === 'beam' || skill.kind === 'orb' || skill.kind === 'slash') {
-        const target = skill.kind === 'orb' ? orb : skill.kind === 'slash' ? slash : beam;
+      const fxMap = { beam, drill, laser, orb, spirit, slash };
+      const target = fxMap[skill.kind];
+      if (target) {
         target.style.setProperty('--beam-color', fxColor);
         target.style.setProperty('--beam-dark', fxDark);
         void target.offsetWidth;
