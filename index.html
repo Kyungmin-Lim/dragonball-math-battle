@@ -1057,7 +1057,7 @@ button:active {
 }
 
 .fx-cutin.show {
-  animation: cutinSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cutinSweep 2.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes cutinSweep {
@@ -1264,7 +1264,7 @@ button:active {
 }
 
 .fx-callout.show {
-  animation: calloutPop 1.35s ease-out forwards;
+  animation: calloutPop 2.1s ease-out forwards;
 }
 
 @keyframes calloutPop {
@@ -1403,7 +1403,7 @@ button:active {
     transform: none;
   }
   .battle-2p .fx-callout.from-right.show {
-    animation: calloutPopRot 1.35s ease-out forwards;
+    animation: calloutPopRot 2.1s ease-out forwards;
   }
   .battle-2p .fx-callout.from-left { top: 52%; }
   .battle-2p .fx-callout.from-right { top: 48%; }
@@ -2895,13 +2895,13 @@ button:active {
           if (!match || match.id !== myMatchId) return;
           document.getElementById(`fighter-p${opp}`).classList.add('ko');
           playSfx('ko');
-        }, 1050);
+        }, 1850);
         resTimer = setTimeout(() => {
           if (!match || match.id !== myMatchId) return;
           showResult(player);
-        }, 2600);
+        }, 3400);
       } else {
-        nextQTimer = setTimeout(startCountdownThenQuestion, 1950);
+        nextQTimer = setTimeout(startCountdownThenQuestion, 2750);
       }
     } else {
       playSfx('wrong');
@@ -3071,9 +3071,9 @@ button:active {
         dmgEl.className = 'fx-dmg ' + (defender === 1 ? 'left' : 'right');
         void dmgEl.offsetWidth;
         dmgEl.classList.add('show');
-      }, 260);
+      }, 340);
       fxTimers.push(t2);
-    }, 720);
+    }, 1250);
     fxTimers.push(t1);
   }
 
