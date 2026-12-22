@@ -574,6 +574,10 @@ button:active {
   display: none;
 }
 
+.battle-1p .player-zone.p1 .hud-row {
+  display: none;
+}
+
 .hud-row {
   display: flex;
   align-items: center;
@@ -1780,6 +1784,19 @@ button:active {
   }
   .battle-2p .ans-btn {
     min-height: 76px;
+  }
+  .battle-1p .cpu-hud {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .battle-1p .cpu-hud-card {
+    flex: 0 1 320px;
+  }
+  .battle-1p .choices-grid {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 10px;
   }
   .fx-cutin,
   .fx-cutin.ult {
