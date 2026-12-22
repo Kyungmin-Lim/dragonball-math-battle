@@ -2400,9 +2400,10 @@ button:active {
     } catch (e) {}
   }
 
-  function startBgm() {
+  function startBgm(fromStart = false) {
     if (!state.bgm || !state.sound) return;
     try {
+      if (fromStart) AUD.bgm.currentTime = 0;
       AUD.bgm.volume = 0.28;
       const p = AUD.bgm.play();
       if (p && p.catch) p.catch(() => {});
@@ -2720,7 +2721,7 @@ button:active {
 
     updateBattleHud();
     showScreen('screen-battle');
-    startBgm();
+    startBgm(true);
     startIntroThenCountdown();
   }
 
