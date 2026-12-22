@@ -558,14 +558,14 @@ button:active {
 
 .player-zone.p1 {
   border-top: 3.5px solid var(--ink);
-  padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+  padding-bottom: max(calc(env(safe-area-inset-bottom) + 12px), 20px);
   background: linear-gradient(180deg, #eef5ff 0%, #cfe2ff 100%);
 }
 
 .battle-2p .player-zone.p2 {
   transform: rotate(180deg);
   padding-top: 8px;
-  padding-bottom: calc(env(safe-area-inset-top) + 8px);
+  padding-bottom: max(calc(env(safe-area-inset-top) + 18px), 34px);
   border-bottom: none;
   border-top: 3.5px solid var(--ink);
 }
