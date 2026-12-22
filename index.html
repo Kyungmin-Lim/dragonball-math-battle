@@ -1652,7 +1652,20 @@ button:active {
   transform: scale(0.4);
   opacity: 0;
 }
+.cd-num.word {
+  font-size: clamp(46px, 12.5vw, 76px);
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+.cd-num.fight {
+  background: linear-gradient(180deg, #ffffff 0%, #fef08a 30%, #f97316 68%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 #450a0a) drop-shadow(0 0 26px rgba(239, 68, 68, 0.98));
+}
 .cd-num.pop { animation: cdPop 0.92s cubic-bezier(0.2, 1.35, 0.35, 1) forwards; }
+.cd-num.word.pop { animation: cdPop 1.18s cubic-bezier(0.2, 1.35, 0.35, 1) forwards; }
 .cd-num.cd-top { display: none; }
 
 @media (max-width: 779px) {
@@ -1662,6 +1675,9 @@ button:active {
   }
   .battle-2p .cd-num.cd-top.pop {
     animation: cdPopFlip 0.92s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+  }
+  .battle-2p .cd-num.cd-top.word.pop {
+    animation: cdPopFlip 1.18s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
   }
 }
 
@@ -2659,7 +2675,7 @@ button:active {
     updateBattleHud();
     showScreen('screen-battle');
     startBgm();
-    startCountdownThenQuestion();
+    startIntroThenCountdown();
   }
 
   function updateBattleHud() {
@@ -2687,6 +2703,52 @@ button:active {
       }
 
       document.getElementById(`fighter-p${p}`).classList.toggle('charged', match.combo[p] >= 2 && !match.ended);
+    });
+  }
+
+  function startIntroThenCountdown() {
+    if (!match || match.ended) return;
+    clearAllTimers();
+    const myMatchId = match.id;
+    match.locked = true;
+    document.getElementById('q-p1').textContent = '대결 시작!';
+    document.getElementById('q-p2').textContent = '대결 시작!';
+    [1, 2].forEach(p => {
+      document.querySelectorAll(`#choices-p${p} .ans-btn`).forEach(b => {
+        b.disabled = true;
+        b.className = 'ans-btn';
+        b.textContent = '•';
+      });
+    });
+
+    const cdWrap = document.getElementById('fx-countdown');
+    const cdTop = document.getElementById('cd-top');
+    const cdBot = document.getElementById('cd-bot');
+
+    function showWord(text, isFight, durationMs, nextFn) {
+      if (!match || match.id !== myMatchId || match.ended) {
+        cdWrap.classList.remove('show');
+        return;
+      }
+      cdWrap.classList.add('show');
+      cdTop.textContent = text;
+      cdBot.textContent = text;
+      cdTop.className = 'cd-num cd-top word' + (isFight ? ' fight' : '');
+      cdBot.className = 'cd-num cd-bot word' + (isFight ? ' fight' : '');
+      void cdBot.offsetWidth;
+      cdTop.classList.add('pop');
+      cdBot.classList.add('pop');
+      playSfx(isFight ? 'ult' : 'tap');
+      cdTimer = setTimeout(nextFn, durationMs);
+    }
+
+    showWord('READY...', false, 1320, () => {
+      showWord('FIGHT!', true, 1220, () => {
+        if (!match || match.id !== myMatchId || match.ended) return;
+        cdTop.className = 'cd-num cd-top';
+        cdBot.className = 'cd-num cd-bot';
+        startCountdownThenQuestion();
+      });
     });
   }
 
