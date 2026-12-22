@@ -1719,6 +1719,16 @@ button:active {
     grid-template-columns: minmax(220px, 28%) 1fr minmax(220px, 28%);
     grid-template-rows: 1fr;
   }
+  .battle-2p .player-zone {
+    justify-content: center;
+    gap: 14px;
+  }
+  .battle-2p .player-zone .hud-row {
+    order: 1;
+  }
+  .battle-2p .player-zone .choices-grid {
+    order: 2;
+  }
   .battle-2p .player-zone.p2 {
     transform: none !important;
     grid-column: 3;
@@ -1730,6 +1740,25 @@ button:active {
   .battle-2p .arena {
     grid-column: 2;
     grid-row: 1;
+    justify-content: center;
+    gap: 20px;
+    padding: calc(env(safe-area-inset-top) + 58px) 14px 24px;
+  }
+  .battle-2p .arena-ctrl {
+    top: calc(env(safe-area-inset-top) + 10px);
+    left: 10px;
+    right: 10px;
+    transform: none;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  .battle-2p .fighters-stage {
+    padding: 8px 10px;
+    gap: 16px;
+  }
+  .battle-2p .fighter,
+  .battle-1p .fighter {
+    width: clamp(132px, 16vw, 210px);
   }
   .battle-2p .player-zone.p1 {
     grid-column: 1;
@@ -1740,6 +1769,11 @@ button:active {
   }
   .battle-2p .q-banner.p2-q {
     display: none;
+  }
+  .battle-2p .q-banner.p1-q {
+    order: -1;
+    font-size: clamp(30px, 3.6vw, 46px);
+    padding: 8px 26px;
   }
   .battle-2p .choices-grid {
     gap: 10px;
@@ -2473,22 +2507,30 @@ button:active {
     }
 
     const distractors = new Set();
+    // Prevent last-digit guessing shortcut: always include 1-2 distractors sharing ans % 10
+    const sameLastPool = shuffle([ans + 10, ans - 10, ans + 20, ans - 20].filter(v => v > 0 && v !== ans));
+    const sameLastTarget = Math.random() < 0.55 ? 2 : 1;
+    for (const v of sameLastPool) {
+      if (distractors.size >= sameLastTarget) break;
+      distractors.add(v);
+    }
+
     const candidates = [];
     if (op === '×') {
       candidates.push(ans + a, ans - a, ans + b, ans - b, ans + 10, ans - 10, ans + 2, ans - 2);
     } else if (op === '÷') {
-      candidates.push(ans + 1, ans - 1, ans + 2, ans - 2, ans + 3, ans - 3, ans + 10);
+      candidates.push(ans + 1, ans - 1, ans + 2, ans - 2, ans + 3, ans - 3, ans + 10, ans + 20);
     } else {
       candidates.push(ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, ans + 3, ans - 3);
     }
     shuffle(candidates).forEach(v => {
       if (distractors.size < 3 && v !== ans && v > 0) distractors.add(v);
     });
-    let step = 1;
+    let step = 10;
     while (distractors.size < 3) {
       const v = ans + step;
       if (v !== ans && v > 0) distractors.add(v);
-      step++;
+      step += 10;
     }
     const choices = shuffle([ans, ...Array.from(distractors)]);
     return { text: `${a} ${op} ${b} = ?`, ans, choices };
