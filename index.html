@@ -2668,19 +2668,73 @@ button:active {
     }
   }
 
+  // Preload all 18 skill cut-in images immediately so attacks never show a stale previous image!
+  const imgCache = {};
+  function preloadAllCutins() {
+    CHARS.forEach(c => {
+      [c.img, c.atkImg, ...c.skills.map(s => s.atkImg)].forEach(url => {
+        if (!url || imgCache[url]) return;
+        const im = new Image();
+        im.src = url;
+        imgCache[url] = im;
+      });
+    });
+  }
+  preloadAllCutins();
+
+  let fxTimers = [];
+  function clearFxTimers() {
+    fxTimers.forEach(id => clearTimeout(id));
+    fxTimers = [];
+  }
+  function resetAllFx() {
+    clearFxTimers();
+    const ids = ['fx-cutin', 'fx-callout', 'fx-flash', 'fx-beam', 'fx-drill', 'fx-laser', 'fx-orb', 'fx-spirit', 'fx-slash', 'fx-impact', 'fx-dmg'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.className = id;
+    });
+    ['fighter-p1', 'fighter-p2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('attack', 'rush', 'hurt');
+    });
+    const arena = document.getElementById('arena');
+    if (arena) arena.classList.remove('shake');
+  }
+
   function fireAttackFx(attacker, defender, skill, dmg, attackerChar) {
+    resetAllFx();
     const dir = attacker === 1 ? 'from-left' : 'from-right';
     const fxColor = skill.color || attackerChar.color;
     const fxDark = skill.dark || attackerChar.dark;
 
-    // 1) Action cut-in panel showing the EXACT skill's attack pose!
+    // 1) Action cut-in panel showing ONLY the exact skill's attack pose (never stale previous image!)
     const cutin = document.getElementById('fx-cutin');
     const cutinImg = document.getElementById('fx-cutin-img');
-    cutinImg.src = skill.atkImg || attackerChar.atkImg || attackerChar.img;
-    cutinImg.style.objectPosition = skill.pos || 'center 22%';
-    cutin.className = 'fx-cutin ' + dir + (skill.ult ? ' ult' : '');
-    void cutin.offsetWidth;
-    cutin.classList.add('show');
+    const targetSrc = skill.atkImg || attackerChar.atkImg || attackerChar.img;
+    const showCutinNow = () => {
+      if (!match) return;
+      cutinImg.style.objectPosition = skill.pos || 'center 22%';
+      cutin.className = 'fx-cutin ' + dir + (skill.ult ? ' ult' : '');
+      void cutin.offsetWidth;
+      cutin.classList.add('show');
+    };
+    const cached = imgCache[targetSrc];
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      cutinImg.src = targetSrc;
+      showCutinNow();
+    } else {
+      const loader = cached || new Image();
+      if (!cached) { loader.src = targetSrc; imgCache[targetSrc] = loader; }
+      cutinImg.style.visibility = 'hidden';
+      cutinImg.onload = () => {
+        if (!match) return;
+        cutinImg.style.visibility = '';
+        showCutinNow();
+        cutinImg.onload = null;
+      };
+      cutinImg.src = targetSrc;
+    }
 
     const callout = document.getElementById('fx-callout');
     callout.textContent = `${attackerChar.name}! ${skill.name}`;
@@ -2694,7 +2748,7 @@ button:active {
     else playSfx('beam');
 
     // 2) Actual dash/beam strike across the arena right after cut-in flashes
-    setTimeout(() => {
+    const t1 = setTimeout(() => {
       if (!match) return;
       const atkEl = document.getElementById(`fighter-p${attacker}`);
       const defEl = document.getElementById(`fighter-p${defender}`);
@@ -2737,7 +2791,7 @@ button:active {
       }
 
       // 3) Punchy impact burst + hit SFX + knockback!
-      setTimeout(() => {
+      const t2 = setTimeout(() => {
         if (!match) return;
         playSfx('hit');
         defEl.classList.add('hurt');
@@ -2754,7 +2808,9 @@ button:active {
         void dmgEl.offsetWidth;
         dmgEl.classList.add('show');
       }, 160);
+      fxTimers.push(t2);
     }, 340);
+    fxTimers.push(t1);
   }
 
   document.querySelectorAll('.ans-btn').forEach(btn => {
