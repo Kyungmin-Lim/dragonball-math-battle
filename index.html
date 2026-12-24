@@ -3804,8 +3804,8 @@ button:active {
       const k = randInt(2, maxK);
       const prod = cand * k;
       if (prod > maxA || prod < 10) continue;
-      // keep the dividend tidy: whole, tenths, or quarter steps only
-      if (prod % 10 !== 0 && prod % 25 !== 0) continue;
+      // keep the dividend tidy: whole number or one decimal place only
+      if (prod % 10 !== 0) continue;
       aH = prod; dH = cand; ans = k; found = true; break;
     }
     if (!found) { aH = 300; dH = 50; ans = 6; } // 3 ÷ 0.5 = 6
