@@ -2088,6 +2088,580 @@ button:active {
   background: var(--orange);
   color: #fff;
 }
+
+/* ==================== STORY MODE ==================== */
+.seg-btn.story-entry {
+  flex-basis: 100%;
+  background: linear-gradient(180deg, #ffe27a 0%, #ffbe1a 100%);
+  font-size: 14.5px;
+  min-height: 38px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* Story stage select screen */
+#screen-story {
+  background-image: linear-gradient(180deg, rgba(16, 40, 88, 0.62) 0%, rgba(14, 20, 38, 0.88) 100%), url('assets/arena.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: max(calc(env(safe-area-inset-top) + 10px), 16px) 12px max(calc(env(safe-area-inset-bottom) + 14px), 18px);
+  z-index: 20;
+}
+.story-inner {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.story-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.story-back, .story-lobby-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.story-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6vw, 34px);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink), 0 4px 0 var(--ink);
+  white-space: nowrap;
+}
+.story-progress {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.story-sub {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: #e2ecff;
+  line-height: 1.4;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  padding: 0 2px;
+}
+.story-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+@media (min-width: 700px) {
+  .story-list { grid-template-columns: 1fr 1fr; }
+  .story-list .story-card:last-child { grid-column: 1 / -1; }
+}
+.story-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+  overflow: hidden;
+  min-height: 94px;
+  transition: transform 0.08s;
+}
+.story-card:active { transform: translateY(3px); }
+.story-card.current {
+  border-color: var(--gold);
+  background: #fffbe6;
+  box-shadow: 0 0 0 3px var(--gold), var(--shadow-md);
+}
+.story-thumb {
+  position: relative;
+  width: 104px;
+  min-height: 74px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  flex-shrink: 0;
+  background: #1e293b;
+}
+.story-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.story-no {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: #fff;
+  background: rgba(20, 24, 36, 0.84);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 1px 5px;
+  letter-spacing: 0.4px;
+}
+.story-state-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.story-state-badge.lock { background: #334155; color: #e2e8f0; }
+.story-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.story-enemy-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.story-enemy-face {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  object-fit: cover;
+  object-position: center 15%;
+  flex-shrink: 0;
+  background: #dbeafe;
+}
+.story-enemy-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.story-place {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.story-line {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.story-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+}
+.story-stars { color: #d97706; letter-spacing: 1px; }
+.story-stars .off { color: #cbd5e1; }
+.story-hp {
+  background: #fee2e2;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 0 6px;
+  color: #991b1b;
+}
+.story-go {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  background: var(--orange);
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.story-card.locked {
+  filter: grayscale(0.75) brightness(0.82);
+  opacity: 0.86;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.story-card.locked .story-go { display: none; }
+.story-card.cleared .story-go { background: var(--green); }
+.story-card.locked .story-thumb::after {
+  content: '🔒';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: rgba(15, 23, 42, 0.45);
+}
+.story-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.story-reset-btn {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: #cbd5e1;
+  text-decoration: underline;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  min-height: 44px;
+}
+.story-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 26px);
+  transform: translate(-50%, 16px);
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 70;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.story-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Story battle styles */
+.battle-story .arena {
+  background: var(--story-bg, url('assets/arena.jpg')) center bottom / cover no-repeat;
+}
+.story-chip {
+  display: none;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  background: rgba(20, 24, 36, 0.82);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 3px 10px;
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 58%;
+}
+.battle-story .story-chip { display: flex; }
+
+/* Speech bubbles during story battle (above fighters, non-blocking) */
+.speech-bubble {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 24;
+  width: max-content;
+  max-width: min(48vw, 250px);
+  padding: 6px 10px;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--ink);
+  font-family: var(--font-ui);
+  font-size: clamp(11.5px, 3vw, 15px);
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: center;
+  word-break: keep-all;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px) scale(0.6);
+  transition: opacity 0.16s, transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+  will-change: opacity, transform;
+}
+.speech-bubble.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.speech-bubble.p1 { border-color: var(--p1); }
+.speech-bubble.p2 { border-color: var(--p2); }
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  margin-left: -5px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+.speech-bubble.p1::after { border-right-color: var(--p1); border-bottom-color: var(--p1); }
+.speech-bubble.p2::after { border-right-color: var(--p2); border-bottom-color: var(--p2); }
+
+/* Story dialogue overlay (intro) & ending screen */
+.story-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 16px);
+  background-image: linear-gradient(180deg, rgba(8, 13, 26, 0.78) 0%, rgba(8, 13, 26, 0.62) 45%, rgba(8, 13, 26, 0.92) 100%), var(--ov-bg, url('assets/arena.jpg'));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  overflow: hidden;
+}
+.story-overlay.show { display: flex; }
+.story-ov-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.story-ov-stage {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 4vw, 21px);
+  color: #fff;
+  text-shadow: -1.5px -1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px 1.5px 0 var(--ink), 0 3px 0 var(--ink);
+  line-height: 1.2;
+  min-width: 0;
+}
+.story-skip {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  min-height: 38px;
+  padding: 0 12px;
+  background: rgba(255, 248, 231, 0.94);
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  box-shadow: 0 2px 0 var(--ink);
+  flex-shrink: 0;
+}
+.ov-fighters {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+.ov-fighter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 44%;
+  min-width: 0;
+  transition: transform 0.2s, opacity 0.2s, filter 0.2s;
+  opacity: 0.72;
+  filter: saturate(0.7);
+}
+.ov-fighter img {
+  width: 100%;
+  max-width: clamp(110px, 30vw, 190px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  background: #1e293b;
+  display: block;
+}
+.ov-fighter.p2 img { transform: scaleX(-1); }
+.ov-fighter.talking {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-4px) scale(1.04);
+}
+.ov-fighter.talking img {
+  box-shadow: 0 0 0 3px var(--gold), 0 5px 0 var(--ink), 0 0 26px rgba(255, 190, 26, 0.75);
+}
+.ov-fighter.p1.talking img { border-color: var(--p1); }
+.ov-fighter.p2.talking img { border-color: var(--p2); }
+.ov-name {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 3.8vw, 19px);
+  color: #fff;
+  text-shadow: -1.5px -1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px 1.5px 0 var(--ink);
+  white-space: nowrap;
+}
+.ov-vs {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5vw, 30px);
+  color: var(--gold);
+  text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink), 0 4px 0 var(--ink);
+  flex-shrink: 0;
+}
+.ov-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ov-bubble {
+  width: 100%;
+  max-width: 560px;
+  background: var(--cream);
+  border: 3.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 12px 14px 12px;
+  font-family: var(--font-ui);
+  font-size: clamp(15px, 4.1vw, 20px);
+  line-height: 1.38;
+  color: var(--ink);
+  word-break: keep-all;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: ovBubblePop 0.18s ease-out;
+}
+.ov-bubble.h { border-color: var(--p1); }
+.ov-bubble.e { border-color: var(--p2); }
+@keyframes ovBubblePop {
+  0% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.ov-speaker {
+  font-family: var(--font-display);
+  font-size: clamp(12.5px, 3.4vw, 15px);
+  letter-spacing: 0.5px;
+  color: #fff;
+  padding: 1px 10px;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  align-self: center;
+  margin-top: -24px;
+  margin-bottom: 2px;
+  background: var(--p2);
+}
+.ov-bubble.h .ov-speaker { background: var(--p1); }
+.ov-hint {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 0 var(--ink);
+  animation: hintBlink 1.1s infinite alternate;
+}
+@keyframes hintBlink { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* Story ending screen */
+#screen-story-end {
+  z-index: 30;
+  background-image: linear-gradient(180deg, rgba(8, 13, 26, 0.68) 0%, rgba(8, 13, 26, 0.9) 100%), var(--ov-bg, url('assets/arena.jpg'));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 16px);
+  overflow-y: auto;
+}
+.story-end-inner {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.se-view { display: none; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.se-view.show { display: flex; }
+#se-view-dlg { cursor: pointer; }
+.se-sum-card {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 8px 0 var(--ink);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.se-sum-card .ko-banner { font-size: clamp(32px, 9vw, 42px); }
+.se-kicker {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: #475569;
+}
+.se-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(21px, 5.6vw, 27px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.se-unlock {
+  background: #fff3b0;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.se-unlock strong { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.se-unlock.allclear { background: linear-gradient(180deg, #ffe27a, #ffbe1a); }
+
+@media (min-width: 780px) {
+  .battle-story .fighter { width: clamp(120px, 15vw, 190px); }
+}
 </style>
 </head>
 <body>
@@ -2114,6 +2688,7 @@ button:active {
         <div class="seg-row">
           <button class="seg-btn mode-p2 active" data-mode="2p" id="btn-mode-2p">⚔️ 2인 마주보기 대결</button>
           <button class="seg-btn" data-mode="1p" id="btn-mode-1p">🤖 1인 vs CPU 연습</button>
+          <button class="seg-btn story-entry" id="btn-story-entry" type="button">📖 스토리 모드 · 다섯 강적과 차례로 대결!</button>
         </div>
         <div class="sub-options">
           <div class="opt-group">
@@ -2216,6 +2791,7 @@ button:active {
     <!-- Center Battle Arena -->
     <div class="arena" id="arena">
       <div class="arena-ctrl">
+        <span class="story-chip" id="story-chip">STAGE 1</span>
         <button class="ctrl-pill" id="btn-exit-battle" type="button" aria-label="나가기">↩</button>
         <button class="ctrl-pill" id="btn-sound-battle" type="button" aria-label="효과음">🔊</button>
         <button class="ctrl-pill" id="btn-bgm-battle" type="button" aria-label="배경음악">🎵</button>
@@ -2279,6 +2855,9 @@ button:active {
           <div class="cd-num cd-bot" id="cd-bot">3</div>
         </div>
       </div>
+      <!-- Story speech bubbles (positioned above fighters by JS) -->
+      <div class="speech-bubble p1" id="bubble-p1"></div>
+      <div class="speech-bubble p2" id="bubble-p2"></div>
     </div>
 
     <!-- P1 Zone (bottom) -->
@@ -2341,10 +2920,130 @@ button:active {
     </div>
   </section>
 
+  <!-- ========== SCREEN: STORY STAGE SELECT ========== -->
+  <section id="screen-story" class="screen">
+    <div class="story-inner">
+      <div class="story-head">
+        <button class="story-back" id="btn-story-back" type="button">← 로비</button>
+        <h2 class="story-title">스토리 모드</h2>
+        <span class="story-progress" id="story-progress">0 / 5 클리어</span>
+      </div>
+      <p class="story-sub">어린 손오공부터 시작해 다섯 강적을 차례로 물리쳐라! 적을 쓰러뜨려야 다음 스테이지가 열리고, 이미 이긴 스테이지는 언제든 다시 도전할 수 있다.</p>
+      <div class="story-list" id="story-list"></div>
+      <div class="story-foot">
+        <button class="story-reset-btn" id="btn-story-reset" type="button">스토리 진행 초기화</button>
+        <button class="story-lobby-btn" id="btn-story-lobby" type="button">🏠 로비로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCREEN: STORY ENDING ========== -->
+  <section id="screen-story-end" class="screen">
+    <div class="story-end-inner">
+      <!-- ending dialogue view -->
+      <div class="se-view" id="se-view-dlg">
+        <div class="story-ov-head">
+          <span class="story-ov-stage" id="se-stage-label">STAGE 1 클리어!</span>
+          <button class="story-skip" id="se-skip" type="button">건너뛰기 ▶</button>
+        </div>
+        <div class="ov-fighters">
+          <div class="ov-fighter p1" id="se-hero">
+            <img id="se-hero-img" src="assets/kid_goku_win.jpg" alt="손오공">
+            <span class="ov-name" id="se-hero-name">어린 손오공</span>
+          </div>
+          <div class="ov-vs">VS</div>
+          <div class="ov-fighter p2" id="se-enemy">
+            <img id="se-enemy-img" src="assets/tien_lose.jpg" alt="천진반">
+            <span class="ov-name" id="se-enemy-name">천진반</span>
+          </div>
+        </div>
+        <div class="ov-bubble-wrap">
+          <div class="ov-bubble" id="se-bubble"><span class="ov-speaker" id="se-speaker">손오공</span><span id="se-text"></span></div>
+          <div class="ov-hint">화면을 눌러 계속 ▸</div>
+        </div>
+      </div>
+
+      <!-- ending summary view -->
+      <div class="se-view" id="se-view-sum">
+        <div class="se-sum-card" id="se-sum-card">
+          <div class="ko-banner" id="se-sum-banner">K.O.!</div>
+          <div class="se-kicker" id="se-sum-kicker">STAGE 1 클리어!</div>
+          <h3 class="se-title" id="se-sum-title">천진반을 물리쳤다!</h3>
+          <div class="result-duel">
+            <div class="result-cut win" id="se-cut-win">
+              <img id="se-win-img" src="assets/kid_goku_win.jpg" alt="승자">
+              <div class="result-cut-badge" id="se-win-badge">🏆 승리!</div>
+            </div>
+            <div class="result-cut lose" id="se-cut-lose">
+              <img id="se-lose-img" src="assets/tien_lose.jpg" alt="패자">
+              <div class="result-cut-badge" id="se-lose-badge">😭 패배</div>
+            </div>
+          </div>
+          <div class="se-unlock" id="se-unlock"></div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="se-hits">5회</div>
+              <div class="stat-lbl">맞힌 문제</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="se-combo">3연타</div>
+              <div class="stat-lbl">최대 콤보</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="se-speed">1.8초</div>
+              <div class="stat-lbl">평균 속도</div>
+            </div>
+          </div>
+          <div class="result-btns">
+            <button class="btn-rematch" id="btn-se-next" type="button">▶ 다음 스테이지</button>
+            <button class="btn-back-select" id="btn-se-retry" type="button">🔄 다시 도전</button>
+            <button class="btn-back-select" id="btn-se-list" type="button">📖 스테이지 목록</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STORY INTRO DIALOGUE OVERLAY ========== -->
+  <div class="story-overlay" id="story-intro">
+    <div class="story-ov-head">
+      <span class="story-ov-stage" id="si-stage">STAGE 1</span>
+      <button class="story-skip" id="si-skip" type="button">건너뛰기 ▶</button>
+    </div>
+    <div class="ov-fighters">
+      <div class="ov-fighter p1" id="si-hero">
+        <img id="si-hero-img" src="assets/kid_goku.jpg" alt="손오공">
+        <span class="ov-name" id="si-hero-name">어린 손오공</span>
+      </div>
+      <div class="ov-vs">VS</div>
+      <div class="ov-fighter p2" id="si-enemy">
+        <img id="si-enemy-img" src="assets/tien.jpg" alt="천진반">
+        <span class="ov-name" id="si-enemy-name">천진반</span>
+      </div>
+    </div>
+    <div class="ov-bubble-wrap">
+      <div class="ov-bubble" id="si-bubble"><span class="ov-speaker" id="si-speaker">천진반</span><span id="si-text"></span></div>
+      <div class="ov-hint">화면을 눌러 계속 ▸</div>
+    </div>
+  </div>
+
+  <!-- Story progress reset modal -->
+  <div class="modal-bg" id="story-reset-modal">
+    <div class="modal-box">
+      <p>스토리 진행 상황을<br>모두 초기화할까요?<br><small style="font-size:12px;color:#64748b;">클리어 기록과 해금된 스테이지가 초기화됩니다.</small></p>
+      <div class="modal-btns">
+        <button type="button" id="story-reset-cancel">취소</button>
+        <button type="button" id="story-reset-ok" class="danger">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-toast" id="story-toast"></div>
+
   <!-- Exit modal -->
   <div class="modal-bg" id="exit-modal">
     <div class="modal-box">
-      <p>대결을 멈추고<br>캐릭터 선택으로 돌아갈까요?</p>
+      <p id="exit-modal-msg">대결을 멈추고<br>캐릭터 선택으로 돌아갈까요?</p>
       <div class="modal-btns">
         <button type="button" id="modal-cancel">계속 싸우기</button>
         <button type="button" id="modal-ok" class="danger">나가기</button>
@@ -2460,6 +3159,251 @@ button:active {
     }
   ];
 
+  // ==================== STORY MODE DATA ====================
+  // Story-only fighters (kid Goku, Tien, Raditz). The lobby roster (CHARACTERS) stays the same 6 fighters.
+  const STORY_CHARS = {
+    kid_goku: {
+      id: 'kid_goku',
+      name: '어린 손오공',
+      img: 'assets/kid_goku.jpg',
+      atkImg: 'assets/kid_goku_atk.jpg',
+      color: '#38bdf8',
+      dark: '#0369a1',
+      skills: [
+        { name: '여의봉 러시!', kind: 'rush', min: 14, max: 18, color: '#38bdf8', dark: '#0369a1', atkImg: 'assets/kid_goku_atk.jpg', pos: 'center 24%' },
+        { name: '에네르기파!!', kind: 'beam', min: 17, max: 22, color: '#38bdf8', dark: '#0369a1', atkImg: 'assets/kid_goku_kame_atk.jpg', pos: 'center 22%' },
+        { name: '용권 필살권!!!', kind: 'rush', ult: true, min: 26, max: 32, color: '#facc15', dark: '#b45309', atkImg: 'assets/kid_goku_ult_atk.jpg', pos: 'center 24%' }
+      ]
+    },
+    tien: {
+      id: 'tien',
+      name: '천진반',
+      img: 'assets/tien.jpg',
+      atkImg: 'assets/tien_dodon_atk.jpg',
+      color: '#22c55e',
+      dark: '#15803d',
+      skills: [
+        { name: '도돈파!', kind: 'laser', min: 8, max: 11, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/tien_dodon_atk.jpg', pos: 'center 22%' },
+        { name: '태양권!', kind: 'beam', min: 9, max: 12, color: '#fef08a', dark: '#f59e0b', atkImg: 'assets/tien_solar_atk.jpg', pos: 'center 30%' },
+        { name: '기공포!!!', kind: 'beam', ult: true, min: 13, max: 17, color: '#fbbf24', dark: '#b45309', atkImg: 'assets/tien_kikoho_atk.jpg', pos: 'center 22%' }
+      ]
+    },
+    raditz: {
+      id: 'raditz',
+      name: '라데츠',
+      img: 'assets/raditz.jpg',
+      atkImg: 'assets/raditz_double_atk.jpg',
+      color: '#a855f7',
+      dark: '#6b21a8',
+      skills: [
+        { name: '더블 선데이!!', kind: 'beam', min: 12, max: 15, color: '#fb7185', dark: '#be123c', atkImg: 'assets/raditz_double_atk.jpg', pos: 'center 24%' },
+        { name: '새터데이 크래시!', kind: 'orb', min: 13, max: 16, color: '#c084fc', dark: '#7e22ce', atkImg: 'assets/raditz_saturday_atk.jpg', pos: 'center 30%' },
+        { name: '샤이닝 프라이데이!!!', kind: 'rush', ult: true, min: 18, max: 23, color: '#a855f7', dark: '#6b21a8', atkImg: 'assets/raditz_ult_atk.jpg', pos: 'center 24%' }
+      ]
+    }
+  };
+
+  // 5 stages in original Dragon Ball arc order: 천진반 → 피콜로 → 라데츠 → 베지터 → 프리저
+  // Double progression: across stages (no. 1→5) and inside each stage (phase 1→3 by enemy HP: 100-65% → 65-30% → <30%).
+  const STORY_STAGES = [
+    {
+      no: 1,
+      enemyId: 'tien',
+      heroId: 'kid_goku',
+      title: '천하제일무도회 결승',
+      place: '천하제일무도회 경기장',
+      line: '제22회 천하제일무도회, 천진반과의 결승전!',
+      winTitle: '천진반을 물리쳤다!',
+      bg: 'assets/arena.jpg',
+      enemyHp: 80,
+      playerHp: 100,
+      enemyDmg: [8, 12],
+      cpuMs: [5600, 7200],
+      stars: 1,
+      intro: [
+        { w: 'e', t: '흥, 꼬마 주제에 여기까지 올라오다니… 제법이군.' },
+        { w: 'h', t: '나는 손오공! 최강을 가리는 이 대회에서 꼭 이기고 말 거야!' },
+        { w: 'e', t: '내 세 번째 눈은 네 움직임을 전부 꿰뚫어 본다! 각오해라!' },
+        { w: 'h', t: '좋아, 천진반! 정정당당하게 실력으로 겨루자!' }
+      ],
+      phase2: [
+        { w: 'e', t: '제법이군… 하지만 이제 진심으로 간다!' },
+        { w: 'h', t: '나도 아직 힘을 다 쓰지 않았어!' }
+      ],
+      phase3: [
+        { w: 'e', t: '내 마지막 힘이다! 천진반의 혼을 걸고 덤벼 주마!' },
+        { w: 'h', t: '눈을 감지 않아! 이제 끝장을 보자!' }
+      ],
+      ultHero: '받아라! 용권 필살권!!',
+      ultEnemy: '기공포!!!',
+      win: [
+        { w: 'h', t: '야호~ 이겼다! 천진반, 정말 멋진 승부였어!' },
+        { w: 'e', t: '흥… 이번엔 네가 한 수 위였다. 다음에 다시 겨루자고!' }
+      ],
+      lose: [
+        { w: 'e', t: '아직 100년은 이르다! 수련하고 다시 오거라!' },
+        { w: 'h', t: '으아~ 분해! 다음엔 꼭 이기고 말 거야!' }
+      ]
+    },
+    {
+      no: 2,
+      enemyId: 'piccolo',
+      heroId: 'kid_goku',
+      title: '무너진 무도회장',
+      place: '폭풍우 치는 경기장',
+      line: '피콜로의 복수! 무너진 경기장에서의 대결!',
+      winTitle: '피콜로를 물리쳤다!',
+      bg: 'assets/arena_broken_wt.jpg',
+      enemyHp: 100,
+      playerHp: 100,
+      enemyDmg: [10, 14],
+      cpuMs: [5000, 6300],
+      stars: 2,
+      intro: [
+        { w: 'e', t: '크크크… 손오공! 나는 피콜로! 피콜로 대마왕의 복수를 하러 왔다!' },
+        { w: 'h', t: '피콜로! 복수로는 아무것도 바뀌지 않아!' },
+        { w: 'e', t: '닥쳐라! 오늘 이 무너진 경기장에서 네 숨을 끊어 주마!' },
+        { w: 'h', t: '그렇게는 못 해! 지구를 지키는 건 내가 할 거야!' }
+      ],
+      phase2: [
+        { w: 'e', t: '크악! 제법이군… 하지만 내 분노는 이제부터다!' },
+        { w: 'h', t: '어둠의 기운이 느껴져…! 하지만 물러서지 않아!' }
+      ],
+      phase3: [
+        { w: 'e', t: '마왕의 힘을 보여 주마! 이 경기장째 사라져라!' },
+        { w: 'h', t: '만만한 상대가 아니야… 끝까지 가자!' }
+      ],
+      ultHero: '받아라! 용권 필살권!!',
+      ultEnemy: '마족 초스매시!!!',
+      win: [
+        { w: 'h', t: '이겼다! 피콜로, 이제 나쁜 짓은 그만두자!' },
+        { w: 'e', t: '흥… 네 실력은 진짜였군. 다음엔 내가 이기고 말 거다!' }
+      ],
+      lose: [
+        { w: 'e', t: '크크크… 아직 멀었군! 수련하고 다시 도전해라!' },
+        { w: 'h', t: '으악! 아직… 아직 끝나지 않았어!' }
+      ]
+    },
+    {
+      no: 3,
+      enemyId: 'raditz',
+      heroId: 'goku',
+      title: '사이어인의 비밀',
+      place: '초록 들판과 우주선 크레이터',
+      line: '형 라데츠가 밝히는 손오공의 숨겨진 피!',
+      winTitle: '라데츠를 물리쳤다!',
+      bg: 'assets/arena_raditz_wasteland.jpg',
+      enemyHp: 120,
+      playerHp: 100,
+      enemyDmg: [12, 17],
+      cpuMs: [4500, 5700],
+      stars: 3,
+      intro: [
+        { w: 'e', t: '손오공! 나는 네 친형 라데츠다! 너는 지구인이 아니라 사이어인 전사다!' },
+        { w: 'h', t: '내가… 사이어인? 무슨 소리야!' },
+        { w: 'e', t: '스카우터가 말해 주지. 네 전투력은 416… 아직은 약하다!' },
+        { w: 'h', t: '형이든 뭐든… 가족과 지구를 해치는 건 용서할 수 없어!' }
+      ],
+      phase2: [
+        { w: 'e', t: '전투력이 올랐다고? 재미있군!' },
+        { w: 'h', t: '형이라도 나쁜 짓은 못 하게 하겠어!' }
+      ],
+      phase3: [
+        { w: 'e', t: '이제 끝이다! 사이어인의 진정한 힘을 보여 주마!' },
+        { w: 'h', t: '내 안에도 사이어인의 피가 흐른다! 지지 않아!' }
+      ],
+      ultHero: '원기옥!!!',
+      ultEnemy: '샤이닝 프라이데이!!!',
+      win: [
+        { w: 'h', t: '라데츠… 네 계획은 여기서 끝이다!' },
+        { w: 'e', t: '크윽… 이 정도일 줄이야…!' }
+      ],
+      lose: [
+        { w: 'e', t: '하하하! 역시 약하군! 수련하고 다시 도전해라!' },
+        { w: 'h', t: '형… 아직 나는 포기하지 않아!' }
+      ]
+    },
+    {
+      no: 4,
+      enemyId: 'vegeta',
+      heroId: 'goku',
+      title: '사이어인 왕자',
+      place: '붉은 노을의 협곡',
+      line: '엘리트 왕자 베지터와의 일대일 승부!',
+      winTitle: '베지터를 물리쳤다!',
+      bg: 'assets/arena_canyon.jpg',
+      enemyHp: 140,
+      playerHp: 100,
+      enemyDmg: [14, 20],
+      cpuMs: [4000, 5100],
+      stars: 4,
+      intro: [
+        { w: 'e', t: '감히 사이어인의 왕자를 이렇게 기다리게 하다니, 무례한 놈!' },
+        { w: 'h', t: '베지터! 네가 지구를 노린다면 내가 막을 거야!' },
+        { w: 'e', t: '흥, 카카로트! 전투력이 오천이 넘었다고? 스카우터가 터질 만하군!' },
+        { w: 'h', t: '엘리트든 뭐든, 지구를 지키는 건 나와 친구들이야!' }
+      ],
+      phase2: [
+        { w: 'e', t: '제법이군, 카카로트! 왕자의 위엄을 보여 주마!' },
+        { w: 'h', t: '더 세게 와라! 다 받아 줄 테니까!' }
+      ],
+      phase3: [
+        { w: 'e', t: '이건 어둠의 힘이다! 이쯤에서 끝내 주지!' },
+        { w: 'h', t: '모두의 힘을 모아… 반드시 막아 낸다!' }
+      ],
+      ultHero: '원기옥!!!',
+      ultEnemy: '파이널 플래시!!!',
+      win: [
+        { w: 'h', t: '베지터, 승부는 내 승리다!' },
+        { w: 'e', t: '크윽… 이번만큼은 네가 한 수 위였군…!' }
+      ],
+      lose: [
+        { w: 'e', t: '하! 왕자에게 도전하다니 100년 이르다!' },
+        { w: 'h', t: '아직… 수련이 부족했나 봐! 꼭 다시 도전할 거야!' }
+      ]
+    },
+    {
+      no: 5,
+      enemyId: 'frieza',
+      heroId: 'goku',
+      title: '우주의 황제',
+      place: '초록 하늘의 나메크별',
+      line: '최종 결전! 우주의 황제 프리저를 막아라!',
+      winTitle: '프리저를 물리쳤다!',
+      bg: 'assets/arena_namek.jpg',
+      enemyHp: 160,
+      playerHp: 100,
+      enemyDmg: [16, 23],
+      cpuMs: [3500, 4500],
+      stars: 5,
+      intro: [
+        { w: 'e', t: '호오? 원숭이 같은 녀석이 이 몸에게 덤비려고?' },
+        { w: 'h', t: '프리저! 네가 사이어인을 모두 없앴다는 게 사실이야?' },
+        { w: 'e', t: '그래. 우주의 황제인 이 몸에게 순종하면 살려 주지.' },
+        { w: 'h', t: '황제든 뭐든, 더 이상 가만히 두지 않겠어! 최강의 승부를 받아라!' }
+      ],
+      phase2: [
+        { w: 'e', t: '후후… 제법이군. 이 몸도 진심 모드로 올려야겠어!' },
+        { w: 'h', t: '황제라도 물러서지 않아!' }
+      ],
+      phase3: [
+        { w: 'e', t: '이 행성과 함께 사라져라! 이 몸의 최강 기술이다!' },
+        { w: 'h', t: '모두의 희망을 걸고… 마지막 대결이다!' }
+      ],
+      ultHero: '원기옥!!!',
+      ultEnemy: '골든 노바!!!',
+      win: [
+        { w: 'h', t: '이겼다… 드디어 모두를 지켰어!' },
+        { w: 'e', t: '으윽… 우주의 황제인 이 몸이… 패하다니…!' },
+        { w: 'h', t: '모두의 힘으로 이긴 거야! 고마워, 모두들!' }
+      ],
+      lose: [
+        { w: 'e', t: '후후후… 황제의 힘 앞에 무릎 꿇거라!' },
+        { w: 'h', t: '아직… 아직 모두의 희망을 지킬 수 있어!' }
+      ]
+    }
+  ];
+
   // Safe localStorage helpers (one key per setting/stat)
   const LS = {
     get(k, fallback) {
@@ -2470,6 +3414,9 @@ button:active {
     },
     set(k, v) {
       try { localStorage.setItem(k, String(v)); } catch (e) {}
+    },
+    remove(k) {
+      try { localStorage.removeItem(k); } catch (e) {}
     },
     getInt(k) {
       const n = parseInt(LS.get(k, '0'), 10);
@@ -2563,6 +3510,7 @@ button:active {
 
   // Math Question Generator
   function makeQuestion() {
+    if (match && match.isStory && match.stage) return makeStoryQuestion(match.stage, match.story.phase);
     let pool = ['+', '-', '×', '÷'];
     if (state.ops === 'addsub') pool = ['+', '-'];
     if (state.ops === 'muldiv') pool = ['×', '÷'];
@@ -2593,6 +3541,11 @@ button:active {
       } else { b = randInt(3, 12); ans = randInt(3, 14); a = b * ans; }
     }
 
+    return finishQuestion(a, b, op, ans);
+  }
+
+  // Shared 4-choice builder: correct answer + 3 distractors (mixes same-last-digit traps)
+  function finishQuestion(a, b, op, ans) {
     const distractors = new Set();
     // Prevent last-digit guessing shortcut: always include 1-2 distractors sharing ans % 10
     const sameLastPool = shuffle([ans + 10, ans - 10, ans + 20, ans - 20].filter(v => v > 0 && v !== ans));
@@ -2621,6 +3574,66 @@ button:active {
     }
     const choices = shuffle([ans, ...Array.from(distractors)]);
     return { text: `${a} ${op} ${b} = ?`, ans, choices };
+  }
+
+  // Story Mode arithmetic: double progression = stage (1..5) × phase (1..3, by enemy HP)
+  // level 0 (stage 1 opening) → level 14 (stage 5 climax): numbers grow step by step and ×/÷ get more weight.
+  function makeStoryQuestion(stage, phase) {
+    const lvl = (stage.no - 1) * 3 + Math.max(0, Math.min(2, (phase || 1) - 1));
+    const pAdd = 0.36 - lvl * 0.012;  // 0.36 → 0.19
+    const pMul = 0.20 + lvl * 0.010;  // 0.20 → 0.34
+    const pDiv = 0.14 + lvl * 0.011;  // 0.14 → 0.29
+    const roll = Math.random();
+    let op;
+    if (roll < pAdd) op = '+';
+    else if (roll < pAdd + pMul) op = '×';
+    else if (roll < pAdd + pMul + pDiv) op = '÷';
+    else op = '-';
+
+    let a = 0, b = 0, ans = 0;
+    if (op === '+') {
+      const aMax = 18 + lvl * 7;
+      const bMax = 12 + lvl * 6;
+      a = randInt(Math.max(3, Math.round(aMax * 0.35)), aMax);
+      b = randInt(2, bMax);
+      ans = a + b;
+    } else if (op === '-') {
+      const bMax = 10 + lvl * 4;
+      const ansMax = 14 + lvl * 5;
+      b = randInt(2, bMax);
+      ans = randInt(3, ansMax);
+      a = b + ans;
+    } else if (op === '×') {
+      const r = Math.random();
+      if (lvl <= 2) {
+        a = randInt(2, 9); b = randInt(2, 9);
+      } else if (lvl <= 5) {
+        if (r < 0.55) { a = randInt(3, 9); b = randInt(3, 9); }
+        else { a = randInt(11, 16); b = randInt(2, 6); }
+      } else if (lvl <= 8) {
+        if (r < 0.5) { a = randInt(4, 9); b = randInt(4, 9); }
+        else { a = randInt(12, 19); b = randInt(3, 8); }
+      } else if (lvl <= 11) {
+        if (r < 0.45) { a = randInt(12, 24); b = randInt(3, 9); }
+        else if (r < 0.75) { a = randInt(11, 15); b = randInt(11, 15); }
+        else { a = randInt(6, 9); b = randInt(6, 9); }
+      } else {
+        if (r < 0.5) { a = randInt(13, 29); b = randInt(4, 9); }
+        else { a = randInt(11, 19); b = randInt(11, 19); }
+      }
+      ans = a * b;
+    } else {
+      let divMax, quoMax;
+      if (lvl <= 2) { divMax = 9; quoMax = 9; }
+      else if (lvl <= 5) { divMax = 9; quoMax = 12; }
+      else if (lvl <= 8) { divMax = 9; quoMax = 13; }
+      else if (lvl <= 11) { divMax = 12; quoMax = 15; }
+      else { divMax = 12; quoMax = 16; }
+      b = randInt(2, divMax);
+      ans = randInt(2, quoMax);
+      a = b * ans;
+    }
+    return finishQuestion(a, b, op, ans);
   }
 
   // Screen switcher
@@ -2795,6 +3808,377 @@ button:active {
   let matchSeq = 0;
   let stunTimers = { 1: null, 2: null };
 
+  // ==================== STORY MODE LOGIC ====================
+  let pendingStoryStage = null;
+  let storyOpening = false;
+  let storyEndStageNo = 1;
+  let storyTimers = [];
+  let storyDlg = null;
+  let storyToastTimer = null;
+
+  function getStoryUnlocked() {
+    const n = parseInt(LS.get('dmb_story_unlocked', '1'), 10);
+    return (Number.isFinite(n) && n >= 1 && n <= 5) ? n : 1;
+  }
+  function isStoryCleared(no) {
+    return LS.get('dmb_story_clear_' + no, '0') === '1';
+  }
+  function storyChar(id) {
+    return STORY_CHARS[id] || findChar(id);
+  }
+
+  function preloadStoryStage(stage) {
+    const chars = [storyChar(stage.heroId), storyChar(stage.enemyId)];
+    const urls = [stage.bg];
+    chars.forEach(c => {
+      urls.push(c.img, c.atkImg, `assets/${c.id}_win.jpg`, `assets/${c.id}_lose.jpg`);
+      c.skills.forEach(s => urls.push(s.atkImg));
+    });
+    const jobs = urls.filter(Boolean).map(u => new Promise(res => {
+      const cached = imgCache[u];
+      if (cached && cached.complete && cached.naturalWidth > 0) { res(); return; }
+      const im = cached || new Image();
+      imgCache[u] = im;
+      let done = false;
+      const fin = () => { if (done) return; done = true; res(); };
+      im.onload = fin;
+      im.onerror = fin;
+      if (String(im.src || '').indexOf(u) === -1) im.src = u;
+      if (im.complete && im.naturalWidth > 0) fin();
+      setTimeout(fin, 2500);
+    }));
+    return Promise.all(jobs);
+  }
+
+  function openStoryStage(no) {
+    const stage = STORY_STAGES[no - 1];
+    if (!stage || storyOpening) return;
+    storyOpening = true;
+    playSfx('tap');
+    preloadStoryStage(stage).then(() => {
+      storyOpening = false;
+      pendingStoryStage = stage;
+      startBattle();
+    });
+  }
+
+  function showStoryToast(msg) {
+    const t = document.getElementById('story-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (storyToastTimer) clearTimeout(storyToastTimer);
+    storyToastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  function renderStory() {
+    const unlocked = getStoryUnlocked();
+    const list = document.getElementById('story-list');
+    let cleared = 0;
+    STORY_STAGES.forEach(s => { if (isStoryCleared(s.no)) cleared++; });
+    document.getElementById('story-progress').textContent = `${cleared} / 5 클리어`;
+    list.innerHTML = '';
+    STORY_STAGES.forEach(s => {
+      const clearedThis = isStoryCleared(s.no);
+      const locked = s.no > unlocked;
+      const current = !locked && !clearedThis && s.no === unlocked;
+      const enemy = storyChar(s.enemyId);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'story-card' + (locked ? ' locked' : '') + (clearedThis && !locked ? ' cleared' : '') + (current ? ' current' : '');
+      btn.dataset.stage = s.no;
+      let badge = '';
+      if (locked) badge = '<span class="story-state-badge lock">🔒 잠김</span>';
+      else if (clearedThis) badge = '<span class="story-state-badge">✔ CLEAR!</span>';
+      else if (current) badge = '<span class="story-state-badge">▶ 도전!</span>';
+      let stars = '';
+      for (let i = 1; i <= 5; i++) stars += i <= s.stars ? '★' : '<span class="off">★</span>';
+      btn.innerHTML = `
+        <div class="story-thumb">
+          <img src="${s.bg}" alt="" aria-hidden="true">
+          <span class="story-no">STAGE ${s.no}</span>
+          ${badge}
+        </div>
+        <div class="story-info">
+          <div class="story-enemy-row">
+            <img class="story-enemy-face" src="${enemy.img}" alt="${enemy.name}">
+            <div style="min-width:0;">
+              <div class="story-enemy-name">${enemy.name}</div>
+              <div class="story-place">${s.place}</div>
+            </div>
+          </div>
+          <div class="story-meta">
+            <span class="story-stars">${stars}</span>
+            <span class="story-hp">적 체력 ${s.enemyHp}</span>
+          </div>
+          <div class="story-line">${s.line}</div>
+        </div>
+        <div class="story-go">${clearedThis ? '다시 ▶' : '도전 ▶'}</div>
+      `;
+      btn.addEventListener('click', () => {
+        if (locked) {
+          playSfx('wrong');
+          showStoryToast('이전 스테이지를 먼저 클리어해야 열려요!');
+          return;
+        }
+        openStoryStage(s.no);
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function clearStoryTimers() {
+    storyTimers.forEach(id => clearTimeout(id));
+    storyTimers = [];
+    storyDlg = null;
+  }
+
+  function hideSpeechBubbles() {
+    ['bubble-p1', 'bubble-p2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('show');
+    });
+  }
+
+  // Speech bubble above one fighter (never blocks questions / answers / HP bars)
+  function showSpeechBubble(side, text, duration) {
+    const el = document.getElementById('bubble-' + side);
+    const fighter = document.getElementById('fighter-' + side);
+    const arena = document.getElementById('arena');
+    if (!el || !fighter || !arena || !text) return;
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    const ar = arena.getBoundingClientRect();
+    const fr = fighter.getBoundingClientRect();
+    const bw = el.offsetWidth || 140;
+    const bh = el.offsetHeight || 40;
+    const half = bw / 2;
+    let cx = fr.left + fr.width / 2 - ar.left;
+    cx = Math.max(half + 6, Math.min(ar.width - half - 6, cx));
+    let bottom = ar.bottom - fr.top + 8;
+    if (bottom + bh > ar.height - 4) bottom = Math.max(4, ar.height - bh - 4);
+    el.style.left = cx + 'px';
+    el.style.bottom = bottom + 'px';
+    el.classList.add('show');
+    const myMatchId = match ? match.id : -1;
+    storyTimers.push(setTimeout(() => {
+      if (!match || match.id !== myMatchId) return;
+      el.classList.remove('show');
+    }, duration || 2200));
+  }
+
+  function queueStoryBubbles(lines, startDelay) {
+    if (!match || !match.isStory || !lines || !lines.length) return;
+    const myMatchId = match.id;
+    let at = startDelay || 0;
+    lines.forEach(ln => {
+      storyTimers.push(setTimeout(() => {
+        if (!match || match.id !== myMatchId || match.ended) return;
+        showSpeechBubble(ln.w === 'h' ? 'p1' : 'p2', ln.t, 2400);
+      }, at));
+      at += 950;
+    });
+  }
+
+  // Enemy HP thresholds escalate the stage: 100–65% → 65–30% → under 30% (climax)
+  function maybeAdvanceStoryPhase(baseDelay) {
+    if (!match || !match.isStory || match.ended) return;
+    const st = match.stage;
+    const ratio = match.hp[2] / match.maxHp[2];
+    let newPhase = 1;
+    if (ratio <= 0.30) newPhase = 3;
+    else if (ratio <= 0.65) newPhase = 2;
+    if (newPhase > match.story.phase) {
+      match.story.phase = newPhase;
+      const lines = newPhase === 2 ? st.phase2 : st.phase3;
+      if (lines && lines.length) queueStoryBubbles(lines, baseDelay || 400);
+    }
+  }
+
+  // ---- Story dialogue overlay (intro + ending) ----
+  function renderStoryDlg(prefix) {
+    const d = storyDlg;
+    if (!d) return;
+    const ln = d.lines[d.idx];
+    if (!ln) return;
+    const isHero = ln.w === 'h';
+    const bubble = document.getElementById(prefix + '-bubble');
+    const speaker = document.getElementById(prefix + '-speaker');
+    const text = document.getElementById(prefix + '-text');
+    const heroEl = document.getElementById(prefix + '-hero');
+    const enemyEl = document.getElementById(prefix + '-enemy');
+    speaker.textContent = isHero ? d.heroName : d.enemyName;
+    text.textContent = ln.t;
+    bubble.className = 'ov-bubble ' + (isHero ? 'h' : 'e');
+    bubble.style.animation = 'none';
+    void bubble.offsetWidth;
+    bubble.style.animation = '';
+    heroEl.classList.toggle('talking', isHero);
+    enemyEl.classList.toggle('talking', !isHero);
+  }
+
+  function advanceStoryDlg(prefix) {
+    if (!storyDlg) return;
+    storyDlg.idx += 1;
+    if (storyDlg.idx >= storyDlg.lines.length) {
+      const done = storyDlg.onDone;
+      storyDlg = null;
+      if (done) done();
+      return;
+    }
+    playSfx('tap');
+    renderStoryDlg(prefix);
+  }
+
+  function skipStoryDlg() {
+    if (!storyDlg) return;
+    const done = storyDlg.onDone;
+    storyDlg = null;
+    if (done) done();
+  }
+
+  function hideStoryIntro() {
+    const ov = document.getElementById('story-intro');
+    if (ov) ov.classList.remove('show');
+  }
+
+  function startStoryIntro() {
+    if (!match || !match.isStory) return;
+    const st = match.stage;
+    const hero = match.c1;
+    const enemy = match.c2;
+    const ov = document.getElementById('story-intro');
+    ov.style.setProperty('--ov-bg', `url("${st.bg}")`);
+    document.getElementById('si-stage').textContent = `STAGE ${st.no} · ${st.title}`;
+    document.getElementById('si-hero-img').src = hero.img;
+    document.getElementById('si-enemy-img').src = enemy.img;
+    document.getElementById('si-hero-name').textContent = hero.name;
+    document.getElementById('si-enemy-name').textContent = enemy.name;
+    document.getElementById('q-p1').textContent = '준비!';
+    document.getElementById('q-p2').textContent = '준비!';
+    [1, 2].forEach(p => {
+      document.querySelectorAll(`#choices-p${p} .ans-btn`).forEach(b => {
+        b.disabled = true;
+        b.className = 'ans-btn';
+        b.textContent = '•';
+      });
+    });
+    storyDlg = {
+      lines: st.intro,
+      idx: 0,
+      heroName: hero.name,
+      enemyName: enemy.name,
+      onDone: () => {
+        storyDlg = null;
+        hideStoryIntro();
+        if (match && match.isStory) startIntroThenCountdown();
+      }
+    };
+    renderStoryDlg('si');
+    ov.classList.add('show');
+  }
+
+  function showStoryEnding(winner) {
+    clearAllTimers();
+    if (!match || !match.isStory) return;
+    const st = match.stage;
+    const hero = match.c1;
+    const enemy = match.c2;
+    const win = winner === 1;
+    storyEndStageNo = st.no;
+
+    let unlockedNew = 0;
+    let allClear = false;
+    if (win) {
+      const before = getStoryUnlocked();
+      LS.set('dmb_story_clear_' + st.no, '1');
+      const nextUnlocked = Math.min(5, Math.max(before, st.no + 1));
+      if (nextUnlocked !== before) LS.set('dmb_story_unlocked', nextUnlocked);
+      if (st.no < 5 && before <= st.no) unlockedNew = st.no + 1;
+      let cnt = 0;
+      STORY_STAGES.forEach(s => { if (isStoryCleared(s.no)) cnt++; });
+      allClear = cnt >= 5;
+    }
+
+    const se = document.getElementById('screen-story-end');
+    se.style.setProperty('--ov-bg', `url("${st.bg}")`);
+    document.getElementById('se-stage-label').textContent = win ? `STAGE ${st.no} 클리어!` : `STAGE ${st.no} 패배…`;
+    document.getElementById('se-hero-img').src = win ? `assets/${hero.id}_win.jpg` : `assets/${hero.id}_lose.jpg`;
+    document.getElementById('se-enemy-img').src = win ? `assets/${enemy.id}_lose.jpg` : `assets/${enemy.id}_win.jpg`;
+    document.getElementById('se-hero-name').textContent = hero.name;
+    document.getElementById('se-enemy-name').textContent = enemy.name;
+
+    showScreen('screen-story-end');
+    document.getElementById('se-view-dlg').classList.add('show');
+    document.getElementById('se-view-sum').classList.remove('show');
+
+    storyDlg = {
+      lines: win ? st.win : st.lose,
+      idx: 0,
+      heroName: hero.name,
+      enemyName: enemy.name,
+      onDone: () => {
+        storyDlg = null;
+        fillStorySummary(win, st, hero, enemy, unlockedNew, allClear);
+      }
+    };
+    renderStoryDlg('se');
+  }
+
+  function fillStorySummary(win, st, hero, enemy, unlockedNew, allClear) {
+    document.getElementById('se-view-dlg').classList.remove('show');
+    document.getElementById('se-view-sum').classList.add('show');
+
+    document.getElementById('se-sum-banner').textContent = win ? 'K.O.!' : '패배…';
+    document.getElementById('se-sum-kicker').textContent = win ? `STAGE ${st.no} 클리어!` : `STAGE ${st.no} 도전 실패…`;
+    document.getElementById('se-sum-title').textContent = win ? st.winTitle : `앗… ${enemy.name}에게 졌다!`;
+
+    const winImg = document.getElementById('se-win-img');
+    const loseImg = document.getElementById('se-lose-img');
+    const winBadge = document.getElementById('se-win-badge');
+    const loseBadge = document.getElementById('se-lose-badge');
+    if (win) {
+      winImg.src = `assets/${hero.id}_win.jpg`;
+      loseImg.src = `assets/${enemy.id}_lose.jpg`;
+      winBadge.textContent = `🏆 ${hero.name}`;
+      loseBadge.textContent = `😭 ${enemy.name}`;
+    } else {
+      winImg.src = `assets/${enemy.id}_win.jpg`;
+      loseImg.src = `assets/${hero.id}_lose.jpg`;
+      winBadge.textContent = `🏆 ${enemy.name}`;
+      loseBadge.textContent = `😭 ${hero.name}`;
+    }
+
+    const unlock = document.getElementById('se-unlock');
+    if (win) {
+      if (st.no >= 5) {
+        unlock.className = 'se-unlock allclear';
+        unlock.innerHTML = allClear
+          ? '🏆 <strong>스토리 모드 올클리어!</strong><br>다섯 강적을 모두 물리쳤다! 전설의 전사가 되었다!'
+          : '🏆 <strong>최종 결전 승리!</strong><br>우주의 황제 프리저를 물리쳤다!';
+      } else {
+        const nx = STORY_STAGES[st.no];
+        const nxEnemy = storyChar(nx.enemyId);
+        unlock.className = 'se-unlock';
+        unlock.innerHTML = unlockedNew
+          ? `🔓 <strong>STAGE ${nx.no} 해금!</strong><br>${nx.title} · ${nxEnemy.name}과의 대결!`
+          : `▶ <strong>STAGE ${nx.no} 도전 가능!</strong><br>${nx.title} · ${nxEnemy.name}과의 대결!`;
+      }
+    } else {
+      unlock.className = 'se-unlock';
+      unlock.innerHTML = '다시 도전해서 꼭 이겨 보자! 응원하고 있을게!';
+    }
+
+    document.getElementById('se-hits').textContent = `${match.hits[1]}회`;
+    document.getElementById('se-combo').textContent = `${match.maxCombo[1]}연타`;
+    const times = match.times[1];
+    const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length) : 0;
+    document.getElementById('se-speed').textContent = `${avg.toFixed(1)}초`;
+
+    document.getElementById('btn-se-next').style.display = (win && st.no < 5) ? '' : 'none';
+  }
+
   function clearAllTimers() {
     if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
     if (cpuTickTimer) { clearInterval(cpuTickTimer); cpuTickTimer = null; }
@@ -2804,6 +4188,9 @@ button:active {
     if (resTimer) { clearTimeout(resTimer); resTimer = null; }
     if (stunTimers[1]) { clearTimeout(stunTimers[1]); stunTimers[1] = null; }
     if (stunTimers[2]) { clearTimeout(stunTimers[2]); stunTimers[2] = null; }
+    clearStoryTimers();
+    hideSpeechBubbles();
+    hideStoryIntro();
     if (typeof resetAllFx === 'function') resetAllFx();
     const cdWrap = document.getElementById('fx-countdown');
     if (cdWrap) cdWrap.classList.remove('show');
@@ -2813,12 +4200,28 @@ button:active {
 
   function startBattle() {
     clearAllTimers();
-    const c1 = findChar(state.p1Char);
-    const c2 = findChar(state.p2Char);
+    const storyStage = pendingStoryStage;
+    pendingStoryStage = null;
+    let c1, c2, hp1, hp2;
+    if (storyStage) {
+      c1 = storyChar(storyStage.heroId);
+      c2 = storyChar(storyStage.enemyId);
+      hp1 = storyStage.playerHp;
+      hp2 = storyStage.enemyHp;
+    } else {
+      c1 = findChar(state.p1Char);
+      c2 = findChar(state.p2Char);
+      hp1 = state.maxHp;
+      hp2 = state.maxHp;
+    }
     match = {
       id: ++matchSeq,
-      maxHp: state.maxHp,
-      hp: { 1: state.maxHp, 2: state.maxHp },
+      isStory: !!storyStage,
+      stage: storyStage || null,
+      story: storyStage ? { phase: 1 } : null,
+      isCpu: !!storyStage || state.mode === '1p',
+      maxHp: { 1: hp1, 2: hp2 },
+      hp: { 1: hp1, 2: hp2 },
       combo: { 1: 0, 2: 0 },
       maxCombo: { 1: 0, 2: 0 },
       skillTurn: { 1: 0, 2: 0 },
@@ -2834,14 +4237,23 @@ button:active {
     };
 
     const scr = document.getElementById('screen-battle');
-    scr.className = 'screen active ' + (state.mode === '2p' ? 'battle-2p' : 'battle-1p');
+    scr.className = 'screen active ' + (storyStage ? 'battle-1p battle-story' : (state.mode === '2p' ? 'battle-2p' : 'battle-1p'));
+
+    const arenaEl = document.getElementById('arena');
+    if (storyStage) {
+      arenaEl.style.setProperty('--story-bg', `url("${storyStage.bg}")`);
+    } else {
+      arenaEl.style.removeProperty('--story-bg');
+    }
+    const chip = document.getElementById('story-chip');
+    if (chip) chip.textContent = storyStage ? `STAGE ${storyStage.no} · ${storyStage.title}` : '';
 
     document.getElementById('hud-p1-img').src = c1.img;
     document.getElementById('hud-p2-img').src = c2.img;
-    document.getElementById('hud-p1-name').textContent = `아빠 · ${c1.name}`;
-    document.getElementById('hud-p2-name').textContent = state.mode === '2p' ? `리안 · ${c2.name}` : `CPU · ${c2.name}`;
+    document.getElementById('hud-p1-name').textContent = storyStage ? c1.name : `아빠 · ${c1.name}`;
+    document.getElementById('hud-p2-name').textContent = storyStage ? c2.name : (state.mode === '2p' ? `리안 · ${c2.name}` : `CPU · ${c2.name}`);
     document.getElementById('hud1p-p1-name').textContent = `P1 · ${c1.name}`;
-    document.getElementById('hud1p-p2-name').textContent = `CPU · ${c2.name}`;
+    document.getElementById('hud1p-p2-name').textContent = storyStage ? `BOSS · ${c2.name}` : `CPU · ${c2.name}`;
 
     document.getElementById('fighter-p1-img').src = c1.img;
     document.getElementById('fighter-p2-img').src = c2.img;
@@ -2855,13 +4267,19 @@ button:active {
     updateBattleHud();
     showScreen('screen-battle');
     startBgm(true);
-    startIntroThenCountdown();
+    resetAllFx();
+    if (storyStage) {
+      startStoryIntro();
+    } else {
+      startIntroThenCountdown();
+    }
   }
 
   function updateBattleHud() {
     [1, 2].forEach(p => {
       const hp = Math.max(0, Math.round(match.hp[p]));
-      const pct = Math.max(0, Math.min(100, (hp / match.maxHp) * 100));
+      const maxHpP = (match.maxHp && typeof match.maxHp === 'object') ? (match.maxHp[p] || 1) : match.maxHp;
+      const pct = Math.max(0, Math.min(100, (hp / maxHpP) * 100));
       const bar = document.getElementById(`bar-p${p}`);
       const num = document.getElementById(`hud-p${p}-hp`);
       const cls = pct <= 25 ? 'hp-fill danger' : pct <= 55 ? 'hp-fill warn' : 'hp-fill';
@@ -3013,10 +4431,10 @@ button:active {
       });
     });
 
-    // CPU auto-answer in 1P mode
+    // CPU auto-answer in 1P mode / Story mode
     const fill = document.getElementById('cpu-think-fill');
     if (fill) fill.style.width = '0%';
-    if (state.mode === '1p') {
+    if (match.isCpu) {
       const cpuMatrix = {
         easy: {
           relaxed: [4600, 6100],
@@ -3037,8 +4455,18 @@ button:active {
           ssj: [2800, 3800]
         }
       };
-      const row = cpuMatrix[state.diff] || cpuMatrix.normal;
-      const [minMs, maxMs] = row[state.cpuLv] || row.normal;
+      let minMs, maxMs;
+      if (match.isStory) {
+        // Within-stage escalation: phase 1 → phase 2 (≤65% HP) ×0.88 → phase 3 (≤30% HP) ×0.76
+        const phaseMult = match.story.phase === 1 ? 1 : (match.story.phase === 2 ? 0.88 : 0.76);
+        minMs = Math.round(match.stage.cpuMs[0] * phaseMult);
+        maxMs = Math.round(match.stage.cpuMs[1] * phaseMult);
+      } else {
+        const row = cpuMatrix[state.diff] || cpuMatrix.normal;
+        const pair = row[state.cpuLv] || row.normal;
+        minMs = pair[0];
+        maxMs = pair[1];
+      }
       const delay = randInt(minMs, maxMs);
       const start = Date.now();
       cpuTickTimer = setInterval(() => {
@@ -3082,10 +4510,20 @@ button:active {
         match.skillTurn[player] += 1;
         skill = attackerChar.skills[idx];
       }
-      const dmg = randInt(skill.min, skill.max);
+      let dmg;
+      if (match.isStory && player === 2) {
+        // Story enemies use their stage's damage band (grows stage by stage)
+        dmg = randInt(match.stage.enemyDmg[0], match.stage.enemyDmg[1]);
+        if (useUlt) dmg = Math.round(dmg * 1.15);
+      } else {
+        dmg = randInt(skill.min, skill.max);
+      }
 
       match.hp[opp] = Math.max(0, match.hp[opp] - dmg);
       fireAttackFx(player, opp, skill, dmg, attackerChar);
+      if (match.isStory && opp === 2 && match.hp[2] > 0) {
+        maybeAdvanceStoryPhase(useUlt ? 1900 : 400);
+      }
       // Update combo/charge right away, defer HP bar drop to exact impact moment!
       document.getElementById(`fighter-p${player}`).classList.toggle('charged', match.combo[player] >= 2 && !match.ended);
       document.getElementById(`fighter-p${opp}`).classList.remove('charged');
@@ -3101,7 +4539,8 @@ button:active {
         }, 1850);
         resTimer = setTimeout(() => {
           if (!match || match.id !== myMatchId) return;
-          showResult(player);
+          if (match.isStory) showStoryEnding(player);
+          else showResult(player);
         }, 3400);
       } else {
         nextQTimer = setTimeout(startCountdownThenQuestion, 2750);
@@ -3150,6 +4589,7 @@ button:active {
   }
   function resetAllFx() {
     clearFxTimers();
+    hideSpeechBubbles();
     const cutinImg = document.getElementById('fx-cutin-img');
     const cutinBg = document.getElementById('fx-cutin-bg');
     if (cutinImg) {
@@ -3221,6 +4661,18 @@ button:active {
     if (skill.ult) playSfx('ult');
     else if (skill.kind === 'slash' || skill.kind === 'rush') playSfx('slash');
     else playSfx('beam');
+
+    // Story mode: ultimate skill fires a short 1-line shout bubble above the attacker
+    if (match && match.isStory && skill.ult && match.stage) {
+      const shout = attacker === 1 ? match.stage.ultHero : match.stage.ultEnemy;
+      if (shout) {
+        const side = attacker === 1 ? 'p1' : 'p2';
+        storyTimers.push(setTimeout(() => {
+          if (!match || match.id !== myMatchId) return;
+          showSpeechBubble(side, shout, 1550);
+        }, 260));
+      }
+    }
 
     // 2) Actual dash/beam strike across the arena right after cut-in flashes
     const t1 = setTimeout(() => {
@@ -3300,6 +4752,12 @@ button:active {
   // Exit confirmation modal
   const exitModal = document.getElementById('exit-modal');
   document.getElementById('btn-exit-battle').addEventListener('click', () => {
+    const msg = document.getElementById('exit-modal-msg');
+    if (msg) {
+      msg.innerHTML = (match && match.isStory)
+        ? '스토리 배틀을 그만두고<br>스테이지 목록으로 돌아갈까요?'
+        : '대결을 멈추고<br>캐릭터 선택으로 돌아갈까요?';
+    }
     exitModal.classList.add('show');
   });
   document.getElementById('modal-cancel').addEventListener('click', () => {
@@ -3308,10 +4766,18 @@ button:active {
   document.getElementById('modal-ok').addEventListener('click', () => {
     exitModal.classList.remove('show');
     stopBgm();
+    const wasStory = !!(match && match.isStory);
     clearAllTimers();
     match = null;
-    renderLobby();
-    showScreen('screen-select');
+    document.getElementById('se-view-dlg').classList.remove('show');
+    document.getElementById('se-view-sum').classList.remove('show');
+    if (wasStory) {
+      renderStory();
+      showScreen('screen-story');
+    } else {
+      renderLobby();
+      showScreen('screen-select');
+    }
   });
 
   // Reset record modal
@@ -3385,6 +4851,71 @@ button:active {
   document.getElementById('btn-back-select').addEventListener('click', () => {
     renderLobby();
     showScreen('screen-select');
+  });
+
+  // ==================== STORY UI LISTENERS ====================
+  document.getElementById('btn-story-entry').addEventListener('click', () => {
+    playSfx('tap');
+    stopBgm();
+    renderStory();
+    showScreen('screen-story');
+  });
+  document.getElementById('btn-story-back').addEventListener('click', () => {
+    playSfx('tap');
+    renderLobby();
+    showScreen('screen-select');
+  });
+  document.getElementById('btn-story-lobby').addEventListener('click', () => {
+    playSfx('tap');
+    renderLobby();
+    showScreen('screen-select');
+  });
+  document.getElementById('btn-story-reset').addEventListener('click', () => {
+    playSfx('tap');
+    document.getElementById('story-reset-modal').classList.add('show');
+  });
+  document.getElementById('story-reset-cancel').addEventListener('click', () => {
+    document.getElementById('story-reset-modal').classList.remove('show');
+  });
+  document.getElementById('story-reset-ok').addEventListener('click', () => {
+    LS.remove('dmb_story_unlocked');
+    STORY_STAGES.forEach(s => LS.remove('dmb_story_clear_' + s.no));
+    document.getElementById('story-reset-modal').classList.remove('show');
+    renderStory();
+    showStoryToast('스토리 진행을 초기화했어요!');
+  });
+
+  // Intro dialogue overlay: tap anywhere to advance, skip button in corner
+  document.getElementById('story-intro').addEventListener('click', (e) => {
+    if (e.target.closest('#si-skip')) return;
+    advanceStoryDlg('si');
+  });
+  document.getElementById('si-skip').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('tap');
+    skipStoryDlg();
+  });
+
+  // Ending dialogue view: tap portraits or bubble to advance
+  document.getElementById('se-view-dlg').addEventListener('click', (e) => {
+    if (e.target.closest('#se-skip')) return;
+    advanceStoryDlg('se');
+  });
+  document.getElementById('se-skip').addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('tap');
+    skipStoryDlg();
+  });
+  document.getElementById('btn-se-next').addEventListener('click', () => {
+    if (storyEndStageNo < 5) openStoryStage(storyEndStageNo + 1);
+  });
+  document.getElementById('btn-se-retry').addEventListener('click', () => {
+    openStoryStage(storyEndStageNo);
+  });
+  document.getElementById('btn-se-list').addEventListener('click', () => {
+    playSfx('tap');
+    renderStory();
+    showScreen('screen-story');
   });
 
   // Boot
