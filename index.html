@@ -910,6 +910,33 @@ button:active {
   100% { transform: rotate(180deg) scale(1); }
 }
 
+/* Stacked fractions inside the question banner (Story Stages 3-5) */
+.q-banner .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.08em;
+  font-size: 0.80em;
+  line-height: 1;
+  letter-spacing: 0;
+  position: relative;
+  top: -0.05em;
+}
+.q-banner .frac .num,
+.q-banner .frac .den {
+  display: block;
+  text-align: center;
+  padding: 0 0.12em;
+  line-height: 1.02;
+}
+.q-banner .frac .num { padding-bottom: 0.07em; }
+.q-banner .frac .den {
+  border-top: 0.085em solid currentColor;
+  padding-top: 0.07em;
+}
+
 /* Fighters row */
 .fighters-stage {
   position: relative;
@@ -2307,6 +2334,15 @@ button:active {
   padding: 0 6px;
   color: #991b1b;
 }
+.story-math-tag {
+  background: #dbeafe;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 0 6px;
+  color: #1d4ed8;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .story-go {
   align-self: center;
   font-family: var(--font-display);
@@ -3291,6 +3327,7 @@ button:active {
       title: '사이어인의 비밀',
       place: '초록 들판과 우주선 크레이터',
       line: '형 라데츠가 밝히는 손오공의 숨겨진 피!',
+      mathTag: '분수 ± 추가',
       winTitle: '라데츠를 물리쳤다!',
       bg: 'assets/arena_raditz_wasteland.jpg',
       enemyHp: 120,
@@ -3330,6 +3367,7 @@ button:active {
       title: '사이어인 왕자',
       place: '붉은 노을의 협곡',
       line: '엘리트 왕자 베지터와의 일대일 승부!',
+      mathTag: '분수 사칙연산',
       winTitle: '베지터를 물리쳤다!',
       bg: 'assets/arena_canyon.jpg',
       enemyHp: 140,
@@ -3369,6 +3407,7 @@ button:active {
       title: '우주의 황제',
       place: '초록 하늘의 나메크별',
       line: '최종 결전! 우주의 황제 프리저를 막아라!',
+      mathTag: '분수·소수 사칙연산',
       winTitle: '프리저를 물리쳤다!',
       bg: 'assets/arena_namek.jpg',
       enemyHp: 160,
@@ -3576,10 +3615,240 @@ button:active {
     return { text: `${a} ${op} ${b} = ?`, ans, choices };
   }
 
+  // ==================== Story fractions & decimals (Stages 3-5) ====================
+  // Every answer is a positive integer; decimals are computed in integer hundredths
+  // (1.5 → 150) and formatted by decStr() so no floating-point artifacts can appear.
+  function gcdInt(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function fracHtml(n, d) {
+    return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+  }
+
+  // 4 choices for fraction/decimal questions: integer ans + 3 distractors,
+  // keeping 1-2 same-last-digit traps and never emitting <= 0 or duplicates.
+  function finishSpecialQuestion(text, html, ans) {
+    const distractors = new Set();
+    const sameLastPool = shuffle([ans + 10, ans - 10, ans + 20, ans - 20].filter(v => v > 0 && v !== ans));
+    const sameLastTarget = Math.random() < 0.55 ? 2 : 1;
+    for (const v of sameLastPool) {
+      if (distractors.size >= sameLastTarget) break;
+      distractors.add(v);
+    }
+    shuffle([ans + 1, ans - 1, ans + 2, ans - 2, ans + 3, ans - 3, ans + 4, ans - 4]).forEach(v => {
+      if (distractors.size < 3 && v !== ans && v > 0) distractors.add(v);
+    });
+    let step = 10;
+    while (distractors.size < 3) {
+      const v = ans + step;
+      if (v !== ans && v > 0) distractors.add(v);
+      step += 10;
+    }
+    return { text, html, ans, choices: shuffle([ans, ...Array.from(distractors)]) };
+  }
+
+  // Same-denominator fraction + / - whose answer is a positive integer.
+  // level 0..2 grows denominators (2-5 → 2-6 → 2-6,8) and numerator size.
+  function makeFractionAddSub(level) {
+    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
+    const maxK = level === 0 ? 2 : (level === 1 ? 3 : 4);
+    const d = dens[randInt(0, dens.length - 1)];
+    const isAdd = Math.random() < 0.5;
+    const cap = Math.min(d * (isAdd ? level + 2 : level + 3), 26);
+    let a = 1, b = d - 1, ans = 1;
+    let found = false;
+    for (let tries = 0; tries < 80; tries++) {
+      const k = randInt(1, maxK);
+      if (isAdd) {
+        const na = randInt(1, cap);
+        const nb = k * d - na;
+        if (nb < 1 || nb > cap) continue;
+        if (na % d === 0 && nb % d === 0) continue; // both whole numbers — too trivial
+        a = na; b = nb; ans = k; found = true; break;
+      } else {
+        const nb = randInt(1, 2 * d - 1);
+        if (nb % d === 0) continue; // would make both fractions whole numbers
+        const na = k * d + nb;
+        if (na > cap) continue;
+        a = na; b = nb; ans = k; found = true; break;
+      }
+    }
+    if (!found) {
+      // guaranteed valid fallbacks: 1/d + (d-1)/d = 1, (d+1)/d - 1/d = 1
+      if (isAdd) { a = 1; b = d - 1; } else { a = d + 1; b = 1; }
+      ans = 1;
+    }
+    const op = isAdd ? '+' : '-';
+    const text = `${a}/${d} ${op} ${b}/${d} = ?`;
+    const html = `${fracHtml(a, d)} ${op} ${fracHtml(b, d)} = ?`;
+    return finishSpecialQuestion(text, html, ans);
+  }
+
+  // Integer × simple fraction (or fraction × integer) → positive integer.
+  function makeFractionMul(level) {
+    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
+    const maxN = level === 0 ? 20 : (level === 1 ? 28 : 36);
+    const maxAns = level === 0 ? 16 : (level === 1 ? 22 : 30);
+    let d = 2, a = 1, n = 4, ans = 2, found = false;
+    for (let tries = 0; tries < 80; tries++) {
+      const dd = dens[randInt(0, dens.length - 1)];
+      const na = randInt(1, dd - 1);
+      if (gcdInt(na, dd) !== 1) continue; // lowest terms only
+      const tMax = Math.min(6, Math.floor(maxN / dd), Math.floor(maxAns / na));
+      if (tMax < 1) continue;
+      const t = randInt(1, tMax);
+      d = dd; a = na; n = dd * t; ans = na * t; found = true; break;
+    }
+    if (!found) { d = 2; a = 1; n = 4; ans = 2; } // 4 × 1/2 = 2
+    const fracFirst = Math.random() < 0.5;
+    const text = fracFirst ? `${a}/${d} × ${n} = ?` : `${n} × ${a}/${d} = ?`;
+    const html = fracFirst ? `${fracHtml(a, d)} × ${n} = ?` : `${n} × ${fracHtml(a, d)} = ?`;
+    return finishSpecialQuestion(text, html, ans);
+  }
+
+  // Integer ÷ simple fraction (lowest terms, proper or slightly improper) → positive integer.
+  // n ÷ (a/d) = d·t where n = a·t.
+  function makeFractionDiv(level) {
+    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
+    const maxN = level === 0 ? 20 : (level === 1 ? 24 : 30);
+    const maxK = level === 0 ? 12 : (level === 1 ? 16 : 20);
+    const pImproper = level === 0 ? 0.2 : (level === 1 ? 0.32 : 0.4);
+    let d = 2, a = 1, n = 4, ans = 8, found = false;
+    for (let tries = 0; tries < 120; tries++) {
+      const dd = dens[randInt(0, dens.length - 1)];
+      const improper = Math.random() < pImproper;
+      const lo = improper ? dd + 1 : 1;
+      const hi = improper ? dd + (dd <= 3 ? 2 : 1) : dd - 1;
+      const na = randInt(lo, hi);
+      if (gcdInt(na, dd) !== 1) continue;
+      const tMax = Math.min(8, Math.floor(maxN / na), Math.floor(maxK / dd));
+      if (tMax < 1) continue;
+      const t = randInt(1, tMax);
+      d = dd; a = na; n = na * t; ans = dd * t; found = true; break;
+    }
+    if (!found) { d = 2; a = 1; n = 4; ans = 8; } // 4 ÷ 1/2 = 8
+    const text = `${n} ÷ ${a}/${d} = ?`;
+    const html = `${n} ÷ ${fracHtml(a, d)} = ?`;
+    return finishSpecialQuestion(text, html, ans);
+  }
+
+  // Decimals live in integer hundredths (1.5 → 150) and are formatted by decStr().
+  function decStr(h) {
+    const w = Math.floor(h / 100), f = h % 100;
+    if (f === 0) return String(w);
+    if (f % 10 === 0) return w + '.' + (f / 10);
+    return w + '.' + (f < 10 ? '0' + f : f);
+  }
+  const DEC_TENTHS = (() => {
+    const arr = [];
+    for (let h = 10; h <= 290; h += 10) { if (h % 100 !== 0) arr.push(h); }
+    return arr;
+  })();
+  const DEC_QUARTERS = [25, 75, 125, 175, 225];
+  const DEC_NICE = DEC_TENTHS.concat(DEC_QUARTERS); // 0.1-2.9 and 0.25/0.75/1.25/1.75/2.25
+
+  // Decimal + / - : decimal parts cancel to a whole number (e.g. 1.5 + 2.5 = 4, 4.2 - 1.2 = 3).
+  function makeDecimalAddSub(level) {
+    const maxK = level === 0 ? 6 : (level === 1 ? 8 : 10);
+    const fracParts = [10, 20, 30, 40, 50, 60, 70, 80, 90, 25, 75];
+    const q = fracParts[randInt(0, fracParts.length - 1)];
+    if (Math.random() < 0.5) {
+      const q2 = 100 - q;
+      const k = randInt(2, maxK);
+      const w1 = randInt(0, Math.min(k - 1, 4));
+      const w2 = k - 1 - w1;
+      const aH = w1 * 100 + q, bH = w2 * 100 + q2;
+      const text = `${decStr(aH)} + ${decStr(bH)} = ?`;
+      return finishSpecialQuestion(text, null, k);
+    }
+    const k = randInt(1, maxK);
+    const wb = randInt(0, 3);
+    const aH = (k + wb) * 100 + q, bH = wb * 100 + q;
+    const text = `${decStr(aH)} - ${decStr(bH)} = ?`;
+    return finishSpecialQuestion(text, null, k);
+  }
+
+  // Decimal × integer (either order) → positive integer (e.g. 1.5 × 4 = 6, 0.25 × 8 = 2).
+  function makeDecimalMul(level) {
+    const maxN = level === 0 ? 20 : (level === 1 ? 25 : 30);
+    const maxAns = level === 0 ? 15 : (level === 1 ? 20 : 30);
+    const pool = DEC_NICE.filter(h => h <= 250);
+    let dH = 150, n = 4, ans = 6, found = false;
+    for (let tries = 0; tries < 120; tries++) {
+      const cand = pool[randInt(0, pool.length - 1)];
+      const g = gcdInt(cand, 100);
+      const baseN = 100 / g;              // smallest integer that clears the decimal
+      const baseAns = cand / g;           // = cand * baseN / 100
+      const tMax = Math.min(6, Math.floor(maxN / baseN), Math.floor(maxAns / baseAns));
+      if (tMax < 1) continue;
+      const t = randInt(1, tMax);
+      dH = cand; n = baseN * t; ans = baseAns * t; found = true; break;
+    }
+    if (!found) { dH = 150; n = 4; ans = 6; } // 1.5 × 4 = 6
+    const decFirst = Math.random() < 0.5;
+    const text = decFirst ? `${decStr(dH)} × ${n} = ?` : `${n} × ${decStr(dH)} = ?`;
+    return finishSpecialQuestion(text, null, ans);
+  }
+
+  // Whole or decimal ÷ decimal → positive integer (e.g. 3 ÷ 0.5 = 6, 4.5 ÷ 1.5 = 3).
+  function makeDecimalDiv(level) {
+    const maxA = level === 0 ? 1200 : (level === 1 ? 1600 : 2000);
+    const maxK = level === 0 ? 8 : (level === 1 ? 12 : 16);
+    const pool = DEC_NICE.filter(h => h <= 250);
+    let aH = 300, dH = 50, ans = 6, found = false;
+    for (let tries = 0; tries < 240; tries++) {
+      const cand = pool[randInt(0, pool.length - 1)];
+      const k = randInt(2, maxK);
+      const prod = cand * k;
+      if (prod > maxA || prod < 10) continue;
+      // keep the dividend tidy: whole, tenths, or quarter steps only
+      if (prod % 10 !== 0 && prod % 25 !== 0) continue;
+      aH = prod; dH = cand; ans = k; found = true; break;
+    }
+    if (!found) { aH = 300; dH = 50; ans = 6; } // 3 ÷ 0.5 = 6
+    const text = `${decStr(aH)} ÷ ${decStr(dH)} = ?`;
+    return finishSpecialQuestion(text, null, ans);
+  }
+
+  // Stage 4/5 fraction mix: +/− 40%, × 30%, ÷ 30%
+  function makeFractionMixed(ph) {
+    const r = Math.random();
+    if (r < 0.40) return makeFractionAddSub(ph);
+    if (r < 0.70) return makeFractionMul(ph);
+    return makeFractionDiv(ph);
+  }
+
+  // Stage 5 decimal mix: +/− 33%, × 33%, ÷ 34%
+  function makeDecimalMixed(ph) {
+    const r = Math.random();
+    if (r < 0.33) return makeDecimalAddSub(ph);
+    if (r < 0.66) return makeDecimalMul(ph);
+    return makeDecimalDiv(ph);
+  }
+
   // Story Mode arithmetic: double progression = stage (1..5) × phase (1..3, by enemy HP)
   // level 0 (stage 1 opening) → level 14 (stage 5 climax): numbers grow step by step and ×/÷ get more weight.
+  // Stage 3 adds fraction +/−, Stage 4 fraction +,−,×,÷, Stage 5 fraction and decimal +,−,×,÷.
   function makeStoryQuestion(stage, phase) {
-    const lvl = (stage.no - 1) * 3 + Math.max(0, Math.min(2, (phase || 1) - 1));
+    const ph = Math.max(0, Math.min(2, (phase || 1) - 1)); // 0..2 within the stage
+    const lvl = (stage.no - 1) * 3 + ph;
+
+    if (stage.no >= 3) {
+      const roll = Math.random();
+      if (stage.no === 3) {
+        if (roll < [0.42, 0.46, 0.50][ph]) return makeFractionAddSub(ph);
+      } else if (stage.no === 4) {
+        if (roll < [0.50, 0.55, 0.60][ph]) return makeFractionMixed(ph);
+      } else {
+        const pFrac = [0.28, 0.30, 0.32][ph];
+        if (roll < pFrac) return makeFractionMixed(ph);
+        if (roll < pFrac + [0.32, 0.35, 0.38][ph]) return makeDecimalMixed(ph);
+      }
+    }
+
     const pAdd = 0.36 - lvl * 0.012;  // 0.36 → 0.19
     const pMul = 0.20 + lvl * 0.010;  // 0.20 → 0.34
     const pDiv = 0.14 + lvl * 0.011;  // 0.14 → 0.29
@@ -3918,6 +4187,7 @@ button:active {
           <div class="story-meta">
             <span class="story-stars">${stars}</span>
             <span class="story-hp">적 체력 ${s.enemyHp}</span>
+            ${s.mathTag ? '<span class="story-math-tag">' + s.mathTag + '</span>' : ''}
           </div>
           <div class="story-line">${s.line}</div>
         </div>
@@ -4437,8 +4707,14 @@ button:active {
 
     const qp1 = document.getElementById('q-p1');
     const qp2 = document.getElementById('q-p2');
-    qp1.textContent = q.text;
-    qp2.textContent = q.text;
+    if (q.html) {
+      // Stacked fractions (Story Stages 3-5) are our own markup, built from numbers only
+      qp1.innerHTML = q.html;
+      qp2.innerHTML = q.html;
+    } else {
+      qp1.textContent = q.text;
+      qp2.textContent = q.text;
+    }
     qp1.classList.remove('pop'); qp2.classList.remove('pop');
     void qp1.offsetWidth;
     qp1.classList.add('pop'); qp2.classList.add('pop');
