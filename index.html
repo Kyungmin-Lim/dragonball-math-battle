@@ -2953,7 +2953,7 @@ button:active {
           </div>
           <div class="ov-vs">VS</div>
           <div class="ov-fighter p2" id="se-enemy">
-            <img id="se-enemy-img" src="assets/tien_lose.jpg" alt="천진반">
+            <img id="se-enemy-img" src="assets/tien_lose.jpg?v=fix2" alt="천진반">
             <span class="ov-name" id="se-enemy-name">천진반</span>
           </div>
         </div>
@@ -2975,7 +2975,7 @@ button:active {
               <div class="result-cut-badge" id="se-win-badge">🏆 승리!</div>
             </div>
             <div class="result-cut lose" id="se-cut-lose">
-              <img id="se-lose-img" src="assets/tien_lose.jpg" alt="패자">
+              <img id="se-lose-img" src="assets/tien_lose.jpg?v=fix2" alt="패자">
               <div class="result-cut-badge" id="se-lose-badge">😭 패배</div>
             </div>
           </div>
@@ -3017,7 +3017,7 @@ button:active {
       </div>
       <div class="ov-vs">VS</div>
       <div class="ov-fighter p2" id="si-enemy">
-        <img id="si-enemy-img" src="assets/tien.jpg" alt="천진반">
+        <img id="si-enemy-img" src="assets/tien.jpg?v=fix2" alt="천진반">
         <span class="ov-name" id="si-enemy-name">천진반</span>
       </div>
     </div>
@@ -3178,14 +3178,14 @@ button:active {
     tien: {
       id: 'tien',
       name: '천진반',
-      img: 'assets/tien.jpg',
-      atkImg: 'assets/tien_dodon_atk.jpg',
+      img: 'assets/tien.jpg?v=fix2',
+      atkImg: 'assets/tien_dodon_atk.jpg?v=fix2',
       color: '#22c55e',
       dark: '#15803d',
       skills: [
-        { name: '도돈파!', kind: 'laser', min: 8, max: 11, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/tien_dodon_atk.jpg', pos: 'center 22%' },
-        { name: '태양권!', kind: 'beam', min: 9, max: 12, color: '#fef08a', dark: '#f59e0b', atkImg: 'assets/tien_solar_atk.jpg', pos: 'center 30%' },
-        { name: '기공포!!!', kind: 'beam', ult: true, min: 13, max: 17, color: '#fbbf24', dark: '#b45309', atkImg: 'assets/tien_kikoho_atk.jpg', pos: 'center 22%' }
+        { name: '도돈파!', kind: 'laser', min: 8, max: 11, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/tien_dodon_atk.jpg?v=fix2', pos: 'center 22%' },
+        { name: '태양권!', kind: 'beam', min: 9, max: 12, color: '#fef08a', dark: '#f59e0b', atkImg: 'assets/tien_solar_atk.jpg?v=fix2', pos: 'center 30%' },
+        { name: '기공포!!!', kind: 'beam', ult: true, min: 13, max: 17, color: '#fbbf24', dark: '#b45309', atkImg: 'assets/tien_kikoho_atk.jpg?v=fix2', pos: 'center 22%' }
       ]
     },
     raditz: {
@@ -3827,11 +3827,19 @@ button:active {
     return STORY_CHARS[id] || findChar(id);
   }
 
+  // Cache-busting for re-generated art (outfit fixes: Piccolo lose, Tien x6)
+  const ART_VER = {
+    'assets/piccolo_lose.jpg': 'fix2',
+    'assets/tien_win.jpg': 'fix2',
+    'assets/tien_lose.jpg': 'fix2'
+  };
+  function artUrl(u) { return (u && ART_VER[u]) ? u + '?v=' + ART_VER[u] : u; }
+
   function preloadStoryStage(stage) {
     const chars = [storyChar(stage.heroId), storyChar(stage.enemyId)];
     const urls = [stage.bg];
     chars.forEach(c => {
-      urls.push(c.img, c.atkImg, `assets/${c.id}_win.jpg`, `assets/${c.id}_lose.jpg`);
+      urls.push(c.img, c.atkImg, artUrl(`assets/${c.id}_win.jpg`), artUrl(`assets/${c.id}_lose.jpg`));
       c.skills.forEach(s => urls.push(s.atkImg));
     });
     const jobs = urls.filter(Boolean).map(u => new Promise(res => {
@@ -4111,8 +4119,8 @@ button:active {
     const se = document.getElementById('screen-story-end');
     se.style.setProperty('--ov-bg', `url("${st.bg}")`);
     document.getElementById('se-stage-label').textContent = win ? `STAGE ${st.no} 클리어!` : `STAGE ${st.no} 패배…`;
-    document.getElementById('se-hero-img').src = win ? `assets/${hero.id}_win.jpg` : `assets/${hero.id}_lose.jpg`;
-    document.getElementById('se-enemy-img').src = win ? `assets/${enemy.id}_lose.jpg` : `assets/${enemy.id}_win.jpg`;
+    document.getElementById('se-hero-img').src = artUrl(win ? `assets/${hero.id}_win.jpg` : `assets/${hero.id}_lose.jpg`);
+    document.getElementById('se-enemy-img').src = artUrl(win ? `assets/${enemy.id}_lose.jpg` : `assets/${enemy.id}_win.jpg`);
     document.getElementById('se-hero-img').alt = hero.name;
     document.getElementById('se-enemy-img').alt = enemy.name;
     document.getElementById('se-hero-name').textContent = hero.name;
@@ -4148,13 +4156,13 @@ button:active {
     const winBadge = document.getElementById('se-win-badge');
     const loseBadge = document.getElementById('se-lose-badge');
     if (win) {
-      winImg.src = `assets/${hero.id}_win.jpg`;
-      loseImg.src = `assets/${enemy.id}_lose.jpg`;
+      winImg.src = artUrl(`assets/${hero.id}_win.jpg`);
+      loseImg.src = artUrl(`assets/${enemy.id}_lose.jpg`);
       winBadge.textContent = `🏆 ${hero.name}`;
       loseBadge.textContent = `😭 ${enemy.name}`;
     } else {
-      winImg.src = `assets/${enemy.id}_win.jpg`;
-      loseImg.src = `assets/${hero.id}_lose.jpg`;
+      winImg.src = artUrl(`assets/${enemy.id}_win.jpg`);
+      loseImg.src = artUrl(`assets/${hero.id}_lose.jpg`);
       winBadge.textContent = `🏆 ${enemy.name}`;
       loseBadge.textContent = `😭 ${hero.name}`;
     }
@@ -4583,8 +4591,8 @@ button:active {
   const imgCache = {};
   function preloadAllCutins() {
     CHARACTERS.forEach(c => {
-      const winImg = `assets/${c.id}_win.jpg`;
-      const loseImg = `assets/${c.id}_lose.jpg`;
+      const winImg = artUrl(`assets/${c.id}_win.jpg`);
+      const loseImg = artUrl(`assets/${c.id}_lose.jpg`);
       [c.img, c.atkImg, winImg, loseImg, ...c.skills.map(s => s.atkImg)].forEach(url => {
         if (!url || imgCache[url]) return;
         const im = new Image();
@@ -4829,8 +4837,8 @@ button:active {
       ? (state.mode === '2p' ? '리안' : 'CPU')
       : '아빠';
 
-    document.getElementById('res-win-img').src = `assets/${wChar.id}_win.jpg`;
-    document.getElementById('res-lose-img').src = `assets/${lChar.id}_lose.jpg`;
+    document.getElementById('res-win-img').src = artUrl(`assets/${wChar.id}_win.jpg`);
+    document.getElementById('res-lose-img').src = artUrl(`assets/${lChar.id}_lose.jpg`);
     document.getElementById('res-win-badge').textContent = `🏆 ${label} ${wChar.name}`;
     document.getElementById('res-lose-badge').textContent = `😭 ${loseLabel} ${lChar.name}`;
 
