@@ -3927,7 +3927,10 @@ button:active {
     });
   }
 
-  function clearStoryTimers() {
+  function clearStoryTimers(keepBubbles) {
+    // keepBubbles: true during the short gap before the next 3-2-1 countdown, so mid-battle
+    // speech bubbles are allowed to finish instead of being cut off when the countdown starts.
+    if (keepBubbles) return;
     storyTimers.forEach(id => clearTimeout(id));
     storyTimers = [];
     storyDlg = null;
@@ -3936,7 +3939,9 @@ button:active {
   function hideSpeechBubbles() {
     ['bubble-p1', 'bubble-p2'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.classList.remove('show');
+      if (!el) return;
+      el.classList.remove('show');
+      el.textContent = '';
     });
   }
 
@@ -4053,6 +4058,8 @@ button:active {
     document.getElementById('si-stage').textContent = `STAGE ${st.no} · ${st.title}`;
     document.getElementById('si-hero-img').src = hero.img;
     document.getElementById('si-enemy-img').src = enemy.img;
+    document.getElementById('si-hero-img').alt = hero.name;
+    document.getElementById('si-enemy-img').alt = enemy.name;
     document.getElementById('si-hero-name').textContent = hero.name;
     document.getElementById('si-enemy-name').textContent = enemy.name;
     document.getElementById('q-p1').textContent = '준비!';
@@ -4106,6 +4113,8 @@ button:active {
     document.getElementById('se-stage-label').textContent = win ? `STAGE ${st.no} 클리어!` : `STAGE ${st.no} 패배…`;
     document.getElementById('se-hero-img').src = win ? `assets/${hero.id}_win.jpg` : `assets/${hero.id}_lose.jpg`;
     document.getElementById('se-enemy-img').src = win ? `assets/${enemy.id}_lose.jpg` : `assets/${enemy.id}_win.jpg`;
+    document.getElementById('se-hero-img').alt = hero.name;
+    document.getElementById('se-enemy-img').alt = enemy.name;
     document.getElementById('se-hero-name').textContent = hero.name;
     document.getElementById('se-enemy-name').textContent = enemy.name;
 
@@ -4162,8 +4171,8 @@ button:active {
         const nxEnemy = storyChar(nx.enemyId);
         unlock.className = 'se-unlock';
         unlock.innerHTML = unlockedNew
-          ? `🔓 <strong>STAGE ${nx.no} 해금!</strong><br>${nx.title} · ${nxEnemy.name}과의 대결!`
-          : `▶ <strong>STAGE ${nx.no} 도전 가능!</strong><br>${nx.title} · ${nxEnemy.name}과의 대결!`;
+          ? `🔓 <strong>STAGE ${nx.no} 해금!</strong><br>${nx.title} · ${nxEnemy.name}와의 대결!`
+          : `▶ <strong>STAGE ${nx.no} 도전 가능!</strong><br>${nx.title} · ${nxEnemy.name}와의 대결!`;
       }
     } else {
       unlock.className = 'se-unlock';
@@ -4179,7 +4188,8 @@ button:active {
     document.getElementById('btn-se-next').style.display = (win && st.no < 5) ? '' : 'none';
   }
 
-  function clearAllTimers() {
+  function clearAllTimers(opts) {
+    const keepStoryBubbles = !!(opts && opts.keepStoryBubbles);
     if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
     if (cpuTickTimer) { clearInterval(cpuTickTimer); cpuTickTimer = null; }
     if (nextQTimer) { clearTimeout(nextQTimer); nextQTimer = null; }
@@ -4188,10 +4198,12 @@ button:active {
     if (resTimer) { clearTimeout(resTimer); resTimer = null; }
     if (stunTimers[1]) { clearTimeout(stunTimers[1]); stunTimers[1] = null; }
     if (stunTimers[2]) { clearTimeout(stunTimers[2]); stunTimers[2] = null; }
-    clearStoryTimers();
-    hideSpeechBubbles();
-    hideStoryIntro();
-    if (typeof resetAllFx === 'function') resetAllFx();
+    clearStoryTimers(keepStoryBubbles);
+    if (!keepStoryBubbles) {
+      hideSpeechBubbles();
+      hideStoryIntro();
+    }
+    if (typeof resetAllFx === 'function') resetAllFx(keepStoryBubbles);
     const cdWrap = document.getElementById('fx-countdown');
     if (cdWrap) cdWrap.classList.remove('show');
     const cpuFill = document.getElementById('cpu-think-fill');
@@ -4352,7 +4364,8 @@ button:active {
 
   function startCountdownThenQuestion() {
     if (!match || match.ended) return;
-    clearAllTimers();
+    // Keep any mid-battle speech bubbles alive while 3-2-1 starts
+    clearAllTimers({ keepStoryBubbles: true });
     match.locked = true;
     match.stunned[1] = false;
     match.stunned[2] = false;
@@ -4587,9 +4600,9 @@ button:active {
     fxTimers.forEach(id => clearTimeout(id));
     fxTimers = [];
   }
-  function resetAllFx() {
+  function resetAllFx(keepBubbles) {
     clearFxTimers();
-    hideSpeechBubbles();
+    if (!keepBubbles) hideSpeechBubbles();
     const cutinImg = document.getElementById('fx-cutin-img');
     const cutinBg = document.getElementById('fx-cutin-bg');
     if (cutinImg) {
