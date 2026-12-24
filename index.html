@@ -3650,35 +3650,56 @@ button:active {
     return { text, html, ans, choices: shuffle([ans, ...Array.from(distractors)]) };
   }
 
-  // Same-denominator fraction + / - whose answer is a positive integer.
-  // level 0..2 grows denominators (2-5 → 2-6 → 2-6,8) and numerator size.
-  function makeFractionAddSub(level) {
-    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
-    const maxK = level === 0 ? 2 : (level === 1 ? 3 : 4);
-    const d = dens[randInt(0, dens.length - 1)];
+  // ==================== Story difficulty tiers (Stages 3-5) ====================
+  // Fractions & decimals only appear from Stage 3 on. Each helper takes a "tier":
+  //   0..2 = Stage 3 phases 1..3 (fraction +/− only)
+  //   3..5 = Stage 4 phases 1..3 (fraction +,−,×,÷)
+  //   6..8 = Stage 5 phases 1..3 (fraction +,−,×,÷ and decimal +,−,×,÷)
+  // Every answer is a positive integer; decimals live in integer hundredths so no
+  // floating-point artifacts can appear.
+
+  // Same-denominator fraction + / - whose answer is a positive integer (1..maxK).
+  // Denominators, answer size and numerator cap grow with the tier.
+  const FRAC_ADDSUB_TIERS = [
+    { dens: [2, 3, 4, 5], maxK: 2, cap: 14 },           // 0  Stage 3 · phase 1
+    { dens: [2, 3, 4, 5, 6], maxK: 3, cap: 18 },        // 1  Stage 3 · phase 2
+    { dens: [3, 4, 5, 6, 8, 10], maxK: 5, cap: 30 },    // 2  Stage 3 · phase 3
+    { dens: [3, 4, 5, 6, 8, 10], maxK: 4, cap: 26 },    // 3  Stage 4 · phase 1
+    { dens: [4, 5, 6, 8, 10, 12], maxK: 5, cap: 32 },   // 4  Stage 4 · phase 2
+    { dens: [4, 5, 6, 8, 10, 12], maxK: 6, cap: 36 },   // 5  Stage 4 · phase 3
+    { dens: [5, 6, 8, 10, 12], maxK: 5, cap: 36 },      // 6  Stage 5 · phase 1
+    { dens: [5, 6, 8, 10, 12, 15], maxK: 6, cap: 40 },  // 7  Stage 5 · phase 2
+    { dens: [6, 8, 10, 12, 15, 16], maxK: 6, cap: 44 }  // 8  Stage 5 · phase 3
+  ];
+
+  function makeFractionAddSub(tier) {
+    const T = FRAC_ADDSUB_TIERS[Math.max(0, Math.min(FRAC_ADDSUB_TIERS.length - 1, tier || 0))];
     const isAdd = Math.random() < 0.5;
-    const cap = Math.min(d * (isAdd ? level + 2 : level + 3), 26);
-    let a = 1, b = d - 1, ans = 1;
-    let found = false;
-    for (let tries = 0; tries < 80; tries++) {
-      const k = randInt(1, maxK);
+    let d = 2, a = 1, b = 1, ans = 1, found = false;
+    for (let tries = 0; tries < 200; tries++) {
+      d = T.dens[randInt(0, T.dens.length - 1)];
+      const k = randInt(1, T.maxK);
+      const total = k * d;
       if (isAdd) {
-        const na = randInt(1, cap);
-        const nb = k * d - na;
-        if (nb < 1 || nb > cap) continue;
+        const lo = Math.max(1, total - T.cap);
+        const hi = Math.min(T.cap, total - 1);
+        if (hi < lo) continue;
+        const na = randInt(lo, hi);
+        const nb = total - na;
         if (na % d === 0 && nb % d === 0) continue; // both whole numbers — too trivial
         a = na; b = nb; ans = k; found = true; break;
       } else {
-        const nb = randInt(1, 2 * d - 1);
+        const nbMax = Math.min(T.cap - total, 2 * d - 1);
+        if (nbMax < 1) continue;
+        const nb = randInt(1, nbMax);
         if (nb % d === 0) continue; // would make both fractions whole numbers
-        const na = k * d + nb;
-        if (na > cap) continue;
-        a = na; b = nb; ans = k; found = true; break;
+        a = total + nb; b = nb; ans = k; found = true; break;
       }
     }
     if (!found) {
-      // guaranteed valid fallbacks: 1/d + (d-1)/d = 1, (d+1)/d - 1/d = 1
-      if (isAdd) { a = 1; b = d - 1; } else { a = d + 1; b = 1; }
+      // guaranteed valid fallbacks: 1/2 + 1/2 = 1, 3/2 - 1/2 = 1
+      d = 2;
+      if (isAdd) { a = 1; b = 1; } else { a = 3; b = 1; }
       ans = 1;
     }
     const op = isAdd ? '+' : '-';
@@ -3688,16 +3709,26 @@ button:active {
   }
 
   // Integer × simple fraction (or fraction × integer) → positive integer.
-  function makeFractionMul(level) {
-    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
-    const maxN = level === 0 ? 20 : (level === 1 ? 28 : 36);
-    const maxAns = level === 0 ? 16 : (level === 1 ? 22 : 30);
+  const FRAC_MUL_TIERS = [
+    { dens: [2, 3, 4, 5], maxN: 20, maxAns: 12, maxT: 6 },              // 0
+    { dens: [2, 3, 4, 5, 6], maxN: 28, maxAns: 16, maxT: 6 },           // 1
+    { dens: [3, 4, 5, 6, 8, 10], maxN: 36, maxAns: 20, maxT: 6 },       // 2
+    { dens: [3, 4, 5, 6, 8, 10], maxN: 36, maxAns: 22, maxT: 6 },       // 3
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 44, maxAns: 26, maxT: 8 },      // 4
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 48, maxAns: 30, maxT: 8 },      // 5
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 48, maxAns: 30, maxT: 8 },      // 6
+    { dens: [5, 6, 8, 10, 12, 15], maxN: 60, maxAns: 32, maxT: 8 },     // 7
+    { dens: [5, 6, 8, 10, 12, 15, 16], maxN: 72, maxAns: 36, maxT: 8 }  // 8
+  ];
+
+  function makeFractionMul(tier) {
+    const T = FRAC_MUL_TIERS[Math.max(0, Math.min(FRAC_MUL_TIERS.length - 1, tier || 0))];
     let d = 2, a = 1, n = 4, ans = 2, found = false;
-    for (let tries = 0; tries < 80; tries++) {
-      const dd = dens[randInt(0, dens.length - 1)];
+    for (let tries = 0; tries < 120; tries++) {
+      const dd = T.dens[randInt(0, T.dens.length - 1)];
       const na = randInt(1, dd - 1);
       if (gcdInt(na, dd) !== 1) continue; // lowest terms only
-      const tMax = Math.min(6, Math.floor(maxN / dd), Math.floor(maxAns / na));
+      const tMax = Math.min(T.maxT, Math.floor(T.maxN / dd), Math.floor(T.maxAns / na));
       if (tMax < 1) continue;
       const t = randInt(1, tMax);
       d = dd; a = na; n = dd * t; ans = na * t; found = true; break;
@@ -3711,20 +3742,29 @@ button:active {
 
   // Integer ÷ simple fraction (lowest terms, proper or slightly improper) → positive integer.
   // n ÷ (a/d) = d·t where n = a·t.
-  function makeFractionDiv(level) {
-    const dens = level === 0 ? [2, 3, 4, 5] : (level === 1 ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8]);
-    const maxN = level === 0 ? 20 : (level === 1 ? 24 : 30);
-    const maxK = level === 0 ? 12 : (level === 1 ? 16 : 20);
-    const pImproper = level === 0 ? 0.2 : (level === 1 ? 0.32 : 0.4);
+  const FRAC_DIV_TIERS = [
+    { dens: [2, 3, 4, 5], maxN: 20, maxQ: 12, maxT: 6, pImproper: 0.20 },            // 0
+    { dens: [2, 3, 4, 5, 6], maxN: 28, maxQ: 16, maxT: 6, pImproper: 0.25 },         // 1
+    { dens: [3, 4, 5, 6, 8, 10], maxN: 36, maxQ: 20, maxT: 6, pImproper: 0.30 },     // 2
+    { dens: [3, 4, 5, 6, 8, 10], maxN: 36, maxQ: 20, maxT: 8, pImproper: 0.30 },     // 3
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 48, maxQ: 24, maxT: 8, pImproper: 0.40 },    // 4
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 48, maxQ: 28, maxT: 8, pImproper: 0.45 },    // 5
+    { dens: [4, 5, 6, 8, 10, 12], maxN: 48, maxQ: 28, maxT: 8, pImproper: 0.45 },    // 6
+    { dens: [5, 6, 8, 10, 12, 15], maxN: 60, maxQ: 32, maxT: 10, pImproper: 0.50 },  // 7
+    { dens: [5, 6, 8, 10, 12, 15, 16], maxN: 72, maxQ: 36, maxT: 10, pImproper: 0.55 } // 8
+  ];
+
+  function makeFractionDiv(tier) {
+    const T = FRAC_DIV_TIERS[Math.max(0, Math.min(FRAC_DIV_TIERS.length - 1, tier || 0))];
     let d = 2, a = 1, n = 4, ans = 8, found = false;
-    for (let tries = 0; tries < 120; tries++) {
-      const dd = dens[randInt(0, dens.length - 1)];
-      const improper = Math.random() < pImproper;
+    for (let tries = 0; tries < 160; tries++) {
+      const dd = T.dens[randInt(0, T.dens.length - 1)];
+      const improper = Math.random() < T.pImproper;
       const lo = improper ? dd + 1 : 1;
       const hi = improper ? dd + (dd <= 3 ? 2 : 1) : dd - 1;
       const na = randInt(lo, hi);
       if (gcdInt(na, dd) !== 1) continue;
-      const tMax = Math.min(8, Math.floor(maxN / na), Math.floor(maxK / dd));
+      const tMax = Math.min(T.maxT, Math.floor(T.maxN / na), Math.floor(T.maxQ / dd));
       if (tMax < 1) continue;
       const t = randInt(1, tMax);
       d = dd; a = na; n = na * t; ans = dd * t; found = true; break;
@@ -3744,45 +3784,57 @@ button:active {
   }
   const DEC_TENTHS = (() => {
     const arr = [];
-    for (let h = 10; h <= 290; h += 10) { if (h % 100 !== 0) arr.push(h); }
+    for (let h = 10; h <= 390; h += 10) { if (h % 100 !== 0) arr.push(h); }
     return arr;
   })();
-  const DEC_QUARTERS = [25, 75, 125, 175, 225];
-  const DEC_NICE = DEC_TENTHS.concat(DEC_QUARTERS); // 0.1-2.9 and 0.25/0.75/1.25/1.75/2.25
+  const DEC_QUARTERS = [25, 75, 125, 175, 225, 275, 325, 375];
+  const DEC_NICE = DEC_TENTHS.concat(DEC_QUARTERS); // 0.1-3.9 and 0.25/0.75/…/3.75
 
-  // Decimal + / - : decimal parts cancel to a whole number (e.g. 1.5 + 2.5 = 4, 4.2 - 1.2 = 3).
+  // Decimal + / - : decimal parts cancel to a whole number (e.g. 1.5 + 2.5 = 4, 3.75 + 4.25 = 8).
+  const DEC_ADDSUB_TIERS = [
+    { maxK: 8, maxW: 4, parts: [10, 20, 30, 40, 50, 60, 70, 80, 90, 25, 75] },                              // 0
+    { maxK: 10, maxW: 5, parts: [10, 30, 50, 70, 90, 25, 75, 5, 95, 15, 85] },                             // 1
+    { maxK: 12, maxW: 6, parts: [10, 30, 50, 70, 90, 25, 75, 5, 95, 15, 85, 35, 65, 45, 55] }              // 2
+  ];
+
   function makeDecimalAddSub(level) {
-    const maxK = level === 0 ? 6 : (level === 1 ? 8 : 10);
-    const fracParts = [10, 20, 30, 40, 50, 60, 70, 80, 90, 25, 75];
-    const q = fracParts[randInt(0, fracParts.length - 1)];
+    const T = DEC_ADDSUB_TIERS[Math.max(0, Math.min(DEC_ADDSUB_TIERS.length - 1, level || 0))];
+    const q = T.parts[randInt(0, T.parts.length - 1)];
     if (Math.random() < 0.5) {
       const q2 = 100 - q;
-      const k = randInt(2, maxK);
-      const w1 = randInt(0, Math.min(k - 1, 4));
+      const k = randInt(2, T.maxK);
+      const lo1 = Math.max(0, k - 1 - T.maxW);
+      const hi1 = Math.min(k - 1, T.maxW);
+      const w1 = randInt(lo1, hi1);
       const w2 = k - 1 - w1;
       const aH = w1 * 100 + q, bH = w2 * 100 + q2;
       const text = `${decStr(aH)} + ${decStr(bH)} = ?`;
       return finishSpecialQuestion(text, null, k);
     }
-    const k = randInt(1, maxK);
-    const wb = randInt(0, 3);
+    const k = randInt(1, T.maxK);
+    const wb = randInt(0, T.maxW);
     const aH = (k + wb) * 100 + q, bH = wb * 100 + q;
     const text = `${decStr(aH)} - ${decStr(bH)} = ?`;
     return finishSpecialQuestion(text, null, k);
   }
 
-  // Decimal × integer (either order) → positive integer (e.g. 1.5 × 4 = 6, 0.25 × 8 = 2).
+  // Decimal × integer (either order) → positive integer (e.g. 1.5 × 4 = 6, 2.5 × 8 = 20, 3.75 × 4 = 15).
+  const DEC_MUL_TIERS = [
+    { maxH: 250, maxN: 24, maxAns: 18, maxT: 6 },  // 0  Stage 5 · phase 1
+    { maxH: 300, maxN: 36, maxAns: 24, maxT: 8 },  // 1  Stage 5 · phase 2
+    { maxH: 375, maxN: 48, maxAns: 30, maxT: 8 }   // 2  Stage 5 · phase 3
+  ];
+
   function makeDecimalMul(level) {
-    const maxN = level === 0 ? 20 : (level === 1 ? 25 : 30);
-    const maxAns = level === 0 ? 15 : (level === 1 ? 20 : 30);
-    const pool = DEC_NICE.filter(h => h <= 250);
+    const T = DEC_MUL_TIERS[Math.max(0, Math.min(DEC_MUL_TIERS.length - 1, level || 0))];
+    const pool = DEC_NICE.filter(h => h <= T.maxH);
     let dH = 150, n = 4, ans = 6, found = false;
-    for (let tries = 0; tries < 120; tries++) {
+    for (let tries = 0; tries < 160; tries++) {
       const cand = pool[randInt(0, pool.length - 1)];
       const g = gcdInt(cand, 100);
       const baseN = 100 / g;              // smallest integer that clears the decimal
       const baseAns = cand / g;           // = cand * baseN / 100
-      const tMax = Math.min(6, Math.floor(maxN / baseN), Math.floor(maxAns / baseAns));
+      const tMax = Math.min(T.maxT, Math.floor(T.maxN / baseN), Math.floor(T.maxAns / baseAns));
       if (tMax < 1) continue;
       const t = randInt(1, tMax);
       dH = cand; n = baseN * t; ans = baseAns * t; found = true; break;
@@ -3793,17 +3845,22 @@ button:active {
     return finishSpecialQuestion(text, null, ans);
   }
 
-  // Whole or decimal ÷ decimal → positive integer (e.g. 3 ÷ 0.5 = 6, 4.5 ÷ 1.5 = 3).
+  // Whole or decimal ÷ decimal → positive integer (e.g. 3 ÷ 0.5 = 6, 7.5 ÷ 1.5 = 5, 10.5 ÷ 0.5 = 21).
+  const DEC_DIV_TIERS = [
+    { maxH: 250, maxA: 1500, maxK: 14 },  // 0  Stage 5 · phase 1
+    { maxH: 300, maxA: 2000, maxK: 18 },  // 1  Stage 5 · phase 2
+    { maxH: 375, maxA: 2500, maxK: 24 }   // 2  Stage 5 · phase 3
+  ];
+
   function makeDecimalDiv(level) {
-    const maxA = level === 0 ? 1200 : (level === 1 ? 1600 : 2000);
-    const maxK = level === 0 ? 8 : (level === 1 ? 12 : 16);
-    const pool = DEC_NICE.filter(h => h <= 250);
+    const T = DEC_DIV_TIERS[Math.max(0, Math.min(DEC_DIV_TIERS.length - 1, level || 0))];
+    const pool = DEC_NICE.filter(h => h <= T.maxH);
     let aH = 300, dH = 50, ans = 6, found = false;
-    for (let tries = 0; tries < 240; tries++) {
+    for (let tries = 0; tries < 300; tries++) {
       const cand = pool[randInt(0, pool.length - 1)];
-      const k = randInt(2, maxK);
+      const k = randInt(2, T.maxK);
       const prod = cand * k;
-      if (prod > maxA || prod < 10) continue;
+      if (prod > T.maxA || prod < 10) continue;
       // keep the dividend tidy: whole number or one decimal place only
       if (prod % 10 !== 0) continue;
       aH = prod; dH = cand; ans = k; found = true; break;
@@ -3813,39 +3870,88 @@ button:active {
     return finishSpecialQuestion(text, null, ans);
   }
 
-  // Stage 4/5 fraction mix: +/− 40%, × 30%, ÷ 30%
-  function makeFractionMixed(ph) {
+  // Stage 4/5 fraction mix: +/−, ×, ÷ weights shift toward ×/÷ as the phase climbs.
+  function makeFractionMixed(tier, ph) {
+    const w = [[0.45, 0.28, 0.27], [0.35, 0.32, 0.33], [0.30, 0.33, 0.37]][ph] || [0.40, 0.30, 0.30];
     const r = Math.random();
-    if (r < 0.40) return makeFractionAddSub(ph);
-    if (r < 0.70) return makeFractionMul(ph);
-    return makeFractionDiv(ph);
+    if (r < w[0]) return makeFractionAddSub(tier);
+    if (r < w[0] + w[1]) return makeFractionMul(tier);
+    return makeFractionDiv(tier);
   }
 
-  // Stage 5 decimal mix: +/− 33%, × 33%, ÷ 34%
+  // Stage 5 decimal mix: +/−, ×, ÷ weights shift toward ×/÷ as the phase climbs.
   function makeDecimalMixed(ph) {
+    const w = [[0.40, 0.30, 0.30], [0.34, 0.33, 0.33], [0.30, 0.34, 0.36]][ph] || [0.34, 0.33, 0.33];
     const r = Math.random();
-    if (r < 0.33) return makeDecimalAddSub(ph);
-    if (r < 0.66) return makeDecimalMul(ph);
+    if (r < w[0]) return makeDecimalAddSub(ph);
+    if (r < w[0] + w[1]) return makeDecimalMul(ph);
     return makeDecimalDiv(ph);
   }
 
-  // Story Mode arithmetic: double progression = stage (1..5) × phase (1..3, by enemy HP)
-  // level 0 (stage 1 opening) → level 14 (stage 5 climax): numbers grow step by step and ×/÷ get more weight.
-  // Stage 3 adds fraction +/−, Stage 4 fraction +,−,×,÷, Stage 5 fraction and decimal +,−,×,÷.
-  function makeStoryQuestion(stage, phase) {
-    const ph = Math.max(0, Math.min(2, (phase || 1) - 1)); // 0..2 within the stage
-    const lvl = (stage.no - 1) * 3 + ph;
+  // ---- Story integer tables: [stage 1..5] → [phase 1..3] ----
+  // + : max of a / max of b
+  const STORY_ADD_A = [[18, 24, 30], [36, 44, 52], [50, 60, 70], [60, 75, 90], [75, 90, 105]];
+  const STORY_ADD_B = [[10, 14, 18], [20, 28, 34], [30, 38, 46], [36, 46, 56], [44, 54, 64]];
+  // − : max of b / max of answer
+  const STORY_SUB_B = [[9, 12, 15], [15, 20, 25], [22, 28, 34], [30, 38, 46], [38, 48, 58]];
+  const STORY_SUB_R = [[9, 12, 15], [16, 22, 28], [24, 32, 40], [32, 42, 52], [42, 52, 62]];
+  // × : per level (stage·3 + phase), list of [aMin, aMax, bMin, bMax, weight]
+  const STORY_MUL = [
+    // Stage 1 — times table warm-up
+    [[2, 9, 2, 9, 1.0]],
+    [[2, 9, 2, 9, 1.0]],
+    [[3, 9, 3, 9, 1.0]],
+    // Stage 2 — times table + teen × small
+    [[4, 9, 4, 9, 0.65], [11, 15, 2, 6, 0.35]],
+    [[4, 9, 4, 9, 0.55], [11, 15, 2, 6, 0.45]],
+    [[4, 9, 4, 9, 0.45], [11, 15, 2, 6, 0.55]],
+    // Stage 3 — teen × 3~8, intro of 2-digit × 2-digit
+    [[4, 9, 4, 9, 0.40], [12, 16, 3, 6, 0.60]],
+    [[6, 9, 6, 9, 0.35], [12, 19, 3, 8, 0.65]],
+    [[11, 15, 11, 15, 0.35], [12, 19, 3, 8, 0.65]],
+    // Stage 4 — 2-digit × 1-digit and 2-digit × 2-digit
+    [[12, 20, 4, 8, 0.60], [11, 16, 11, 13, 0.40]],
+    [[12, 24, 4, 9, 0.55], [11, 16, 11, 13, 0.45]],
+    [[12, 24, 4, 9, 0.50], [12, 16, 11, 13, 0.50]],
+    // Stage 5 — boss-level 2-digit × 2-digit
+    [[13, 24, 5, 9, 0.55], [12, 16, 11, 15, 0.45]],
+    [[13, 29, 5, 9, 0.50], [12, 19, 11, 15, 0.50]],
+    [[14, 29, 5, 9, 0.50], [13, 19, 11, 15, 0.50]]
+  ];
+  // ÷ : per level, [divisor min, divisor max, quotient min, quotient max]
+  const STORY_DIV = [
+    // Stage 1 — simple ÷, quotient 2~9
+    [2, 9, 2, 7], [2, 9, 2, 8], [2, 9, 2, 9],
+    // Stage 2 — quotient 3~12
+    [3, 9, 3, 10], [3, 9, 3, 11], [3, 9, 3, 12],
+    // Stage 3
+    [3, 9, 4, 12], [4, 10, 4, 13], [4, 10, 5, 14],
+    // Stage 4 — divisor 3~12, quotient 4~15
+    [4, 10, 5, 14], [4, 12, 5, 15], [5, 12, 6, 15],
+    // Stage 5
+    [5, 12, 6, 16], [5, 12, 6, 17], [5, 12, 6, 18]
+  ];
 
-    if (stage.no >= 3) {
+  // Story Mode arithmetic: double progression = stage (1..5) × phase (1..3, by enemy HP).
+  // Stage 1 opens with a gentle warm-up; every stage widens integer sizes and shifts more
+  // weight onto ×/÷, then onto fractions (Stage 3 +/− → Stage 4 all four → Stage 5 with decimals).
+  // The stage mathematics share ramps up inside each stage too (e.g. Stage 5: 70% → 80% → 85%).
+  function makeStoryQuestion(stage, phase) {
+    const no = stage.no;
+    const ph = Math.max(0, Math.min(2, (phase || 1) - 1)); // 0..2 within the stage
+    const lvl = (no - 1) * 3 + ph;
+
+    if (no >= 3) {
       const roll = Math.random();
-      if (stage.no === 3) {
-        if (roll < [0.42, 0.46, 0.50][ph]) return makeFractionAddSub(ph);
-      } else if (stage.no === 4) {
-        if (roll < [0.50, 0.55, 0.60][ph]) return makeFractionMixed(ph);
+      if (no === 3) {
+        if (roll < [0.45, 0.55, 0.65][ph]) return makeFractionAddSub(ph);
+      } else if (no === 4) {
+        if (roll < [0.55, 0.65, 0.75][ph]) return makeFractionMixed(3 + ph, ph);
       } else {
-        const pFrac = [0.28, 0.30, 0.32][ph];
-        if (roll < pFrac) return makeFractionMixed(ph);
-        if (roll < pFrac + [0.32, 0.35, 0.38][ph]) return makeDecimalMixed(ph);
+        const pFrac = [0.30, 0.33, 0.35][ph];
+        const pDec = [0.40, 0.47, 0.50][ph];
+        if (roll < pFrac) return makeFractionMixed(6 + ph, ph);
+        if (roll < pFrac + pDec) return makeDecimalMixed(ph);
       }
     }
 
@@ -3861,45 +3967,36 @@ button:active {
 
     let a = 0, b = 0, ans = 0;
     if (op === '+') {
-      const aMax = 18 + lvl * 7;
-      const bMax = 12 + lvl * 6;
-      a = randInt(Math.max(3, Math.round(aMax * 0.35)), aMax);
-      b = randInt(2, bMax);
+      const aMax = STORY_ADD_A[no - 1][ph];
+      const bMax = STORY_ADD_B[no - 1][ph];
+      for (let tries = 0; tries < 6; tries++) {
+        a = randInt(3, aMax); b = randInt(2, bMax);
+        if (no === 1 || (a % 10) + (b % 10) >= 10) break; // Stage 2+: prefer carrying
+      }
       ans = a + b;
     } else if (op === '-') {
-      const bMax = 10 + lvl * 4;
-      const ansMax = 14 + lvl * 5;
-      b = randInt(2, bMax);
-      ans = randInt(3, ansMax);
+      const bMax = STORY_SUB_B[no - 1][ph];
+      const rMax = STORY_SUB_R[no - 1][ph];
+      for (let tries = 0; tries < 6; tries++) {
+        b = randInt(2, bMax); ans = randInt(3, rMax);
+        if (no === 1 || (b % 10) + (ans % 10) >= 10) break; // Stage 2+: prefer borrowing
+      }
       a = b + ans;
     } else if (op === '×') {
-      const r = Math.random();
-      if (lvl <= 2) {
-        a = randInt(2, 9); b = randInt(2, 9);
-      } else if (lvl <= 5) {
-        if (r < 0.55) { a = randInt(3, 9); b = randInt(3, 9); }
-        else { a = randInt(11, 16); b = randInt(2, 6); }
-      } else if (lvl <= 8) {
-        if (r < 0.5) { a = randInt(4, 9); b = randInt(4, 9); }
-        else { a = randInt(12, 19); b = randInt(3, 8); }
-      } else if (lvl <= 11) {
-        if (r < 0.45) { a = randInt(12, 24); b = randInt(3, 9); }
-        else if (r < 0.75) { a = randInt(11, 15); b = randInt(11, 15); }
-        else { a = randInt(6, 9); b = randInt(6, 9); }
-      } else {
-        if (r < 0.5) { a = randInt(13, 29); b = randInt(4, 9); }
-        else { a = randInt(11, 19); b = randInt(11, 19); }
+      const mix = STORY_MUL[lvl] || STORY_MUL[STORY_MUL.length - 1];
+      let r = Math.random();
+      let pick = mix[mix.length - 1];
+      for (let i = 0; i < mix.length; i++) {
+        if (r < mix[i][4]) { pick = mix[i]; break; }
+        r -= mix[i][4];
       }
+      a = randInt(pick[0], pick[1]);
+      b = randInt(pick[2], pick[3]);
       ans = a * b;
     } else {
-      let divMax, quoMax;
-      if (lvl <= 2) { divMax = 9; quoMax = 9; }
-      else if (lvl <= 5) { divMax = 9; quoMax = 12; }
-      else if (lvl <= 8) { divMax = 9; quoMax = 13; }
-      else if (lvl <= 11) { divMax = 12; quoMax = 15; }
-      else { divMax = 12; quoMax = 16; }
-      b = randInt(2, divMax);
-      ans = randInt(2, quoMax);
+      const row = STORY_DIV[lvl] || STORY_DIV[STORY_DIV.length - 1];
+      b = randInt(row[0], row[1]);
+      ans = randInt(row[2], row[3]);
       a = b * ans;
     }
     return finishQuestion(a, b, op, ans);
