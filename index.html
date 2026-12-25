@@ -888,6 +888,7 @@ button:active {
   font-size: clamp(32px, 9vw, 48px);
   padding: 8px 26px;
   margin-bottom: 6px;
+  min-height: calc(1.86em + 24px);
 }
 
 .q-banner.pop {
@@ -908,6 +909,22 @@ button:active {
   0% { transform: rotate(180deg) scale(0.84); }
   70% { transform: rotate(180deg) scale(1.06); }
   100% { transform: rotate(180deg) scale(1); }
+}
+
+/* Battle-mode (2P / 1P vs CPU) question banners: a stacked fraction (.frac = 2 lines) is
+   taller than plain integer text or '준비!'. The banner sits in #arena's flex column beside
+   .fighters-stage (flex: 1), so a height change between question types would push both
+   fighters up/down. Reserve the tallest (fraction) height once — the same approach as the
+   story banner below — so the arena layout never shifts. */
+.battle-2p .q-banner,
+.battle-1p .q-banner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  white-space: nowrap;
+  min-height: calc(1.86em + 15px);
 }
 
 /* Stacked fractions inside the question banner (Story Stages 3-5) */
@@ -1824,6 +1841,7 @@ button:active {
     order: -1;
     font-size: clamp(30px, 3.6vw, 46px);
     padding: 8px 26px;
+    min-height: calc(1.86em + 24px);
   }
   .battle-2p .choices-grid {
     gap: 10px;
@@ -3764,6 +3782,7 @@ button:active {
   // Math Question Generator
   function makeQuestion() {
     if (match && match.isStory && match.stage) return makeStoryQuestion(match.stage, match.story.phase);
+    if (state.diff === 'hard') return makeHardQuestion();
     let pool = ['+', '-', '×', '÷'];
     if (state.ops === 'addsub') pool = ['+', '-'];
     if (state.ops === 'muldiv') pool = ['×', '÷'];
@@ -3775,14 +3794,6 @@ button:active {
       else if (op === '-') { b = randInt(2, 15); ans = randInt(2, 18); a = b + ans; }
       else if (op === '×') { a = randInt(2, 9); b = randInt(2, 9); ans = a * b; }
       else { b = randInt(2, 9); ans = randInt(2, 9); a = b * ans; }
-    } else if (state.diff === 'hard') {
-      if (op === '+') { a = randInt(48, 289); b = randInt(37, 249); ans = a + b; }
-      else if (op === '-') { b = randInt(35, 220); ans = randInt(42, 260); a = b + ans; }
-      else if (op === '×') {
-        if (Math.random() < 0.5) { a = randInt(12, 29); b = randInt(4, 12); }
-        else { a = randInt(11, 22); b = randInt(11, 18); }
-        ans = a * b;
-      } else { b = randInt(4, 15); ans = randInt(6, 24); a = b * ans; }
     } else {
       // normal (default, great for 10yo + dad)
       if (op === '+') { a = randInt(12, 78); b = randInt(11, 69); ans = a + b; }
@@ -4218,6 +4229,133 @@ button:active {
     return finishQuestion(a, b, op, ans);
   }
 
+  // ==================== Battle "hard" mode (2P / 1P vs CPU) ====================
+  // Hard mode stays mental-math friendly:
+  //  - 3-digit − 2-digit subtraction that always needs borrowing (받아내림)
+  //  - 3-digit + 2-digit addition that always needs carrying (받아올림)
+  //  - multiplication only in friendly shapes (1-digit × 2-digit, ×10s, 11×n, 12×n,
+  //    15×even, 25×multiple of 4) — never an arbitrary 2-digit × 2-digit
+  //  - fraction & decimal +, −, ×, ÷ reusing the story generators; every answer is a
+  //    positive integer (finishSpecialQuestion keeps choices positive & unique)
+  function colBorrowNeeded(a, b) {
+    let borrow = false, c = 0, x = a, y = b;
+    while (y > 0 || c > 0) {
+      const da = x % 10, db = (y % 10) + c;
+      if (da < db) { borrow = true; c = 1; } else c = 0;
+      x = Math.floor(x / 10); y = Math.floor(y / 10);
+    }
+    return borrow;
+  }
+  function colCarryNeeded(a, b) {
+    let carry = false, c = 0, x = a, y = b;
+    while (x > 0 || y > 0) {
+      const s = (x % 10) + (y % 10) + c;
+      if (s >= 10) { carry = true; c = 1; } else c = 0;
+      x = Math.floor(x / 10); y = Math.floor(y / 10);
+    }
+    return carry;
+  }
+
+  // 3-digit − 2-digit with a real borrow in the ones or tens place; result stays positive.
+  function makeHardSubBorrow() {
+    for (let tries = 0; tries < 100; tries++) {
+      const a = randInt(100, 520);
+      const b = randInt(14, 98);
+      if (a - b < 10) continue;
+      if (!colBorrowNeeded(a, b)) continue;
+      return finishQuestion(a, b, '-', a - b);
+    }
+    return finishQuestion(312, 87, '-', 225); // 312 − 87 = 225
+  }
+
+  // 3-digit + 2-digit with a real carry in the ones or tens place.
+  function makeHardAddCarry() {
+    for (let tries = 0; tries < 100; tries++) {
+      const a = randInt(105, 520);
+      const b = randInt(14, 98);
+      if (!colCarryNeeded(a, b)) continue;
+      return finishQuestion(a, b, '+', a + b);
+    }
+    return finishQuestion(186, 47, '+', 233); // 186 + 47 = 233
+  }
+
+  // 2-digit × 2-digit / 1-digit × 2-digit that can be done mentally.
+  function makeHardMulFriendly() {
+    const r = randInt(0, 99);
+    let a, b;
+    if (r < 30) {         // single-digit × 2-digit (e.g. 17 × 6)
+      a = randInt(4, 9); b = randInt(13, 29);
+    } else if (r < 55) {  // multiple of 10 × 2-digit (e.g. 20 × 14, 30 × 15)
+      a = randInt(2, 9) * 10; b = randInt(12, 19);
+    } else if (r < 70) {  // 11 × n
+      a = 11; b = randInt(12, 39);
+    } else if (r < 82) {  // 12 × n
+      a = 12; b = randInt(11, 19);
+    } else if (r < 92) {  // 15 × even
+      a = 15; b = randInt(6, 14) * 2;
+    } else {              // 25 × multiple of 4
+      a = 25; b = randInt(1, 4) * 4;
+    }
+    if (Math.random() < 0.5) { const t = a; a = b; b = t; }
+    return finishQuestion(a, b, '×', a * b);
+  }
+
+  function makeHardDiv() {
+    const b = randInt(4, 15);
+    const ans = randInt(6, 24);
+    return finishQuestion(b * ans, b, '÷', ans);
+  }
+
+  // Fractions reuse story tiers 4–5 (denominators 4~12, answers 1~30); decimals use level 1
+  // (tenths/quarters up to 3.0, answers 1~24). Respects the lobby 연산 filter (+− / ×÷).
+  function makeHardFraction() {
+    const ops = state.ops || 'all';
+    if (ops === 'addsub') return makeFractionAddSub(4);
+    if (ops === 'muldiv') return Math.random() < 0.5 ? makeFractionMul(4) : makeFractionDiv(4);
+    const tier = Math.random() < 0.5 ? 4 : 5;
+    const r = Math.random();
+    if (r < 0.40) return makeFractionAddSub(tier);
+    if (r < 0.70) return makeFractionMul(tier);
+    return makeFractionDiv(tier);
+  }
+
+  function makeHardDecimal() {
+    const ops = state.ops || 'all';
+    if (ops === 'addsub') return makeDecimalAddSub(1);
+    if (ops === 'muldiv') return Math.random() < 0.5 ? makeDecimalMul(1) : makeDecimalDiv(1);
+    const r = Math.random();
+    if (r < 0.34) return makeDecimalAddSub(1);
+    if (r < 0.67) return makeDecimalMul(1);
+    return makeDecimalDiv(1);
+  }
+
+  // Weighted hard-mode mix for the chosen 출제 연산 filter:
+  //   전체:   3d−2d 받아내림 20% · 3d+2d 받아올림 12% · 암산 곱셈 20% · 나눗셈 14% · 분수 17% · 소수 17%
+  //   + −  :  뺄셈 20 · 덧셈 12 · 분수 17 · 소수 17 (합계 기준으로 비례 배분)
+  //   × ÷  :  곱셈 20 · 나눗셈 14 · 분수 17 · 소수 17 (합계 기준으로 비례 배분)
+  function makeHardQuestion() {
+    const ops = state.ops || 'all';
+    const table = [];
+    if (ops !== 'muldiv') {
+      table.push([20, makeHardSubBorrow]);
+      table.push([12, makeHardAddCarry]);
+    }
+    if (ops !== 'addsub') {
+      table.push([20, makeHardMulFriendly]);
+      table.push([14, makeHardDiv]);
+    }
+    table.push([17, makeHardFraction]);
+    table.push([17, makeHardDecimal]);
+    let total = 0;
+    for (const t of table) total += t[0];
+    let r = Math.random() * total;
+    for (const t of table) {
+      r -= t[0];
+      if (r < 0) return t[1]();
+    }
+    return table[table.length - 1][1]();
+  }
+
   // Screen switcher
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -4389,6 +4527,8 @@ button:active {
   let resTimer = null;
   let matchSeq = 0;
   let stunTimers = { 1: null, 2: null };
+  // Wrong-answer stun duration for battle (2P / 1P / story share this one timer): 2.8s.
+  const STUN_MS = 2800;
 
   // ==================== STORY MODE LOGIC ====================
   let pendingStoryStage = null;
@@ -5253,7 +5393,7 @@ button:active {
           b.disabled = false;
           b.classList.remove('wrong');
         });
-      }, 2000);
+      }, STUN_MS);
     }
   }
 
