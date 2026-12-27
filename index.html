@@ -3355,7 +3355,6 @@ button:active {
 .v4card .lbl-2 .price b { font-weight: 400; }
 .v4card .lbl-2 .price.free { color: #cfd6e2; font-size: 14px; letter-spacing: .06em; }
 .v4card .lbl-2 .or-free { font-family: var(--font-body), -apple-system, sans-serif; font-size: 11.5px; font-weight: 600; color: #c9a6ff; margin-left: 2px; }
-.v4card .lbl-3 { margin-top: 5px; font-size: 11.5px; font-weight: 700; color: #e8c88a; letter-spacing: .01em; line-height: 1.2; }
 .v4card .lbl-2 .price.only { font-family: var(--font-body), -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; color: #e8c88a; letter-spacing: 0; }
 .v4card .h-sub { margin-top: 8px; font-size: 13px; color: #98a3b8; font-weight: 500; letter-spacing: .005em; }
 .v4card .h-sub b { font-family: 'Bebas Neue', var(--font-display), sans-serif; font-size: 15px; font-weight: 400; letter-spacing: .05em; color: #f0c369; margin: 0 1px; }
@@ -3500,36 +3499,67 @@ button:active {
 .v4card.ti-lightning .plaque { top: -11px; }
 
 /* ============================================================================
-   6) 울트라 챔피언 프레스티지 — 샴페인 골드 × 펄 화이트 티타늄 · 1,000 / 7성구
-   ========================================================================== */
+   드래곤볼 연산배틀 · 6) 오메가 프리즘 (v6) — 3D 멀티패싯 크리스털 베젤 · VI 프리즘 크라운 · 1,000 / MYTHIC
+   - Sculpted 3D multi-faceted crystal bezel: dark hairline recesses + diamond-white specular
+     edge facets + jewel-cut chamfered corners + prominent VI prism crown crest
+   - 베젤 19px: r1+r2+r3+r4 패딩 합 = 19 (아트 박스 292×389 CSS = 584×778 @2x)
+   ============================================================================ */
 .v4card.ti-ultra .frame {
-  border-radius: 26px;
-  box-shadow: 0 0 0 1.4px #fff7e6, 0 0 18px -2px rgba(255, 240, 208, .95), 0 0 54px 2px rgba(206, 224, 255, .34),
-              0 26px 44px -22px rgba(0, 0, 0, .95);
+  border-radius: 0;
+  filter: drop-shadow(0 0 1.2px rgba(206, 250, 255, .98))
+          drop-shadow(0 0 8px rgba(86, 222, 255, .86))
+          drop-shadow(0 0 22px rgba(255, 86, 220, .56))
+          drop-shadow(0 0 46px rgba(255, 196, 78, .40))
+          drop-shadow(0 22px 18px rgba(0, 0, 0, .66));
 }
-.v4card.ti-ultra .clip { border-radius: 26px; }
+.v4card.ti-ultra .clip {
+  border-radius: 0;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+/* r1 — outer faceted holo crystal band: specular white top bevel, dark recesses, sharp spectrum facets */
 .v4card.ti-ultra .r1 {
-  padding: 6px; border-radius: 26px;
+  padding: 8.5px; border-radius: 2px;
   background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0) 0 8px, rgba(255, 250, 236, .60) 8px 9.3px, rgba(255, 255, 255, 0) 9.3px 16px),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0) 0 8px, rgba(112, 80, 26, .34) 8px 9.3px, rgba(255, 255, 255, 0) 9.3px 16px),
-    linear-gradient(135deg, #8a6526 0%, #f6e3b4 13%, #fffaf0 24%, #c79a4a 40%, #7d5a20 54%, #f3dcae 72%, #b0853a 86%, #5e4116 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(70, 46, 10, .85);
+    linear-gradient(180deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, .06) 20%, rgba(6, 10, 44, 0) 46%, rgba(6, 10, 44, .30) 78%, rgba(4, 6, 34, .72) 100%),
+    linear-gradient(112deg, rgba(255, 255, 255, 0) 0 14%, rgba(255, 255, 255, .72) 22%, rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, 0) 40%,
+                    rgba(255, 255, 255, .46) 58%, rgba(255, 255, 255, .08) 65%, rgba(255, 255, 255, 0) 74%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, .24) 0 1px, rgba(4, 8, 40, .30) 1px 2px, rgba(255, 255, 255, 0) 2px 6px),
+    linear-gradient(118deg, #c8feff 0%, #2cc6ff 8%, #2a6cf4 16%, #4a3cf2 24%, #a24eff 31%, #f24fd8 39%, #ff5e8e 46%, #ff9a5e 52%, #ffd24a 59%, #fff2a0 64%, #86ffdc 71%, #2ad6ff 79%, #3a6cff 88%, #b45cff 95%, #ff7ad6 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .96), inset 0 -2px 0 rgba(4, 6, 34, .92),
+    inset 2px 0 0 rgba(255, 255, 255, .80), inset -2px 0 0 rgba(4, 6, 34, .86),
+    0 0 0 .8px rgba(8, 12, 48, .92);
 }
+/* r2 — faceted pearl-titanium inner band (cut segments) + dark hairline recess top/bottom */
 .v4card.ti-ultra .r2 {
-  padding: 10px; border-radius: 20px;
+  padding: 7px; border-radius: 4px;
   background:
-    repeating-linear-gradient(90deg, rgba(128, 138, 158, .16) 0 1px, rgba(255, 255, 255, 0) 1px 6px),
-    linear-gradient(135deg, #fbfaf6 0%, #cfd4dd 18%, #ffffff 34%, #b7bfcd 50%, #eef1f5 66%, #c3cad6 82%, #fbf8f1 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(120, 128, 146, .55);
+    linear-gradient(180deg, rgba(4, 8, 40, .55) 0%, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, .18) 48%, rgba(4, 8, 40, 0) 84%, rgba(4, 8, 40, .58) 100%),
+    repeating-linear-gradient(135deg, #ffffff 0 5px, #b9c5ec 5px 9px, #f8faff 9px 14px, #8c9bd0 14px 18px, #eef2ff 18px 23px, #c3cdf0 23px 28px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(24, 32, 86, .78),
+    inset 1px 0 0 rgba(255, 255, 255, .90), inset -1px 0 0 rgba(24, 32, 86, .72);
 }
+/* r3 — razor rainbow prism hairline */
 .v4card.ti-ultra .r3 {
-  padding: 1.5px; border-radius: 10px;
-  background: linear-gradient(135deg, #fff8e6 0%, #e7c883 24%, #fff4d6 50%, #c39a52 74%, #f6e2b4 100%);
+  padding: 2px; border-radius: 3px;
+  background: linear-gradient(135deg, #a6feff 0%, #3c8cff 18%, #b062ff 36%, #ff5ad8 54%, #ffd45c 74%, #7dffd2 90%, #b6feff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88), inset 0 -1px 0 rgba(4, 8, 40, .86);
 }
-.v4card.ti-ultra .r4 { padding: 1.5px; border-radius: 8.5px; background: linear-gradient(180deg, #2a2013, #4a3a22); }
-.v4card.ti-ultra .art { border-radius: 7px; }
-.v4card.ti-ultra .plaque { top: -16px; }
+/* r4 — deep cosmic navy recess */
+.v4card.ti-ultra .r4 {
+  padding: 1.5px; border-radius: 2px;
+  background: linear-gradient(180deg, #03061c, #0c1444);
+  box-shadow: inset 0 1px 0 rgba(2, 4, 18, .95);
+}
+.v4card.ti-ultra .art { border-radius: 1.5px; }
+.v4card.ti-ultra .plaque {
+  top: -34px; width: 92px; height: 52px;
+  filter: drop-shadow(0 3px 4px rgba(2, 4, 24, .82))
+          drop-shadow(0 0 8px rgba(130, 236, 255, .78))
+          drop-shadow(0 0 16px rgba(255, 90, 220, .44));
+}
+.v4card.ti-ultra .plaque svg { display: block; overflow: visible; }
 
 /* ============================================================================
    PLAQUE (상단 중앙 크레스트) — 베젤 위에만 얹힘 (아트 침범 0)
@@ -3566,17 +3596,17 @@ button:active {
 .v4card .pl-lightning::before { inset: 2.2px; background: linear-gradient(180deg, #23262f, #06070a); }
 .v4card .pl-lightning .pl-txt { color: #ffe9b0; font-size: 13px; text-shadow: 0 1px 0 rgba(0, 0, 0, .8); }
 
-.v4card .pl-ultra { width: 60px; height: 34px; }
+.v4card .pl-ultra { width: 92px; height: 52px; }
 .v4card .pl-ultra svg { display: block; overflow: visible; }
 
 
 /* --- shop v4 tiles --- */
 .sh-agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 10px; }
 @media (min-width: 640px) { .sh-agrid { grid-template-columns: repeat(3, 1fr); } }
-.sh-tile.v4tile { padding: 8px 7px 9px; overflow: hidden; }
+.sh-tile.v4tile { padding: 19px 7px 9px; overflow: hidden; }
 .sh-v4fit { position: relative; width: 100%; }
 .sh-v4fit .v4card { position: absolute; left: 0; top: 0; transform-origin: top left; pointer-events: none; }
-.sh-v4lbl { margin-top: 8px; padding: 0 1px; min-width: 0; }
+.sh-v4lbl { margin-top: 8px; padding: 0 1px; min-width: 0; position: relative; z-index: 3; }
 .sh-v4lbl .r1 { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .sh-v4lbl .rk { font-family: 'Bebas Neue', var(--font-display), sans-serif; font-size: 11px; letter-spacing: .08em; color: #7c8699; line-height: 1; flex: none; }
 .sh-v4lbl .nm { font-family: var(--font-body), -apple-system, sans-serif; font-weight: 800; font-size: 12.5px; letter-spacing: -.02em; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
@@ -3593,7 +3623,6 @@ button:active {
 .sh-v4lbl .r2 .price { display: inline-flex; align-items: center; gap: 3px; font-family: 'Bebas Neue', var(--font-display), sans-serif; font-size: 12px; letter-spacing: .04em; color: #f6dc9c; line-height: 1; flex: none; }
 .sh-v4lbl .r2 .price b { font-weight: 400; }
 .sh-v4lbl .r2 .price.free { color: #cfd6e2; font-family: var(--font-body); font-size: 10px; font-weight: 700; }
-.sh-v4lbl .note { margin-top: 4px; font-family: var(--font-body); font-size: 9px; font-weight: 700; color: #e8c88a; line-height: 1.25; letter-spacing: .01em; white-space: normal; word-break: keep-all; }
 
 /* --- shop preview strip: 9 characters --- */
 .sh-pv-btn { min-width: 46px; padding: 5px 3px 4px; }
@@ -3627,6 +3656,7 @@ button:active {
 .fighter.v4-mini .v4card .r1 { padding: 2px !important; box-shadow: none !important; border-radius: 8px; }
 .fighter.v4-mini .v4card .r2, .fighter.v4-mini .v4card .r3, .fighter.v4-mini .v4card .r4 { padding: 0 !important; border-radius: 6px; background: #141824; }
 .fighter.v4-mini .v4card .art { border-radius: 5px; }
+.fighter.v4-fighter .v4card.ti-ultra .plaque { display: none; }
 
 </style>
 </head>
@@ -6699,8 +6729,8 @@ window.__V4_MASKS = {
       tag: '옵시디언 × 루비 래커 베벨 · 크림슨-블랙 배경 + 루비 오라' },
     { id: 'gold',      rank: 5, name: '솔라 골드',               grade: 'LEGEND', gcls: 'legend', price: 650,  crest: 'V',   bezel: 15.5,
       tag: '브러시드 24K 골드 더블 베젤 · 앰버-골드 배경 + 황금 오라' },
-    { id: 'ultra',     rank: 6, name: '울트라 챔피언 프레스티지', grade: 'MYTHIC', gcls: 'mythic', price: 1000, crest: 'VI',  bezel: 19,
-      tag: '샴페인 골드 × 펄 화이트 · 옵시디언-펄 배경 + 다이아몬드 화이트 오라', note: '코인 구매 전용 · 7성구 보상 아님' }
+    { id: 'ultra',     rank: 6, name: '오메가 프리즘', grade: 'MYTHIC', gcls: 'mythic', price: 1000, crest: 'VI',  bezel: 19,
+      tag: '크리스털 프리즘 블레이드 · 홀로그램 포일 격자 · 프리즘 광선 · 3D 크리스털 베젤 + VI 프리즘 크라운' }
   ];
   const TIER = Object.fromEntries(TIERS.map((t) => [t.id, t]));
 
@@ -6860,56 +6890,234 @@ window.__V4_MASKS = {
     };
   }
 
-  function ornUltra(uid, H) {
-    const R = 26, b = 19;
-    const defs = `
-      <linearGradient id="champ-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff8e6"/><stop offset=".24" stop-color="#e7c883"/><stop offset=".5" stop-color="#fff4d6"/><stop offset=".74" stop-color="#c39a52"/><stop offset="1" stop-color="#f6e2b4"/>
-      </linearGradient>
-      <linearGradient id="starf-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f1d9a4"/><stop offset="1" stop-color="#a67e3e"/>
-      </linearGradient>`;
-    const star = `
-      <path d="${starPath(13.4, 13.4, 7.0, 0.27)}" fill="url(#starf-${uid})" stroke="#7a5a22" stroke-width=".55" stroke-linejoin="miter"/>
-      <circle cx="13.4" cy="13.4" r="1.55" fill="#fffdf6" stroke="#a67e3e" stroke-width=".4"/>
-      <path d="M44 3.2 L26 3.2 A22.8 22.8 0 0 0 3.2 26 L3.2 44" fill="none" stroke="url(#champ-${uid})" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M44 3.2 l2.2 -0.6 l-0.6 2.2 Z" fill="#fff6dc"/>`;
-    let dots = '';
-    for (let x = 42; x <= W - 42; x += 14) {
-      if (x > 128 && x < 202) continue;
-      dots += `<circle cx="${x}" cy="11" r=".95" fill="rgba(146,108,50,.55)"/>`;
-      dots += `<circle cx="${x}" cy="${n1(H - 11)}" r=".95" fill="rgba(146,108,50,.55)"/>`;
-    }
-    for (let y = 44; y <= H - 44; y += 14) {
-      dots += `<circle cx="11" cy="${n1(y)}" r=".95" fill="rgba(146,108,50,.55)"/>`;
-      dots += `<circle cx="${W - 11}" cy="${n1(y)}" r=".95" fill="rgba(146,108,50,.55)"/>`;
-    }
-    const dragonL = `
-      <path d="M128 11.2 C121 5.6, 112 5.8, 109.4 10.4 C107.6 13.6, 113.6 15.6, 116.6 12.8 C118.2 11.2, 116.8 9.6, 114.6 10.2" fill="none" stroke="rgba(140,103,44,.8)" stroke-width="1.15" stroke-linecap="round"/>
-      <path d="M104.2 8.6 L108.6 8.6 L110.8 10.8 L108.6 13 L104.4 12.6 L105.8 10.6 Z" fill="rgba(140,103,44,.82)"/>
-      <circle cx="107.6" cy="10.4" r=".62" fill="#fff8e6"/>
-      <path d="M105.4 8.4 L103.8 6.6" stroke="rgba(140,103,44,.8)" stroke-width=".8" stroke-linecap="round"/>`;
-    const dragonR = `<g transform="translate(${W} 0) scale(-1 1)">${dragonL}</g>`;
-    return {
-      defs, H,
-      body: `<g mask="url(#m-${uid})">
-        <rect x="8.2" y="8.2" width="${W - 16.4}" height="${n1(H - 16.4)}" rx="17.8" fill="none" stroke="rgba(150,112,52,.44)" stroke-width=".7"/>
-        <rect x="13.8" y="13.8" width="${W - 27.6}" height="${n1(H - 27.6)}" rx="12.2" fill="none" stroke="rgba(150,112,52,.44)" stroke-width=".7"/>
-        ${dots}
-        ${dragonL}${dragonR}
-        ${corners4(W, H, star)}
-        <path d="M150 ${n1(H - 11)} H180" stroke="rgba(150,112,52,.7)" stroke-width="1"/>
-        <path d="M165 ${n1(H - 14)} L168 ${n1(H - 11)} L165 ${n1(H - 8)} L162 ${n1(H - 11)} Z" fill="url(#champ-${uid})" stroke="#8a6526" stroke-width=".4"/>
-      </g>`,
-      mask: holeMask(uid, W, H, b - 0.9, R - b + 0.9),
-    };
+  function chamferPath(W0, H0, d, c) {
+    const x0 = d, y0 = d, x1 = W0 - d, y1 = H0 - d;
+    return `M${n1(x0 + c)} ${n1(y0)} L${n1(x1 - c)} ${n1(y0)} L${n1(x1)} ${n1(y0 + c)} L${n1(x1)} ${n1(y1 - c)} L${n1(x1 - c)} ${n1(y1)} L${n1(x0 + c)} ${n1(y1)} L${n1(x0)} ${n1(y1 - c)} L${n1(x0)} ${n1(y0 + c)} Z`;
   }
 
-  const ORN = { classic: ornClassic, gold: ornGold, blue_god: ornBlue, crimson: ornCrimson, lightning: ornLightning, ultra: ornUltra };
+  function chamferHoleMask(uid, W0, H0, d, c) {
+    return `<mask id="m-${uid}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="${W0 + 4}" height="${H0 + 4}">
+      <rect x="-2" y="-2" width="${W0 + 4}" height="${H0 + 4}" fill="#fff"/>
+      <path d="${chamferPath(W0, H0, d, c)}" fill="#000"/>
+    </mask>`;
+  }
+
+  function ornPrism6(uid, H) {
+    const W0 = W, b = 19;
+    const defs = `
+      <linearGradient id="holo-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c8feff"/><stop offset=".12" stop-color="#22c0ff"/><stop offset=".24" stop-color="#2a6cf4"/><stop offset=".36" stop-color="#5a3cf2"/><stop offset=".48" stop-color="#c44cff"/><stop offset=".58" stop-color="#ff4fd0"/><stop offset=".68" stop-color="#ff8a6a"/><stop offset=".78" stop-color="#ffd24a"/><stop offset=".86" stop-color="#fff3a8"/><stop offset=".93" stop-color="#7dffd8"/><stop offset="1" stop-color="#2fd4ff"/>
+      </linearGradient>
+      <linearGradient id="holob-${uid}" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff7ad6"/><stop offset=".25" stop-color="#b45cff"/><stop offset=".5" stop-color="#3fc8ff"/><stop offset=".75" stop-color="#ffe58a"/><stop offset="1" stop-color="#ff8ae0"/>
+      </linearGradient>
+      <linearGradient id="pearl-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d6def8"/><stop offset=".52" stop-color="#ffffff"/><stop offset=".76" stop-color="#b9c4ea"/><stop offset="1" stop-color="#faf8ff"/>
+      </linearGradient>
+      <linearGradient id="cryW-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d9f4ff"/><stop offset="1" stop-color="#8fc4ff"/></linearGradient>
+      <linearGradient id="cryC-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8feff"/><stop offset=".45" stop-color="#35dcff"/><stop offset="1" stop-color="#0a56d0"/></linearGradient>
+      <linearGradient id="cryS-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f4ff"/><stop offset=".42" stop-color="#3a7cff"/><stop offset=".8" stop-color="#1638c8"/><stop offset="1" stop-color="#081c7e"/></linearGradient>
+      <linearGradient id="cryM-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0fd"/><stop offset=".42" stop-color="#ff5ed6"/><stop offset="1" stop-color="#8a0c72"/></linearGradient>
+      <linearGradient id="cryG-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2"/><stop offset=".42" stop-color="#ffd14a"/><stop offset="1" stop-color="#b86a08"/></linearGradient>
+      <linearGradient id="cryV-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eaff"/><stop offset=".45" stop-color="#9a6cff"/><stop offset="1" stop-color="#3a16a8"/></linearGradient>
+      <radialGradient id="glw-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".45" stop-color="#b6f0ff" stop-opacity=".55"/><stop offset="1" stop-color="#ffd0f8" stop-opacity="0"/></radialGradient>`;
+
+    const COL = { w: `url(#cryW-${uid})`, c: `url(#cryC-${uid})`, s: `url(#cryS-${uid})`, m: `url(#cryM-${uid})`, g: `url(#cryG-${uid})`, v: `url(#cryV-${uid})` };
+
+    /* --- jewel-cut chamfered corner crystal (sapphire / magenta / gold / diamond-white facets) --- */
+    const cornerCrystal = (() => {
+      const A = [17, 1.2], B = [52, 1.2], C = [23.5, 18.2], D = [1.2, 52], E = [1.2, 17];
+      const G = [18.8, 18.8];
+      const tri = (p, q, fill, op) => `<path d="M${G[0]} ${G[1]} L${p[0]} ${p[1]} L${q[0]} ${q[1]} Z" fill="${fill}"${op ? ` opacity="${op}"` : ''}/>`;
+      return `<g>
+        ${tri(A, B, COL.w)}
+        ${tri(B, C, COL.s)}
+        ${tri(C, D, COL.m)}
+        ${tri(D, E, COL.g)}
+        ${tri(E, A, COL.c)}
+        <path d="M${A[0]} ${A[1]} L${B[0]} ${B[1]} L${C[0]} ${C[1]} L${D[0]} ${D[1]} L${E[0]} ${E[1]} Z" fill="none" stroke="#ffffff" stroke-width=".95" stroke-linejoin="miter"/>
+        <path d="M${G[0]} ${G[1]} L${A[0]} ${A[1]} M${G[0]} ${G[1]} L${B[0]} ${B[1]} M${G[0]} ${G[1]} L${C[0]} ${C[1]} M${G[0]} ${G[1]} L${D[0]} ${D[1]} M${G[0]} ${G[1]} L${E[0]} ${E[1]}" fill="none" stroke="rgba(255,255,255,.86)" stroke-width=".55"/>
+        <path d="M${A[0]} ${A[1]} L${G[0]} ${G[1]} L${E[0]} ${E[1]} Z" fill="rgba(255,255,255,.26)"/>
+        <path d="M${D[0]} ${D[1]} L${G[0]} ${G[1]} L${C[0]} ${C[1]} Z" fill="rgba(8,6,44,.26)"/>
+        <circle cx="${G[0]}" cy="${G[1]}" r="5.4" fill="url(#glw-${uid})"/>
+        <path d="${starPath(G[0], G[1], 4.0, 0.18)}" fill="#ffffff"/>
+        <path d="${starPath(10.6, 10.4, 2.0, 0.22)}" fill="#ffffff" opacity=".95"/>
+      </g>`;
+    })();
+
+    /* --- diamond-white specular edge facets + dark recess ticks around the bezel --- */
+    const edgeFacets = (() => {
+      let s = '';
+      const seq = ['c', 'm', 'g', 's', 'w', 'v'];
+      for (let side = 0; side < 2; side++) {
+        const y0 = side ? H - 4.0 : 4.0;
+        const dir = side ? -1 : 1;
+        for (let x = 54; x <= W0 - 54 - 12; x += 12) {
+          if (x + 12 > 116 && x < 214) continue;
+          const t = Math.round((x - 54) / 12);
+          const c1 = COL[seq[t % 6]], c2 = COL[seq[(t + 3) % 6]];
+          s += `<path d="M${x} ${y0} L${x + 12} ${y0} L${x + 6} ${n1(y0 + dir * 7.4)} Z" fill="${c1}" stroke="rgba(255,255,255,.88)" stroke-width=".55" stroke-linejoin="miter"/>`;
+          s += `<path d="M${x} ${y0} L${x + 6} ${n1(y0 + dir * 7.4)} L${x + 6} ${y0} Z" fill="rgba(255,255,255,.44)"/>`;
+          s += `<path d="M${x + 6} ${n1(y0 + dir * 7.4)} L${x + 12} ${y0} L${x + 12} ${n1(y0 + dir * 3.0)} Z" fill="rgba(5,9,40,.74)"/>`;
+          s += `<path d="M${x + 3} ${n1(y0 + dir * 9.4)} L${x + 9} ${n1(y0 + dir * 9.4)} L${x + 6} ${n1(y0 + dir * 13.4)} Z" fill="${c2}" stroke="rgba(255,255,255,.72)" stroke-width=".45"/>`;
+          s += `<path d="M${x + 6} ${n1(y0 + dir * 13.4)} L${x + 9} ${n1(y0 + dir * 9.4)} L${x + 9} ${n1(y0 + dir * 12.2)} Z" fill="rgba(5,9,40,.62)"/>`;
+        }
+      }
+      for (let side = 0; side < 2; side++) {
+        const x0 = side ? W0 - 4.0 : 4.0;
+        const dir = side ? -1 : 1;
+        for (let y = 62; y <= H - 62 - 12; y += 12) {
+          if (Math.abs(y + 6 - H / 2) < 22) continue;
+          const t = Math.round((y - 62) / 12);
+          const c1 = COL[seq[(t + 1) % 6]], c2 = COL[seq[(t + 4) % 6]];
+          s += `<path d="M${x0} ${y} L${x0} ${y + 12} L${n1(x0 + dir * 7.4)} ${y + 6} Z" fill="${c1}" stroke="rgba(255,255,255,.88)" stroke-width=".55"/>`;
+          s += `<path d="M${x0} ${y} L${n1(x0 + dir * 7.4)} ${y + 6} L${x0} ${y + 6} Z" fill="rgba(255,255,255,.42)"/>`;
+          s += `<path d="M${n1(x0 + dir * 7.4)} ${y + 6} L${x0} ${y + 12} L${n1(x0 + dir * 3.0)} ${y + 12} Z" fill="rgba(5,9,40,.74)"/>`;
+          s += `<path d="M${n1(x0 + dir * 9.4)} ${y + 3} L${n1(x0 + dir * 9.4)} ${y + 9} L${n1(x0 + dir * 13.4)} ${y + 6} Z" fill="${c2}" stroke="rgba(255,255,255,.72)" stroke-width=".45"/>`;
+          s += `<path d="M${n1(x0 + dir * 13.4)} ${y + 6} L${n1(x0 + dir * 9.4)} ${y + 9} L${n1(x0 + dir * 12.2)} ${y + 9} Z" fill="rgba(5,9,40,.62)"/>`;
+        }
+      }
+      return s;
+    })();
+
+    /* --- side faceted gems at mid height --- */
+    const sideGem = `<g>
+        <path d="M-6.2 0 L0 -6.2 L6.2 0 L0 6.2 Z" fill="${COL.s}" stroke="#ffffff" stroke-width=".7"/>
+        <path d="M-6.2 0 L0 -6.2 L0 0 Z" fill="${COL.w}" opacity=".86"/>
+        <path d="M6.2 0 L0 6.2 L0 0 Z" fill="${COL.m}" opacity=".9"/>
+        <path d="M0 0 L0 -6.2 M0 0 L6.2 0" stroke="rgba(255,255,255,.8)" stroke-width=".45"/>
+        <path d="${starPath(0, 0, 2.6, 0.22)}" fill="#ffffff"/>
+      </g>`;
+
+    /* --- corner & side diamond studs / outer diamond accents along the bezel --- */
+    const studAt = (x, y, r, fill) => `<path d="M${n1(x)} ${n1(y - r)} L${n1(x + r * 0.82)} ${n1(y)} L${n1(x)} ${n1(y + r)} L${n1(x - r * 0.82)} ${n1(y)} Z" fill="${fill}" stroke="rgba(255,255,255,.92)" stroke-width=".45"/>`;
+    let studs = '';
+    for (let x = 92; x <= W0 - 92; x += 23) {
+      if (x > 122 && x < 208) continue;
+      studs += studAt(x, 9.0, 2.9, `url(#holob-${uid})`) + studAt(x, H - 9.0, 2.9, `url(#holob-${uid})`);
+    }
+    for (let y = 108; y <= H - 108; y += 24) {
+      if (Math.abs(y - H / 2) < 26) continue;
+      studs += studAt(9.0, y, 2.7, `url(#holo-${uid})`) + studAt(W0 - 9.0, y, 2.7, `url(#holo-${uid})`);
+    }
+
+    /* --- razor-sharp dark hairline recesses + diamond-white specular inner edges --- */
+    const recesses = `
+      <path d="${chamferPath(W0, H, 2.9, 20.0)}" fill="none" stroke="rgba(3,5,26,.92)" stroke-width="1.35"/>
+      <path d="${chamferPath(W0, H, 4.3, 19.0)}" fill="none" stroke="rgba(255,255,255,.74)" stroke-width=".75"/>
+      <path d="${chamferPath(W0, H, 8.4, 14.4)}" fill="none" stroke="rgba(3,5,26,.55)" stroke-width="1.0"/>
+      <path d="${chamferPath(W0, H, 15.4, 9.0)}" fill="none" stroke="rgba(3,5,26,.86)" stroke-width="1.7"/>
+      <path d="${chamferPath(W0, H, 16.6, 8.2)}" fill="none" stroke="url(#pearl-${uid})" stroke-width="1.05"/>`;
+
+    const body = `<g mask="url(#m-${uid})">
+        ${recesses}
+        ${corners4(W0, H, cornerCrystal)}
+        ${edgeFacets}
+        ${studs}
+        <g transform="translate(9.6 ${n1(H / 2)})">${sideGem}</g>
+        <g transform="translate(${W0 - 9.6} ${n1(H / 2)})">${sideGem}</g>
+      </g>`;
+    return { defs, H, body, mask: chamferHoleMask(uid, W0, H, b - 0.9, 6.5) };
+  }
+
+
+  const ORN = { classic: ornClassic, gold: ornGold, blue_god: ornBlue, crimson: ornCrimson, lightning: ornLightning, ultra: ornPrism6 };
 
   /* ---------------- HALO ART (shop cards only; off in battle) ---------------- */
   function haloCommon(uid) {
     return `<filter id="bl-${uid}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>`;
+  }
+
+  function haloPrism6(uid, H) {
+    const vb = `-64 -64 458 ${n1(H + 128)}`;
+    const defs = `
+      <filter id="bl-${uid}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6.5"/></filter>
+      <filter id="bl2-${uid}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+      <linearGradient id="ho-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8fcff"/><stop offset=".16" stop-color="#35c8ff"/><stop offset=".3" stop-color="#5a78ff"/><stop offset=".44" stop-color="#c45aff"/><stop offset=".58" stop-color="#ff5ad8"/><stop offset=".7" stop-color="#ff9a5e"/><stop offset=".82" stop-color="#ffe26e"/><stop offset=".92" stop-color="#7dffd4"/><stop offset="1" stop-color="#4de0ff"/>
+      </linearGradient>
+      <linearGradient id="hc-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d6feff"/><stop offset=".5" stop-color="#b06cff"/><stop offset="1" stop-color="#ff7ad6"/>
+      </linearGradient>
+      <radialGradient id="rc-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5ce8ff" stop-opacity=".68"/><stop offset=".55" stop-color="#2f9cff" stop-opacity=".22"/><stop offset="1" stop-color="#245cff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rm-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5ad8" stop-opacity=".66"/><stop offset=".55" stop-color="#b84cff" stop-opacity=".22"/><stop offset="1" stop-color="#7a2aff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rg-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd874" stop-opacity=".64"/><stop offset=".55" stop-color="#ff8c54" stop-opacity=".20"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rv-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9a6cff" stop-opacity=".64"/><stop offset=".55" stop-color="#5a5cff" stop-opacity=".20"/><stop offset="1" stop-color="#3a3ce0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gw-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".45" stop-color="#c6f4ff" stop-opacity=".52"/><stop offset="1" stop-color="#ffd0f8" stop-opacity="0"/></radialGradient>`;
+
+    const ring = (e, c, strokeW, op) => {
+      const x0 = -e, y0 = -e, x1 = W + e, y1 = H + e, cc = Math.max(4, 16 + e * 0.55);
+      const p = `M${n1(x0 + cc)} ${n1(y0)} L${n1(x1 - cc)} ${n1(y0)} L${n1(x1)} ${n1(y0 + cc)} L${n1(x1)} ${n1(y1 - cc)} L${n1(x1 - cc)} ${n1(y1)} L${n1(x0 + cc)} ${n1(y1)} L${n1(x0)} ${n1(y1 - cc)} L${n1(x0)} ${n1(y0 + cc)} Z`;
+      return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${strokeW}" opacity="${op}" stroke-linejoin="miter"/>`;
+    };
+
+    /* radiating hairline crystal shards around the card border */
+    const shard = (x, y, angDeg, len, w, col) => {
+      const a = angDeg * Math.PI / 180;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const px = -sa, py = ca;
+      const bx = x, by = y, tx = x + ca * len, ty = y + sa * len;
+      const p = `M${n1(bx + px * w)} ${n1(by + py * w)} L${n1(tx)} ${n1(ty)} L${n1(bx - px * w)} ${n1(by - py * w)} Z`;
+      return `<path d="${p}" fill="${col}" stroke="#ffffff" stroke-width=".55" stroke-linejoin="miter"/>
+        <path d="M${n1(bx)} ${n1(by)} L${n1(tx)} ${n1(ty)} L${n1(bx - px * w)} ${n1(by - py * w)} Z" fill="rgba(255,255,255,.42)"/>`;
+    };
+    const shardCols = [`url(#ho-${uid})`, `url(#hc-${uid})`];
+    let shards = '';
+    // top & bottom
+    for (let i = 0; i < 9; i++) {
+      const x = 34 + i * 32.8 + ((i % 3) - 1) * 4;
+      if (Math.abs(x - W / 2) < 26) continue;
+      const len = 12 + (i % 3) * 5;
+      const w = 2.2 + (i % 2) * 0.8;
+      shards += shard(x, -7, -90 + ((i % 3) - 1) * 6, len, w, shardCols[i % 2]);
+      shards += shard(x, H + 7, 90 + ((i % 3) - 1) * 6, len, w, shardCols[(i + 1) % 2]);
+    }
+    // left & right
+    for (let i = 0; i < 8; i++) {
+      const y = 36 + i * 50.5 + ((i % 3) - 1) * 5;
+      if (Math.abs(y - H / 2) < 20) continue;
+      const len = 11 + (i % 3) * 5;
+      const w = 2.2 + (i % 2) * 0.8;
+      shards += shard(-7, y, 180 + ((i % 3) - 1) * 6, len, w, shardCols[(i + 1) % 2]);
+      shards += shard(W + 7, y, 0 + ((i % 3) - 1) * 6, len, w, shardCols[i % 2]);
+    }
+    // diagonal corner shards (longer, clustered)
+    [[-7, -7, -135], [W + 7, -7, -45], [-7, H + 7, 135], [W + 7, H + 7, 45]].forEach(([x, y, a], i) => {
+      shards += shard(x, y, a, 26, 3.4, shardCols[i % 2]);
+      shards += shard(x + (x < W / 2 ? -4 : 4), y + (y < H / 2 ? -2 : 2), a + (i < 2 ? 14 : -14), 16, 2.2, shardCols[(i + 1) % 2]);
+      shards += shard(x + (x < W / 2 ? -2 : 2), y + (y < H / 2 ? 4 : -4), a - (i < 2 ? 16 : -16), 14, 2.0, shardCols[(i + 1) % 2]);
+    });
+
+    const glints = [
+      [-16, -16, 13, '#9ff4ff'], [W + 16, -16, 11, '#ff9ee8'], [-16, H + 16, 11, '#ffe08a'], [W + 16, H + 16, 13, '#c4a6ff'],
+      [W + 24, H * 0.38, 6.0, '#9ff4ff'], [-23, H * 0.62, 6.0, '#ff9ee8'], [W * 0.30, -20, 5.0, '#ffe08a'], [W * 0.70, H + 20, 5.0, '#9ff4ff'],
+      // crisp outer diamond flares flanking the top VI prism crown crest
+      [W / 2 - 46, -22, 5.4, '#9ff4ff'], [W / 2 + 46, -22, 5.4, '#ff9ee8'],
+      [W / 2 - 60, -13, 3.4, '#ffe08a'], [W / 2 + 60, -13, 3.4, '#c4a6ff'],
+    ];
+    const gl = glints.map(([x, y, r, c]) =>
+      `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.0)}" fill="url(#gw-${uid})"/>
+       <path d="${starPath(x, y, r, 0.17)}" fill="#ffffff"/>
+       <path d="${starPath(x, y, r * 1.55, 0.10)}" fill="${c}" opacity=".62"/>`).join('');
+    const dots = [[-30, 62, 1.7], [W + 29, 92, 1.6], [-25, H - 78, 1.6], [W + 30, H - 92, 1.7], [86, -23, 1.5], [W - 88, H + 23, 1.5], [-32, H * 0.28, 1.3], [W + 33, H * 0.72, 1.3], [W * 0.42, -18, 1.2], [W * 0.58, H + 18, 1.2]]
+      .map(([x, y, r]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="#eaf8ff" opacity=".92"/>`).join('');
+
+    const body = `
+      <ellipse cx="0" cy="0" rx="64" ry="58" fill="url(#rc-${uid})"/>
+      <ellipse cx="${W}" cy="0" rx="64" ry="58" fill="url(#rm-${uid})"/>
+      <ellipse cx="0" cy="${n1(H)}" rx="64" ry="58" fill="url(#rg-${uid})"/>
+      <ellipse cx="${W}" cy="${n1(H)}" rx="64" ry="58" fill="url(#rv-${uid})"/>
+      <ellipse cx="0" cy="${n1(H / 2)}" rx="34" ry="${n1(H * 0.30)}" fill="url(#rc-${uid})"/>
+      <ellipse cx="${W}" cy="${n1(H / 2)}" rx="34" ry="${n1(H * 0.30)}" fill="url(#rm-${uid})"/>
+      <ellipse cx="${n1(W / 2)}" cy="-12" rx="74" ry="26" fill="url(#rm-${uid})" opacity=".8"/>
+      ${ring(8, `url(#ho-${uid})`, 13, .55).replace('fill="none"', 'fill="none" filter="url(#bl-' + uid + ')"')}
+      ${ring(8, `url(#ho-${uid})`, 2.6, .96)}
+      ${ring(17, `url(#ho-${uid})`, 1.5, .66)}
+      ${ring(27, `url(#hc-${uid})`, 1.0, .36)}
+      ${shards}
+      <g filter="url(#bl2-${uid})" opacity=".55">${shards}</g>
+      ${gl}${dots}`;
+    return { vb, defs, body };
   }
 
   function haloArt(t, H, uid) {
@@ -6981,52 +7189,75 @@ window.__V4_MASKS = {
         <rect x="-5" y="-5" width="${W + 10}" height="${n1(H + 10)}" rx="31" fill="none" stroke="#ffd384" stroke-width="11" opacity=".34" filter="url(#bl-${uid})"/>
         ${ap}${sparks}`;
     } else if (t.id === 'ultra') {
-      defs += `<radialGradient id="cg-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4dc" stop-opacity=".72"/><stop offset=".5" stop-color="#ffeccd" stop-opacity=".28"/><stop offset="1" stop-color="#e8f0ff" stop-opacity="0"/></radialGradient>
-        <radialGradient id="gl-${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".98"/><stop offset=".4" stop-color="#fff0cf" stop-opacity=".55"/><stop offset="1" stop-color="#dfeaff" stop-opacity="0"/></radialGradient>`;
-      const glints = [[-16, -14, 9], [W + 16, -12, 7], [-14, H + 14, 7], [W + 16, H + 14, 9], [W + 22, 120, 5], [-18, H - 130, 5]];
-      const gl = glints.map(([x, y, r]) => `<circle cx="${x}" cy="${n1(y)}" r="${n1(r * 1.7)}" fill="url(#gl-${uid})"/><path d="${starPath(x, y, r, 0.2)}" fill="#fffaf0"/>`).join('');
-      const dots = [[-28, 70, 1.6], [W + 26, 70, 1.4], [-24, H - 70, 1.4], [W + 28, H - 70, 1.6], [70, -22, 1.4], [W - 76, H + 22, 1.4], [W + 6, -26, 1.2], [-6, H + 26, 1.2]]
-        .map(([x, y, r]) => `<circle cx="${x}" cy="${n1(y)}" r="${r}" fill="#fffdf4" opacity=".9"/>`).join('');
-      body = `
-        <ellipse cx="0" cy="0" rx="60" ry="54" fill="url(#cg-${uid})"/>
-        <ellipse cx="${W}" cy="0" rx="60" ry="54" fill="url(#cg-${uid})"/>
-        <ellipse cx="0" cy="${H}" rx="60" ry="54" fill="url(#cg-${uid})"/>
-        <ellipse cx="${W}" cy="${H}" rx="60" ry="54" fill="url(#cg-${uid})"/>
-        <rect x="-6" y="-6" width="${W + 12}" height="${n1(H + 12)}" rx="32" fill="none" stroke="#fff2d8" stroke-width="13" opacity=".50" filter="url(#bl-${uid})"/>
-        <rect x="-9" y="-9" width="${W + 18}" height="${n1(H + 18)}" rx="35" fill="none" stroke="#c9dcff" stroke-width="9" opacity=".26" filter="url(#bl-${uid})"/>
-        ${gl}${dots}`;
+      const h6 = haloPrism6(uid, H);
+      return { vb: h6.vb, defs: h6.defs, body: h6.body, box: { left: -64, top: -64, w: 458, h: n1(H + 128) } };
     }
-    return { vb, defs, body };
+    return { vb, defs, body, box: { left: -60, top: -60, w: 450, h: n1(H + 120) } };
   }
 
   /* ---------------- PLAQUE ---------------- */
-  function ultraPlaque(uid) {
-    return `<svg width="60" height="34" viewBox="0 0 60 34" aria-hidden="true">
+  function prism6Plaque(uid) {
+    return `<svg width="92" height="52" viewBox="0 0 92 52" aria-hidden="true">
       <defs>
-        <linearGradient id="up-${uid}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fff8e6"/><stop offset=".22" stop-color="#e9cb88"/><stop offset=".48" stop-color="#fff5da"/><stop offset=".72" stop-color="#c69d54"/><stop offset="1" stop-color="#f8e4b8"/>
-        </linearGradient>
-        <linearGradient id="up2-${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#f0e7d6"/><stop offset="1" stop-color="#d6c7ac"/>
-        </linearGradient>
-        <linearGradient id="upc-${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#dfb35c"/><stop offset="1" stop-color="#8f6a26"/>
-        </linearGradient>
+        <linearGradient id="qW-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d4f2ff"/><stop offset="1" stop-color="#7fb4ff"/></linearGradient>
+        <linearGradient id="qC-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaffff"/><stop offset=".45" stop-color="#32d8ff"/><stop offset="1" stop-color="#0a58d2"/></linearGradient>
+        <linearGradient id="qS-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f4ff"/><stop offset=".45" stop-color="#3a7cff"/><stop offset="1" stop-color="#0a1e88"/></linearGradient>
+        <linearGradient id="qM-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0fd"/><stop offset=".45" stop-color="#ff5ad6"/><stop offset="1" stop-color="#8e0c74"/></linearGradient>
+        <linearGradient id="qG-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2"/><stop offset=".45" stop-color="#ffd04a"/><stop offset="1" stop-color="#b86a08"/></linearGradient>
+        <linearGradient id="qV-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eaff"/><stop offset=".45" stop-color="#9a6cff"/><stop offset="1" stop-color="#3a16a8"/></linearGradient>
+        <linearGradient id="qP-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4eafc"/><stop offset="1" stop-color="#b4c0e8"/></linearGradient>
+        <linearGradient id="qH-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8feff"/><stop offset=".3" stop-color="#3a8cff"/><stop offset=".55" stop-color="#b45cff"/><stop offset=".78" stop-color="#ff5ad6"/><stop offset="1" stop-color="#ffd24a"/></linearGradient>
       </defs>
-      <path d="M30 0 L54 9 L54 26 L46 33 L14 33 L6 26 L6 9 Z" fill="url(#up-${uid})" stroke="#6f521e" stroke-width=".7"/>
-      <path d="M30 3.2 L51 11 L51 24.6 L44 30.2 L16 30.2 L9 24.6 L9 11 Z" fill="url(#up2-${uid})" stroke="rgba(140,106,48,.7)" stroke-width=".6"/>
-      <path d="M21.5 18.6 C17.6 14.4, 12.4 15.2, 13.2 18.8 C13.9 21.6, 18 20.6, 17.2 18.3" fill="none" stroke="rgba(140,106,48,.9)" stroke-width="1.05" stroke-linecap="round"/>
-      <path d="M38.5 18.6 C42.4 14.4, 47.6 15.2, 46.8 18.8 C46.1 21.6, 42 20.6, 42.8 18.3" fill="none" stroke="rgba(140,106,48,.9)" stroke-width="1.05" stroke-linecap="round"/>
-      <path d="M22.6 14.6 L25.2 8.6 L28 11.6 L30 6.2 L32 11.6 L34.8 8.6 L37.4 14.6 Z" fill="url(#upc-${uid})" stroke="#6f521e" stroke-width=".55" stroke-linejoin="round"/>
-      <circle cx="25.2" cy="8.2" r="1.05" fill="#fff8e2" stroke="#8f6a26" stroke-width=".4"/>
-      <circle cx="30" cy="5.8" r="1.15" fill="#fff8e2" stroke="#8f6a26" stroke-width=".4"/>
-      <circle cx="34.8" cy="8.2" r="1.05" fill="#fff8e2" stroke="#8f6a26" stroke-width=".4"/>
-      <text x="30" y="26.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="10.5" letter-spacing=".4" fill="#5e4416">VI</text>
+      <!-- outer diamond flares (crisp) -->
+      <circle cx="5.5" cy="23" r="8" fill="url(#qW-${uid})" opacity=".22"/>
+      <circle cx="86.5" cy="23" r="8" fill="url(#qW-${uid})" opacity=".22"/>
+      <path d="${starPath(5.5, 23, 4.8, 0.18)}" fill="#ffffff"/>
+      <path d="${starPath(86.5, 23, 4.8, 0.18)}" fill="#ffffff"/>
+      <path d="M5.5 16.4 V29.6 M-1 23 H12 M86.5 16.4 V29.6 M80 23 H93" stroke="rgba(255,255,255,.62)" stroke-width=".6"/>
+      <!-- crown spires behind the prism gem -->
+      <path d="M13 37 L19.5 11.5 L28.5 24 L26 41 Z" fill="url(#qC-${uid})" stroke="#ffffff" stroke-width=".8" stroke-linejoin="miter"/>
+      <path d="M13 37 L19.5 11.5 L22 25 L20 39 Z" fill="rgba(255,255,255,.45)"/>
+      <path d="M79 37 L72.5 11.5 L63.5 24 L66 41 Z" fill="url(#qM-${uid})" stroke="#ffffff" stroke-width=".8" stroke-linejoin="miter"/>
+      <path d="M79 37 L72.5 11.5 L70 25 L72 39 Z" fill="rgba(255,255,255,.40)"/>
+      <path d="M46 1.2 L56.5 19 L52 45.5 L40 45.5 L35.5 19 Z" fill="url(#qS-${uid})" stroke="#ffffff" stroke-width=".85" stroke-linejoin="miter"/>
+      <path d="M46 1.2 L46 45.5 L40 45.5 L35.5 19 Z" fill="url(#qC-${uid})"/>
+      <path d="M46 1.2 L56.5 19 L46 24 Z" fill="rgba(255,255,255,.42)"/>
+      <circle cx="19.5" cy="11.5" r="1.7" fill="#fffbe6" stroke="#ffffff" stroke-width=".4"/>
+      <circle cx="72.5" cy="11.5" r="1.7" fill="#fffbe6" stroke="#ffffff" stroke-width=".4"/>
+      <circle cx="46" cy="1.8" r="2.2" fill="#ffffff"/>
+      <!-- central faceted hexagonal prism gem -->
+      <g>
+        <path d="M46 10.5 L63 19.2 L63 34.8 L46 43.5 L29 34.8 L29 19.2 Z" fill="url(#qW-${uid})" stroke="#ffffff" stroke-width="1.05" stroke-linejoin="miter"/>
+        <path d="M46 27 L46 10.5 L63 19.2 Z" fill="url(#qC-${uid})"/>
+        <path d="M46 27 L63 19.2 L63 34.8 Z" fill="url(#qM-${uid})"/>
+        <path d="M46 27 L63 34.8 L46 43.5 Z" fill="url(#qG-${uid})"/>
+        <path d="M46 27 L46 43.5 L29 34.8 Z" fill="url(#qV-${uid})"/>
+        <path d="M46 27 L29 34.8 L29 19.2 Z" fill="url(#qS-${uid})"/>
+        <path d="M46 27 L29 19.2 L46 10.5 Z" fill="url(#qW-${uid})"/>
+        <path d="M46 10.5 L63 19.2 L63 34.8 L46 43.5 L29 34.8 L29 19.2 Z" fill="none" stroke="#ffffff" stroke-width="1.05" stroke-linejoin="miter"/>
+        <path d="M46 27 L46 10.5 M46 27 L63 19.2 M46 27 L63 34.8 M46 27 L46 43.5 M46 27 L29 34.8 M46 27 L29 19.2" fill="none" stroke="rgba(255,255,255,.82)" stroke-width=".55"/>
+        <!-- pearl inner plate + VI -->
+        <path d="M46 14.8 L59.5 21.4 L59.5 32.6 L46 39.2 L32.5 32.6 L32.5 21.4 Z" fill="url(#qP-${uid})" stroke="#ffffff" stroke-width=".95" stroke-linejoin="miter"/>
+        <path d="M46 39.2 L59.5 32.6 L59.5 27.6 L46 34.2 L32.5 27.6 L32.5 32.6 Z" fill="rgba(20,30,96,.18)"/>
+        <path d="M46 14.8 L59.5 21.4 L53 24.6 L46 21.2 Z" fill="rgba(255,255,255,.85)"/>
+        <text x="46" y="31.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="10.4" letter-spacing=".3" fill="#0a1446">VI</text>
+        <path d="${starPath(49.5, 16.6, 1.7, 0.2)}" fill="#ffffff"/>
+      </g>
+      <!-- crown band / base -->
+      <path d="M27 44.6 L33 40.6 L37.4 44.2 L41.6 40.6 L46 44.2 L50.4 40.6 L54.6 44.2 L59 40.6 L65 44.6 L62.5 48.6 L29.5 48.6 Z" fill="url(#qG-${uid})" stroke="#ffffff" stroke-width=".65" stroke-linejoin="miter"/>
+      <path d="M29.5 48.6 L62.5 48.6 L60.6 51.4 L31.4 51.4 Z" fill="url(#qS-${uid})" stroke="rgba(255,255,255,.8)" stroke-width=".5"/>
+      <circle cx="46" cy="46.9" r="1.5" fill="#ffffff"/>
+      <circle cx="36.2" cy="46.6" r="1.1" fill="#9ff4ff"/>
+      <circle cx="55.8" cy="46.6" r="1.1" fill="#ff9ee8"/>
+      <!-- arc underline -->
+      <path d="M12 43 A36 36 0 0 1 80 43" fill="none" stroke="url(#qH-${uid})" stroke-width="1.5" opacity=".9"/>
+      <path d="M18 45 A30 30 0 0 1 74 45" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".7"/>
     </svg>`;
   }
 
+
   function plaque(t, uid) {
-    if (t.id === 'ultra') return `<div class="plaque pl-ultra">${ultraPlaque(uid)}</div>`;
+    if (t.id === 'ultra') return `<div class="plaque pl-ultra">${prism6Plaque(uid)}</div>`;
     return `<div class="plaque pl-${t.id}"><span class="pl-txt">${t.crest}</span></div>`;
   }
 
@@ -7040,15 +7271,15 @@ window.__V4_MASKS = {
     const H = frameH(t.bezel);
     const orn = ORN[t.id](uid, H);
     const halo = haloArt(t, H, uid);
-    const haloMarkup = (halo && !opts.compact) ? `<svg class="halo-art" viewBox="${halo.vb}" style="left:-60px;top:-60px;width:450px;height:${n1(H + 120)}px" aria-hidden="true"><defs>${halo.defs}</defs>${halo.body}</svg>` : '';
+    const hb = (halo && halo.box) ? halo.box : { left: -60, top: -60, w: 450, h: n1(H + 120) };
+    const haloMarkup = (halo && !opts.compact) ? `<svg class="halo-art" viewBox="${halo.vb}" style="left:${hb.left}px;top:${hb.top}px;width:${hb.w}px;height:${hb.h}px" aria-hidden="true"><defs>${halo.defs}</defs>${halo.body}</svg>` : '';
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     let labelHTML = '';
     if (!opts.noLabel) {
       const priceTxt = t.price === 0 ? `<span class="price free">무료</span>` : `<span class="price"><b>${t.price.toLocaleString('en-US')}</b> 코인</span>`;
-      const extra = t.id === 'ultra' ? `<div class="lbl-3">${t.note || '코인 구매 전용 · 7성구 보상 아님'}</div>` : '';
       labelHTML = `<div class="lbl">
         <div class="lbl-1"><span class="rk">0${t.rank}</span><span class="nm">${esc(t.name)}</span><span class="pill ${t.gcls}">${esc(t.grade)}</span></div>
-        <div class="lbl-2"><span class="chr">${esc(charName)}</span><span class="sep">·</span>${priceTxt}</div>${extra}
+        <div class="lbl-2"><span class="chr">${esc(charName)}</span><span class="sep">·</span>${priceTxt}</div>
       </div>`;
     }
     return `<article class="v4card ti-${t.id}" data-tier="${t.id}" data-rank="${t.rank}" data-char="${esc(charId)}">
@@ -7572,8 +7803,732 @@ window.__V4_MASKS = {
     x.save(); x.globalAlpha = clamp(rim[1] * 0.8); x.drawImage(band, 0, 0); x.restore();
   }
 
+  /* =====================================================================
+     V6 OMEGA PRISM ART COMPOSITOR
+     (runtime Canvas 2D port of previews/dmb_tier06_v6/tools/v6_art.py)
+     Tier ultra 전용.  v4 파이프라인과 동일한 컷아웃(마스크)을 쓰고
+     배경 → 홀로그램 포일 격자 → 대각 레인보우 리본 → 프리즘 광선 → 아크 →
+     스펙트럴 림 → 크리스털 블레이드 → 스파크 다이아 → 비네트/그레인 →
+     원본 캐릭터 픽셀(무필터) → 1.7px 내곽 림라이트 순서로 합성한다.
+     ===================================================================== */
+  const V6_HUES = [
+    [0.00, 0.52], [0.08, 0.56], [0.18, 0.64], [0.27, 0.76], [0.35, 0.86], [0.46, 0.92],
+    [0.54, 0.086], [0.62, 0.084], [0.72, 0.92], [0.84, 0.64], [0.93, 0.56], [1.00, 0.52]
+  ];
+  function v6Hue(theta) {
+    const t = theta - Math.floor(theta);
+    for (let i = 0; i < V6_HUES.length - 1; i++) {
+      const t0 = V6_HUES[i][0], t1 = V6_HUES[i + 1][0];
+      if (t < t0 || t > t1) continue;
+      const h0 = V6_HUES[i][1], h1 = V6_HUES[i + 1][1];
+      let dh = h1 - h0;
+      if (dh > 0.5) dh -= 1; else if (dh < -0.5) dh += 1;
+      const f = (t - t0) / Math.max(t1 - t0, 1e-6);
+      let h = (h0 + dh * f) % 1; if (h < 0) h += 1;
+      return h;
+    }
+    return V6_HUES[0][1];
+  }
+  const V6_LUT_N = 1024;
+  const V6_LUT = (() => {
+    const a = new Float32Array(V6_LUT_N * 3);
+    for (let i = 0; i < V6_LUT_N; i++) {
+      const h = (i / V6_LUT_N) * 6, k = Math.floor(h), f = h - k;
+      let r, g, b;
+      switch (k % 6) {
+        case 0: r = 1; g = f; b = 0; break;
+        case 1: r = 1 - f; g = 1; b = 0; break;
+        case 2: r = 0; g = 1; b = f; break;
+        case 3: r = 0; g = 1 - f; b = 1; break;
+        case 4: r = f; g = 0; b = 1; break;
+        default: r = 1; g = 0; b = 1 - f; break;
+      }
+      a[i * 3] = r; a[i * 3 + 1] = g; a[i * 3 + 2] = b;
+    }
+    return a;
+  })();
+  function v6Hsv(h, s, v) {
+    h = h - Math.floor(h);
+    const j = (((h * V6_LUT_N) | 0) & (V6_LUT_N - 1)) * 3;
+    const inv = 1 - s, f = 255 * v;
+    return [f * (inv + s * V6_LUT[j]), f * (inv + s * V6_LUT[j + 1]), f * (inv + s * V6_LUT[j + 2])];
+  }
+  function v6HsvCss(h, s, v, a) {
+    const c = v6Hsv(h, s, v);
+    return a == null ? `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a).toFixed(3)})`;
+  }
+  function v6Hash(a, b, c) {
+    const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7 + 13.37) * 43758.5453123;
+    return s - Math.floor(s);
+  }
+  function v6Smooth(e0, e1, x) { let t = (x - e0) / (e1 - e0); t = t < 0 ? 0 : (t > 1 ? 1 : t); return t * t * (3 - 2 * t); }
+  const v6Stats = {};
+
+  /* ---- value noise screen layers (deep navy nebula) ---- */
+  function v6ValueNoise(nw, nh, rng, cells, octaves, pers) {
+    const out = new Float32Array(nw * nh);
+    let amp = 1, tot = 0;
+    for (let o = 0; o < octaves; o++) {
+      const c = Math.max(2, Math.round(cells * Math.pow(2, o)));
+      const g = new Float32Array((c + 1) * (c + 1));
+      for (let i = 0; i < g.length; i++) g[i] = rng();
+      for (let y = 0; y < nh; y++) {
+        const fy = ((y + 0.5) / nh) * c, iy = Math.min(c - 1, Math.floor(fy)), ty = fy - iy;
+        const sy = ty * ty * (3 - 2 * ty);
+        for (let x = 0; x < nw; x++) {
+          const fx = ((x + 0.5) / nw) * c, ix = Math.min(c - 1, Math.floor(fx)), tx = fx - ix;
+          const sx = tx * tx * (3 - 2 * tx);
+          const a = g[iy * (c + 1) + ix], b = g[iy * (c + 1) + ix + 1];
+          const c2 = g[(iy + 1) * (c + 1) + ix], d2 = g[(iy + 1) * (c + 1) + ix + 1];
+          out[y * nw + x] += (a + (b - a) * sx + (c2 - a + (d2 - c2 - b + a) * sx) * sy) * amp;
+        }
+      }
+      tot += amp; amp *= pers;
+    }
+    for (let i = 0; i < out.length; i++) out[i] = Math.min(1, Math.max(0, out[i] / tot));
+    return out;
+  }
+  function v6NoiseScreen(ctx, w, h, rng) {
+    const nw = Math.max(32, Math.round(w / 4)), nh = Math.max(40, Math.round(h / 4));
+    const n1v = v6ValueNoise(nw, nh, rng, 3, 4, 0.55);
+    const n2v = v6ValueNoise(nw, nh, rng, 7, 4, 0.58);
+    const tmp = document.createElement('canvas'); tmp.width = nw; tmp.height = nh;
+    const tx = tmp.getContext('2d');
+    const layers = [
+      [[40, 140, 240], (i) => v6Smooth(0.46, 0.94, 0.6 * n1v[i] + 0.4 * n2v[i]) * 0.26],
+      [[140, 70, 238], (i) => v6Smooth(0.54, 0.96, 0.5 * n1v[i] + 0.5 * n2v[i]) * 0.20]
+    ];
+    layers.forEach(([col, fn]) => {
+      const im = tx.createImageData(nw, nh);
+      for (let i = 0; i < nw * nh; i++) {
+        im.data[i * 4] = col[0]; im.data[i * 4 + 1] = col[1]; im.data[i * 4 + 2] = col[2];
+        im.data[i * 4 + 3] = Math.round(fn(i) * 255);
+      }
+      tx.putImageData(im, 0, 0);
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(tmp, 0, 0, w, h);
+      ctx.restore();
+    });
+  }
+
+  /* ---- 2. holographic diamond-lattice foil mosaic (per-pixel) ---- */
+  function v6FoilLattice(ctx, w, h, k) {
+    const img = ctx.getImageData(0, 0, w, h), d = img.data;
+    const S = 33.0 * k;
+    const ca = Math.SQRT1_2, sa = Math.SQRT1_2;
+    const kSeam = 0.95 * k, kHair = 1.05 * k;
+    const invW = 1 / w, invH = 1 / h, twoPi = Math.PI * 2;
+    const waveXK = 1.95 * invW, waveYK = 1.35 * invH;
+    const sweepXK = twoPi * 1.05 * invW, sweepYK = 0.55 * twoPi * 1.05 * invW;
+    for (let y = 0; y < h; y++) {
+      const uy = (y * sa) / S, vy = (y * ca) / S;
+      const waveY = y * waveYK - 0.85;
+      const sweepY = y * sweepYK - 1.25;
+      let pIu = 1e9, pIv = 1e9, pFac = -1, h1 = 0, h2 = 0, h3 = 0;
+      let idx = y * w * 4;
+      for (let x = 0; x < w; x++, idx += 4) {
+        const uu = (x * ca) / S + uy, vv = (-x * sa) / S + vy;
+        const iu = Math.floor(uu), iv = Math.floor(vv);
+        const pu = uu - iu - 0.5, pv = vv - iv - 0.5;
+        const apu = pu < 0 ? -pu : pu, apv = pv < 0 ? -pv : pv;
+        const facet = apu >= apv ? (pu < 0 ? 0 : 1) : (pv < 0 ? 2 : 3);
+        if (iu !== pIu || iv !== pIv || facet !== pFac) {
+          pIu = iu; pIv = iv; pFac = facet;
+          h1 = v6Hash(iu, iv, facet);
+          h2 = v6Hash(iu + 17, iv - 9, facet + 3);
+          h3 = v6Hash(iu - 31, iv + 23, facet + 5);
+        }
+        const wave = 0.5 + 0.5 * Math.sin(x * waveXK + waveY);
+        let hue = 0.51 + 0.42 * wave + (h2 - 0.5) * 0.11; hue -= Math.floor(hue);
+        let sat = 0.70 + 0.24 * h2;
+        let val = 0.34 + 0.66 * Math.pow(h1, 0.95);
+        const glint = h3 > 0.925 ? 1 : 0;
+        if (glint) { val = 1; sat *= 0.38; hue = (hue + 0.5) % 1; }
+        const su = pu < 0 ? -1 : 1, sv = pv < 0 ? -1 : 1;
+        const m1 = Math.min(0.5 - pu * su, 0.5 - pv * sv);
+        let edge_hi = 1 - m1 / 0.5; if (edge_hi < 0) edge_hi = 0;
+        val += 0.22 * edge_hi * (1 - glint * 0.5); if (val > 1) val = 1;
+        const seam_d = 0.5 - (apu > apv ? apu : apv);
+        let seam_dark = 1 - (seam_d * S) / kSeam; if (seam_dark < 0) seam_dark = 0;
+        const hi_u = (0.5 + pu) * S, hi_v = (0.5 + pv) * S;
+        let hu = 1 - hi_u / kHair, hv = 1 - hi_v / kHair;
+        if (hu < 0) hu = 0; if (hv < 0) hv = 0;
+        const hair = hu > hv ? hu : hv;
+        const sweep = 0.55 + 0.45 * Math.sin(x * sweepXK + sweepY);
+        const a = 0.78 * sweep * (1 - 0.55 * seam_dark);
+        const j = (((hue * V6_LUT_N) | 0) & (V6_LUT_N - 1)) * 3;
+        const inv = 1 - sat, fv = val * 255;
+        const cr = fv * (inv + sat * V6_LUT[j]), cg = fv * (inv + sat * V6_LUT[j + 1]), cb = fv * (inv + sat * V6_LUT[j + 2]);
+        let r = d[idx] / 255, g = d[idx + 1] / 255, b = d[idx + 2] / 255;
+        r += (cr / 255 - r) * a; g += (cg / 255 - g) * a; b += (cb / 255 - b) * a;
+        const sd = seam_dark * 0.52;
+        r += (0.015686 - r) * sd; g += (0.031373 - g) * sd; b += (0.133333 - b) * sd;
+        const hs = hair * (0.30 + 0.26 * sweep) * (1 - glint * 0.6);
+        r = 1 - (1 - r) * (1 - 0.909804 * hs);
+        g = 1 - (1 - g) * (1 - 0.956863 * hs);
+        b = 1 - (1 - b) * (1 - hs);
+        d[idx] = r * 255 + 0.5; d[idx + 1] = g * 255 + 0.5; d[idx + 2] = b * 255 + 0.5;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ---- 3. diagonal specular rainbow ribbons ---- */
+  function v6RainbowRibbons(ctx, w, h, k) {
+    const q = w / 584;
+    const cx = w * 0.5, cy = h * 0.40;
+    const specs = [[-29, -46, 19, 0.78], [-29, 44, 10, 0.62], [-29, 98, 3, 0.55],
+                   [36, -24, 13, 0.62], [36, 76, 3.2, 0.46], [-63, 0, 4, 0.40]];
+    const L = w * 1.05;
+    const hueAt = (u) => (((0.53 + (u / w) * 1.45 + 0.04 * Math.sin((u * 0.021) / q)) % 1) + 1) % 1;
+    for (const [adeg, off, th, al] of specs) {
+      const offp = off * q, thp = Math.max(1.0, th * k);
+      const bandH = Math.ceil(thp * 6.4) + 4;
+      const tw = Math.ceil(L * 2);
+      const tmp = document.createElement('canvas'); tmp.width = tw; tmp.height = bandH;
+      const tc = tmp.getContext('2d');
+      const hg = tc.createLinearGradient(0, 0, tw, 0);
+      const N = 48;
+      for (let i = 0; i <= N; i++) hg.addColorStop(i / N, v6HsvCss(hueAt(-L + (2 * L * i) / N), 0.80, 1));
+      tc.fillStyle = hg; tc.fillRect(0, 0, tw, bandH);
+      tc.globalCompositeOperation = 'destination-in';
+      const ag = tc.createLinearGradient(0, 0, 0, bandH);
+      const maxDv = 3.2;
+      for (let i = 0; i <= 32; i++) {
+        const dv = -maxDv + (2 * maxDv * i) / 32;
+        const p = Math.exp(-dv * dv) * (0.55 + 0.45 * Math.exp(-Math.pow(dv / 0.28, 2))) * al;
+        ag.addColorStop(i / 32, `rgba(0,0,0,${clamp(p).toFixed(4)})`);
+      }
+      tc.fillStyle = ag; tc.fillRect(0, 0, tw, bandH);
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate((adeg * Math.PI) / 180);
+      ctx.globalCompositeOperation = 'screen';
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(tmp, -L, offp - bandH / 2);
+      ctx.fillStyle = `rgba(255,255,255,${(al * 0.55).toFixed(3)})`;
+      ctx.fillRect(-L, offp - (0.575 * k) / 1, 2 * L, Math.max(0.6, 1.15 * k));
+      const streak = (dOff, a, wpx) => {
+        ctx.save(); ctx.globalAlpha = clamp(a);
+        const g2 = ctx.createLinearGradient(-L, 0, L, 0);
+        for (let i = 0; i <= 24; i++) g2.addColorStop(i / 24, v6HsvCss(hueAt(-L + (2 * L * i) / 24), 0.80, 1));
+        ctx.fillStyle = g2;
+        ctx.fillRect(-L, offp + dOff - wpx / 2, 2 * L, wpx);
+        ctx.restore();
+      };
+      streak(thp * 1.45, al * 0.20 * 1.4, Math.max(0.5, 0.85 * k));
+      streak(-thp * 1.35, al * 0.16 * 1.4, Math.max(0.5, 0.85 * k));
+      ctx.restore();
+    }
+  }
+
+  /* ---- 4. sharp faceted prism light shafts ---- */
+  function v6PrismShafts(ctx, w, h, k, rng) {
+    const cx = w * 0.5, cy = h * 0.40;
+    const Rmax = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+    const R_out = Rmax * 1.15;
+    const hueDir = (ang) => v6Hue(((Math.atan2(Math.cos(ang), -Math.sin(ang)) / (2 * Math.PI)) + 1) % 1);
+    const pt = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const n = 20;
+    for (let i = 0; i < n; i++) {
+      const ang = ((i + 0.5) / n) * Math.PI * 2 + (rng() - 0.5) * 0.10;
+      const wide = (i % 2 === 0);
+      const hw = wide ? (0.048 + rng() * 0.036) : (0.016 + rng() * 0.014);
+      const r0 = w * (0.08 + rng() * 0.04);
+      const al0 = wide ? 0.54 : 0.48;
+      const hue = hueDir(ang);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Rmax);
+      for (let t = 0; t <= 1.0001; t += 0.125) {
+        const sat = 0.58 + 0.34 * Math.min(1, t * 1.8);
+        g.addColorStop(Math.min(1, t), v6HsvCss(hue, sat, 1, (al0 * (1 - Math.min(1, t)) + 0.10) * 0.82));
+      }
+      const poly = [pt(ang - hw * 1.5, r0), pt(ang - hw, R_out), pt(ang + hw, R_out), pt(ang + hw * 1.5, r0)];
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(poly[0][0], poly[0][1]);
+      for (let j = 1; j < 4; j++) ctx.lineTo(poly[j][0], poly[j][1]);
+      ctx.closePath(); ctx.fill();
+      const pA = [pt(ang - hw * 1.5, r0), pt(ang - hw, R_out), pt(ang, R_out), pt(ang, r0)];
+      const gW = ctx.createRadialGradient(cx, cy, 0, cx, cy, Rmax);
+      for (let t = 0; t <= 1.0001; t += 0.25) {
+        gW.addColorStop(Math.min(1, t), `rgba(255,255,255,${clamp((al0 * (1 - Math.min(1, t)) + 0.10) * 0.68).toFixed(3)})`);
+      }
+      ctx.fillStyle = gW;
+      ctx.beginPath(); ctx.moveTo(pA[0][0], pA[0][1]);
+      for (let j = 1; j < 4; j++) ctx.lineTo(pA[j][0], pA[j][1]);
+      ctx.closePath(); ctx.fill();
+      for (const sgn of [-1, 1]) {
+        const a = pt(ang + sgn * hw, r0), b = pt(ang + sgn * hw, R_out);
+        const a0 = wide ? 0.72 : 0.55;
+        const lg = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+        lg.addColorStop(0, `rgba(255,255,255,${(a0 * (1 - (r0 / Rmax) * 0.55)).toFixed(3)})`);
+        lg.addColorStop(1, `rgba(255,255,255,${(a0 * 0.45).toFixed(3)})`);
+        ctx.strokeStyle = lg; ctx.lineWidth = Math.max(0.6, 1.15 * k);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+    }
+    const hr = w * 0.24;
+    const hg = ctx.createRadialGradient(cx, cy, 0, cx, cy, hr);
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8;
+      hg.addColorStop(t, `rgba(240,250,255,${(Math.pow(Math.max(0, 1 - t), 1.6) * 0.58).toFixed(3)})`);
+    }
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, hr, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---- 4b. broken prismatic arc rings ---- */
+  function v6PrismArcs(ctx, w, h, k, rng) {
+    const cx = w * 0.5, cy = h * 0.40;
+    const hueAng = (phi) => v6Hue(((Math.atan2(Math.cos(phi), -Math.sin(phi)) / (2 * Math.PI)) + 1) % 1);
+    const specs = [[0.52, 1.9, 8, 0.92, 0.0], [0.64, 1.5, 10, 0.70, 0.37], [0.77, 1.2, 7, 0.50, 0.61]];
+    for (const [rf, th, nseg, al, off] of specs) {
+      const rad = w * rf;
+      for (let s = 0; s < nseg; s++) {
+        const a0 = ((s + 0.10 + off * 0.37) / nseg) * 360 + rng() * 7;
+        const a1 = a0 + (360 / nseg) * (0.50 + rng() * 0.22);
+        const span = a1 - a0;
+        const nch = Math.max(1, Math.ceil(span / 8));
+        for (let c = 0; c < nch; c++) {
+          const p0 = ((a0 + (span * c) / nch) * Math.PI) / 180, p1 = ((a0 + (span * (c + 1)) / nch) * Math.PI) / 180;
+          const hh = hueAng((p0 + p1) / 2);
+          ctx.save(); ctx.globalCompositeOperation = 'screen';
+          ctx.strokeStyle = v6HsvCss(hh, 0.55, 1, 0.55 * al * 0.34);
+          ctx.lineCap = 'butt';
+          ctx.lineWidth = th * k + 4.5 * k;
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad, 0, p0, p1); ctx.stroke();
+          ctx.strokeStyle = v6HsvCss(hh, 0.55, 1, 0.55 * al * 0.34);
+          ctx.lineWidth = th * k + 2.0 * k;
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad, 0, p0, p1); ctx.stroke();
+          ctx.restore();
+          ctx.save();
+          ctx.strokeStyle = v6HsvCss(hh, 0.30, 1, al * 0.86);
+          ctx.lineCap = 'butt';
+          ctx.lineWidth = Math.max(0.7, th * k);
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad, 0, p0, p1); ctx.stroke();
+          ctx.restore();
+          ctx.save(); ctx.globalCompositeOperation = 'screen';
+          ctx.strokeStyle = `rgba(255,255,255,${(al * 0.85).toFixed(3)})`;
+          ctx.lineCap = 'butt';
+          ctx.lineWidth = Math.max(0.5, 0.8 * k);
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad, 0, p0, p1); ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  /* ---- distance transform (Felzenszwalb 1D×2D) : distance to nearest M==1 pixel ---- */
+  function v6EdtToMask(M, w, h) {
+    const INF = 1e9;
+    const n = Math.max(w, h);
+    const f = new Float32Array(n), dcol = new Float32Array(n);
+    const v = new Int32Array(n + 1); const z = new Float32Array(n + 1);
+    const out = new Float32Array(w * h);
+    function dt1d(len) {
+      let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (let q = 1; q < len; q++) {
+        let s;
+        for (;;) {
+          const p = v[k];
+          s = ((dcol[q] + q * q) - (dcol[p] + p * p)) / (2 * q - 2 * p);
+          if (s <= z[k]) k--; else break;
+        }
+        k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+      }
+      k = 0;
+      for (let q = 0; q < len; q++) {
+        while (z[k + 1] < q) k++;
+        const p = v[k];
+        f[q] = (q - p) * (q - p) + dcol[p];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < h; y++) dcol[y] = M[y * w + x] ? 0 : INF;
+      dt1d(h);
+      for (let y = 0; y < h; y++) out[y * w + x] = f[y];
+    }
+    for (let y = 0; y < h; y++) {
+      const base = y * w;
+      for (let x = 0; x < w; x++) dcol[x] = out[base + x];
+      dt1d(w);
+      for (let x = 0; x < w; x++) out[base + x] = Math.sqrt(f[x]);
+    }
+    return out;
+  }
+  /* inner distance near the silhouette boundary (enough for the 1.7px rim light) */
+  function v6InnerDistNear(M, w, h, k) {
+    const R = Math.max(2, Math.ceil(1.7 * k) + 1);
+    const Din = new Float32Array(w * h).fill(99);
+    const edge = [];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        if (!M[i]) continue;
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || !M[i - 1] || !M[i + 1] || !M[i - w] || !M[i + w]) edge.push(x, y);
+      }
+    }
+    for (let e = 0; e < edge.length; e += 2) {
+      const ex = edge[e], ey = edge[e + 1];
+      for (let dy = -R; dy <= R; dy++) {
+        const y = ey + dy; if (y < 0 || y >= h) continue;
+        for (let dx = -R; dx <= R; dx++) {
+          const x = ex + dx; if (x < 0 || x >= w) continue;
+          const i = y * w + x; if (!M[i]) continue;
+          const d = Math.sqrt(dx * dx + dy * dy) + 1;
+          if (d < Din[i]) Din[i] = d;
+        }
+      }
+    }
+    return Din;
+  }
+
+  /* ---- 5a. crisp spectral aura rim hugging the silhouette ---- */
+  function v6SpectralRim(ctx, w, h, k, Dout) {
+    const img = ctx.getImageData(0, 0, w, h), d = img.data;
+    const cx = w * 0.5, cy = h * 0.40;
+    const lim = 12 * k, rcore = 2.6 * k;
+    for (let y = 0; y < h; y++) {
+      const dy = y - cy;
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x, D = Dout[i];
+        if (D >= lim) continue;
+        const hue = v6Hue(((Math.atan2(x - cx, -dy) / (2 * Math.PI)) + 1) % 1);
+        const j = (((hue * V6_LUT_N) | 0) & (V6_LUT_N - 1)) * 3;
+        let t = 1 - D / lim; if (t < 0) t = 0;
+        const rimSoft = Math.pow(t, 2.2) * 0.55;
+        let t2 = 1 - D / rcore;
+        const rc = t2 <= 0 ? 0 : Math.pow(t2, 0.85) * 0.74;
+        const p = i * 4;
+        let r = d[p] / 255, g = d[p + 1] / 255, b = d[p + 2] / 255;
+        r = 1 - (1 - r) * (1 - (0.16 + 0.84 * V6_LUT[j]) * rimSoft);
+        g = 1 - (1 - g) * (1 - (0.16 + 0.84 * V6_LUT[j + 1]) * rimSoft);
+        b = 1 - (1 - b) * (1 - (0.16 + 0.84 * V6_LUT[j + 2]) * rimSoft);
+        if (rc > 0) {
+          r += ((0.74 + 0.26 * V6_LUT[j]) - r) * rc;
+          g += ((0.74 + 0.26 * V6_LUT[j + 1]) - g) * rc;
+          b += ((0.74 + 0.26 * V6_LUT[j + 2]) - b) * rc;
+        }
+        d[p] = r * 255 + 0.5; d[p + 1] = g * 255 + 0.5; d[p + 2] = b * 255 + 0.5;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ---- 5b. razor-sharp multi-faceted crystalline prism blades ---- */
+  function v6BladeGeom(g) {
+    const bx = g[0], by = g[1], dx = g[2], dy = g[3], L = g[4], wd = g[5], hue = g[6], lean = g[7];
+    const px = -dy, py = dx;
+    const at = (t, side, wf) => {
+      const bb = lean * L * Math.sin(Math.PI * t) + side * wf * wd;
+      return [bx + dx * L * t + px * bb, by + dy * L * t + py * bb];
+    };
+    const q = g[8] || 1;
+    const b0 = [bx - dx * 5 * q, by - dy * 5 * q];
+    return {
+      b0: b0, hue: hue,
+      L1: at(0.27, 1, 1.00), L2: at(0.56, 1, 0.40), T: at(1.00, 0, 0), R2: at(0.44, -1, 0.52), R1: at(0.24, -1, 0.92)
+    };
+  }
+  function v6DrawBlade(ctx, k, G) {
+    const b0 = G.b0, L1 = G.L1, L2 = G.L2, T = G.T, R2 = G.R2, R1 = G.R1, hue = G.hue;
+    const disp = (hh, dd) => { hh = ((hh % 1) + 1) % 1; return hh < 0.22 ? (((hh - dd) % 1) + 1) % 1 : (((hh + dd) % 1) + 1) % 1; };
+    const polyPath = (pts) => {
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+    };
+    // narrow saturated halo behind the blade (screen ~ blur(2.4k)*0.22) — over earlier blades, under own facets
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = v6HsvCss(hue, 0.90, 1, 0.16);
+    ctx.strokeStyle = v6HsvCss(hue, 0.90, 1, 0.12);
+    ctx.lineWidth = Math.max(1, 3.2 * k); ctx.lineJoin = 'round';
+    polyPath([L1, L2, T, R2, R1]); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // 4 faceted fills (hue dispersion) — normal blend alpha 0.95
+    const facets = [
+      [[b0, L1, L2], disp(hue, 0.004), 0.90, 0.92],
+      [[b0, L2, T], disp(hue, 0.024), 0.74, 1.00],
+      [[b0, T, R2], disp(hue, 0.045), 0.96, 0.84],
+      [[b0, R2, R1], disp(hue, 0.020), 1.00, 0.60]
+    ];
+    ctx.save();
+    ctx.globalAlpha = 0.95;
+    for (let i = 0; i < 4; i++) {
+      const f = facets[i];
+      ctx.fillStyle = v6HsvCss(f[1], f[2], f[3]);
+      polyPath(f[0]); ctx.fill();
+    }
+    ctx.restore();
+    // razor white outline + inner ridge
+    ctx.save();
+    ctx.lineJoin = 'miter'; ctx.miterLimit = 6;
+    ctx.strokeStyle = 'rgba(255,255,255,0.86)';
+    ctx.lineWidth = Math.max(0.7, 1.55 * k);
+    ctx.beginPath(); ctx.moveTo(L1[0], L1[1]);
+    for (const p of [L2, T, R2, R1, L1]) ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.62)';
+    ctx.lineWidth = Math.max(0.5, 0.95 * k);
+    ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(T[0], T[1]); ctx.stroke();
+    ctx.restore();
+  }
+
+  function v6CrystalBlades(ctx, w, h, k, aData, Dout, rng) {
+    const q = w / 584;
+    const cx = w * 0.50, cy = h * 0.40;
+    const pts = boundaryPts(aData, w, h);
+    const samples = thinSamples(pts, 12.5 * k, rng);
+    const big = [], small = [];
+    for (let si = 0; si < samples.length; si++) {
+      const p = samples[si];
+      const nx = p.nx, ny = p.ny;
+      if (ny > 0.50) continue;
+      if (rng() < 0.10) continue;
+      const rx = p.x - cx, ry = p.y - cy;
+      const h0 = v6Hue(((Math.atan2(rx, -ry) / (2 * Math.PI)) + 1) % 1);
+      const lean_t = (rng() - 0.5) * 0.42;
+      const tx = -ny, ty = nx;
+      const vx = 0.72 * nx + lean_t * tx * 0.6;
+      const vy = 0.72 * ny - 0.92 + lean_t * ty * 0.6;
+      const ln = Math.hypot(vx, vy);
+      if (ln < 1e-4) continue;
+      const dx = vx / ln, dy = vy / ln;
+      if (dy > 0.22) continue;
+      let mt = 1e9;
+      if (dx < -1e-6) mt = Math.min(mt, (p.x - 4 * k) / -dx);
+      if (dx > 1e-6) mt = Math.min(mt, (w - 4 * k - p.x) / dx);
+      if (dy < -1e-6) mt = Math.min(mt, (p.y - 4 * k) / -dy);
+      if (dy > 1e-6) mt = Math.min(mt, (h - 4 * k - p.y) / dy);
+      mt = Math.max(0, mt);
+      const isBig = rng() < 0.52;
+      let L, wf;
+      if (isBig) { L = (78 + rng() * 78) * k; wf = 0.150 + rng() * 0.055; }
+      else { L = (36 + rng() * 36) * k; wf = 0.170 + rng() * 0.060; }
+      L = Math.min(L, mt * 0.97);
+      if (L < 16 * k) continue;
+      const wd = L * wf;
+      const hb = ((h0 + (rng() - 0.5) * 0.07) % 1 + 1) % 1;
+      const lean = (rng() - 0.5) * 0.26;
+      (isBig ? big : small).push([p.x, p.y, dx, dy, L, wd, hb, lean, q]);
+    }
+    // 1) glow pass on one shared canvas (single blur), behind blades
+    const glowCv = document.createElement('canvas'); glowCv.width = w; glowCv.height = h;
+    const gx = glowCv.getContext('2d');
+    const drawGlow = (arr) => {
+      for (let i = 0; i < arr.length; i++) {
+        const G = v6BladeGeom(arr[i]);
+        gx.fillStyle = v6HsvCss(G.hue, 0.90, 1);
+        gx.beginPath(); gx.moveTo(G.L1[0], G.L1[1]);
+        for (const p of [G.L2, G.T, G.R2, G.R1]) gx.lineTo(p[0], p[1]);
+        gx.closePath(); gx.fill();
+      }
+    };
+    drawGlow(big); drawGlow(small);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    if (hasFilter) ctx.filter = `blur(${(2.4 * k).toFixed(2)}px)`;
+    ctx.globalAlpha = hasFilter ? 0.12 : 0.06;
+    ctx.drawImage(glowCv, 0, 0);
+    ctx.restore();
+    // 2) blades: big behind, small in front — strictly behind character
+    for (let i = 0; i < big.length; i++) v6DrawBlade(ctx, k, v6BladeGeom(big[i]));
+    for (let i = 0; i < small.length; i++) v6DrawBlade(ctx, k, v6BladeGeom(small[i]));
+    return { big: big.length, small: small.length, total: big.length + small.length, samples: samples.length, boundary: pts.length };
+  }
+
+  /* ---- 6. specular spark diamonds + tiny diamonds + starfield ---- */
+  function v6SparkDiamonds(ctx, w, h, k, Dout, rng) {
+    const q = w / 584;
+    const cx = w * 0.5, cy = h * 0.40;
+    const pal = [[255, 255, 255], [150, 240, 255], [255, 130, 235], [255, 226, 130], [186, 164, 255], [120, 220, 255]];
+    const Dat = (x, y) => Dout[Math.min(h - 1, Math.max(0, y | 0)) * w + Math.min(w - 1, Math.max(0, x | 0))];
+    const hueAt = (x, y) => v6Hue(((Math.atan2(x - cx, -(y - cy)) / (2 * Math.PI)) + 1) % 1);
+    for (let i = 0; i < 34; i++) {
+      const sx = rng() * w, sy = rng() * h * 0.95;
+      if (Dat(sx, sy) < 9 * k) continue;
+      const sr = (3.0 + rng() * 5.4) * k;
+      const bc = pal[i % pal.length];
+      const hc = v6Hsv(hueAt(sx, sy), 0.42, 1);
+      const col = [Math.round(0.5 * bc[0] + 0.5 * hc[0]), Math.round(0.5 * bc[1] + 0.5 * hc[1]), Math.round(0.5 * bc[2] + 0.5 * hc[2])];
+      const cs = `${col[0]},${col[1]},${col[2]}`;
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.4);
+      g.addColorStop(0, `rgba(${cs},0.55)`);
+      g.addColorStop(0.45, `rgba(${cs},0.22)`);
+      g.addColorStop(1, `rgba(${cs},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, sr * 2.4, 0, 7); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.95; ctx.fillStyle = `rgb(${cs})`;
+      star4Path(ctx, sx, sy, sr, 0.125 * 0.7071); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.98; ctx.fillStyle = '#ffffff';
+      star4Path(ctx, sx, sy, sr * 0.55, 0.24 * 0.7071); ctx.fill();
+      ctx.restore();
+    }
+    // 150 starfield pinpoints
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(234,244,255,0.85)';
+    for (let i = 0; i < 150; i++) {
+      const sx = rng() * w, sy = rng() * h;
+      const rr = (0.7 + rng() * 1.10) * q;
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.4, rr), 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    // 30 small rotated diamond dust
+    for (let i = 0; i < 30; i++) {
+      const sx = rng() * w, sy = rng() * h * 0.96;
+      if (Dat(sx, sy) < 7 * k) continue;
+      const rr = (1.5 + rng() * 2.0) * k;
+      const hh = hueAt(sx, sy);
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.beginPath(); ctx.arc(sx, sy, rr * 1.7, 0, 7); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = v6HsvCss(hh, 0.30, 1);
+      ctx.beginPath(); ctx.moveTo(sx, sy - rr); ctx.lineTo(sx + rr * 0.8, sy); ctx.lineTo(sx, sy + rr); ctx.lineTo(sx - rr * 0.8, sy);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+  }
+
+  /* ---- 7. edge vignette + fine grain ---- */
+  function v6Vignette(ctx, w, h) {
+    ctx.save();
+    ctx.translate(w / 2, h * 0.46);
+    ctx.scale(w * 0.78, h * 0.80);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      const vg = Math.pow(Math.min(1, t * t), 1.6);
+      g.addColorStop(t, `rgba(0,0,0,${(0.34 * vg).toFixed(4)})`);
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(-3, -3, 6, 6);
+    ctx.restore();
+  }
+  function v6Grain(ctx, w, h, rng) {
+    const n = 64;
+    const tmp = document.createElement('canvas'); tmp.width = n; tmp.height = n;
+    const tx = tmp.getContext('2d');
+    const im = tx.createImageData(n, n);
+    for (let i = 0; i < n * n; i++) {
+      const v = 128 + Math.round((rng() - 0.5) * 2 * 28);
+      im.data[i * 4] = v; im.data[i * 4 + 1] = v; im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255;
+    }
+    tx.putImageData(im, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.globalAlpha = 0.10;
+    for (let y = 0; y < h; y += n) for (let x = 0; x < w; x += n) ctx.drawImage(tmp, x, y);
+    ctx.restore();
+  }
+
+  /* ---- 9. inner rim light (1.70 design px, luminance-weighted) ---- */
+  function v6ApplyRim(ctx, w, h, k, M, cut) {
+    const rDesign = 1.70;
+    const scale560 = 560 / w;
+    const Din = v6InnerDistNear(M, w, h, k);
+    const ctmp = document.createElement('canvas'); ctmp.width = w; ctmp.height = h;
+    const cx2 = ctmp.getContext('2d'); cx2.drawImage(cut, 0, 0, w, h);
+    let cutData;
+    try { cutData = cx2.getImageData(0, 0, w, h).data; } catch (e) { return; }
+    const rimCv = document.createElement('canvas'); rimCv.width = w; rimCv.height = h;
+    const rctx = rimCv.getContext('2d');
+    const rimImg = rctx.createImageData(w, h);
+    const rd = rimImg.data;
+    const lim = rDesign / scale560 + 1;
+    let any = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const din = Din[i];
+        if (din > lim) continue;
+        const p = i * 4;
+        const ar = cutData[p + 3] / 255;
+        if (ar <= 0.6) continue;
+        let band = 1 - ((Math.max(0.5, din - 0.5)) * scale560) / rDesign;
+        if (band <= 0) continue;
+        band = Math.pow(band > 1 ? 1 : band, 1.2);
+        const lum = Math.max(cutData[p], cutData[p + 1], cutData[p + 2]) / 255;
+        const wgt = Math.min(1, Math.max(0, 0.30 + 0.70 * lum));
+        const a = band * 0.46 * wgt;
+        if (a <= 0.002) continue;
+        any = true;
+        rd[p] = 236; rd[p + 1] = 250; rd[p + 2] = 255; rd[p + 3] = Math.round(a * 255);
+      }
+    }
+    if (any) { rctx.putImageData(rimImg, 0, 0); ctx.drawImage(rimCv, 0, 0); }
+  }
+
+  /* ---- V6 director ---- */
+  async function renderPrism6Art(charId, w) {
+    const now = () => (global.performance && performance.now) ? performance.now() : 0;
+    const t0 = now();
+    const h = Math.round((w * 746) / 560);
+    const k = w / 560;
+    const { cut, sil } = await getCut(charId);
+    const rng = mulberry32(seedFor('prism6' + charId));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+
+    // 1) deep cosmic navy-indigo base
+    const cx = w * 0.5, cy = h * 0.40, R0 = Math.max(w, h) * 0.92;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R0);
+    g.addColorStop(0, 'rgb(46,88,230)');
+    g.addColorStop(0.18, 'rgb(24,50,166)');
+    g.addColorStop(0.42, 'rgb(12,24,98)');
+    g.addColorStop(0.68, 'rgb(6,11,50)');
+    g.addColorStop(1, 'rgb(1,2,14)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    v6NoiseScreen(ctx, w, h, rng);
+    const m1 = now();
+
+    // 2) holographic foil lattice
+    v6FoilLattice(ctx, w, h, k);
+    const m2 = now();
+    // 3) diagonal rainbow ribbons
+    v6RainbowRibbons(ctx, w, h, k);
+    const m3 = now();
+    // 4) prism shafts
+    v6PrismShafts(ctx, w, h, k, rng);
+    // 4b) prismatic arc rings
+    v6PrismArcs(ctx, w, h, k, rng);
+    const m4 = now();
+
+    // silhouette + outside distance (needed by rim / spark gating / blades)
+    const silW = document.createElement('canvas'); silW.width = w; silW.height = h;
+    const sx = silW.getContext('2d'); sx.drawImage(sil, 0, 0, w, h);
+    const aData = sx.getImageData(0, 0, w, h).data;
+    const M = new Uint8Array(w * h);
+    for (let i = 0, j = 3; i < w * h; i++, j += 4) M[i] = aData[j] > 127 ? 1 : 0;
+    const Dout = v6EdtToMask(M, w, h);
+    const m5 = now();
+
+    // 5a) spectral rim (crisp, saturated, no white puff)
+    v6SpectralRim(ctx, w, h, k, Dout);
+    // 5b) crystalline blades (big behind, small in front — strictly behind character)
+    const bl = v6CrystalBlades(ctx, w, h, k, aData, Dout, rng);
+    // 6) spark diamonds + starfield
+    v6SparkDiamonds(ctx, w, h, k, Dout, rng);
+    const m6 = now();
+    // 7) vignette + fine grain
+    v6Vignette(ctx, w, h);
+    const m7 = now();
+    v6Grain(ctx, w, h, rng);
+    const m8 = now();
+
+    // 8) original un-blurred character pixels on top
+    ctx.drawImage(cut, 0, 0, w, h);
+    const m9 = now();
+    // 9) thin inner rim light
+    v6ApplyRim(ctx, w, h, k, M, cut);
+    const t1 = now();
+    v6Stats[charId + '|' + w] = { ms: Math.round(t1 - t0), blades: bl.total, big: bl.big, small: bl.small, samples: bl.samples, boundary: bl.boundary, w: w,
+      stages: { base: Math.round(m1 - t0), foil: Math.round(m2 - m1), ribbons: Math.round(m3 - m2), shaftsArcs: Math.round(m4 - m3), edt: Math.round(m5 - m4), rimBladesSparks: Math.round(m6 - m5), vignette: Math.round(m7 - m6), grain: Math.round(m8 - m7), char: Math.round(m9 - m8), rim: Math.round(t1 - m9) } };
+    return cv;
+  }
+
   const artCache = new Map();
   async function renderArt(charId, tierId, w) {
+    if (tierId === 'ultra') return renderPrism6Art(charId, w);
     const Hd = Math.round(w * 746 / 560);
     const k = w / 560;
     const tierIdN = TIER[tierId] ? tierId : 'classic';
@@ -7637,8 +8592,8 @@ window.__V4_MASKS = {
 
   global.V4 = {
     W, RATIO, TIERS, TIER, frameH, frameCard, plaque, haloArt,
-    paintArt, paintAll, ensureArt, artURL, renderArt,
-    _t: { BG, ACFG, RIM, loadImg, getCut, bucketFor, seedFor, mulberry32, boundaryPts }
+    paintArt, paintAll, ensureArt, artURL, renderArt, renderPrism6Art,
+    _t: { BG, ACFG, RIM, loadImg, getCut, bucketFor, seedFor, mulberry32, boundaryPts, v6Stats, v6Hue, v6Hsv }
   };
 })(window);
 
@@ -7654,12 +8609,12 @@ window.__V4_MASKS = {
 
     /* v4: 가격 오름차순(무료 → 200 → 350 → 450 → 650 → 1,000). id 는 기존 세이브와 호환 유지 */
     const AURAS = V4.TIERS.map((t) => ({
-      id: t.id, rank: t.rank, name: t.name, grade: t.grade, gcls: t.gcls, price: t.price, tag: t.tag, note: t.note || ''
+      id: t.id, rank: t.rank, name: t.name, grade: t.grade, gcls: t.gcls, price: t.price, tag: t.tag
     }));
     const LEGACY_AURA_ORDER = ['classic', 'gold', 'blue_god', 'lightning', 'crimson', 'ultra'];
 
     /* v4: 드래곤볼 1~7성구 — 코인 구매 불가. 어려운 미션 전용.
-       7개 완성 = 순수 명예 업적(배지 + 칭호)만. 울트라 프레임은 1,000 코인 구매 전용 */
+       7개 완성 = 순수 명예 업적(배지 + 칭호)만. 최상위 프레임(오메가 프리즘)은 1,000 코인 구매 전용 */
     const BALLS = [
       { n: 1, name: '1성구', desc: '스토리 모드 <b>1~3단계 클리어</b>', parts: [{ cur: (p) => Math.min(p.storyClears, 3), goal: 3 }] },
       { n: 2, name: '2성구', desc: '<b>누적 20승</b> 달성', parts: [{ cur: (p) => p.wins, goal: 20 }] },
@@ -7818,7 +8773,7 @@ window.__V4_MASKS = {
     function checkUnlocks(p) {
       const out = { badges: [], balls: [], titles: [] };
       // 성구 미션을 먼저 반영(드래곤 마스터 배지가 7/7 성구를 보도록) → 배지 → 칭호
-      // v4: 7성구 완성은 순수 명예 업적(배지 + 칭호)만 — 울트라는 코인 구매 전용
+      // v4: 7성구 완성은 순수 명예 업적(배지 + 칭호)만 — 최상위 프레임은 코인 구매 전용
       BALLS.forEach((ball) => {
         const i = ball.n - 1;
         if (!p.ownedBalls[i] && ballDone(ball, p)) { p.ownedBalls[i] = true; out.balls.push(ball); }
@@ -8406,12 +9361,11 @@ window.__V4_MASKS = {
       else if (owned) btn = `<button class="sh-tbtn equip" type="button" data-act="equip-aura" data-aura="${a.id}">장착하기</button>`;
       else btn = `<button class="sh-tbtn ${a.id === 'ultra' ? 'mythic' : 'buy'}${canAfford ? '' : ' insufficient'}" type="button" data-act="buy-aura" data-aura="${a.id}">${coinSVG(12)}${fmt(a.price)} 구매</button>`;
       const price = a.price === 0 ? `<span class="price free">무료</span>` : `<span class="price">${coinSVG(11)}<b>${fmt(a.price)}</b> 코인</span>`;
-      const note = a.id === 'ultra' ? `<div class="note">${escAttr(a.note || '코인 구매 전용 · 7성구 보상 아님')}</div>` : '';
       return `<article class="sh-tile v4tile${equipped ? ' eq' : ''}" data-tier="${a.id}" data-rank="${a.rank}" data-name="${escAttr(a.name)}">
         <div class="sh-v4fit" data-tier="${a.id}">${V4.frameCard(t, charId, ch.name, { noLabel: true, uid: 'sh' + a.id + charId })}</div>
         <div class="sh-v4lbl">
           <div class="r1"><span class="rk">0${a.rank}</span><span class="nm">${a.name}</span><span class="pill ${a.gcls}">${a.grade}</span></div>
-          <div class="r2"><span class="chr">${ch.name}</span><span class="sep">·</span>${price}</div>${note}
+          <div class="r2"><span class="chr">${ch.name}</span><span class="sep">·</span>${price}</div>
         </div>
         ${btn}
       </article>`;
@@ -8553,7 +9507,7 @@ window.__V4_MASKS = {
           <div class="txt">
             <div class="tt">미션 전용 드래곤볼</div>
             <span class="sh-mbadge">${LOCK_SVG}코인 구매 불가 · 미션으로만 획득</span>
-            <small>미션을 달성하면 자동으로 모여요. 7개를 모두 모으면 <b>명예 업적 배지 + 칭호</b>를 받아요. (프레임 보상 없음 · 울트라 프레임은 코인 구매 전용)</small>
+            <small>미션을 달성하면 자동으로 모여요. 7개를 모두 모으면 <b>명예 업적 배지 + 칭호</b>를 받아요. (프레임 보상 없음 · 프레임은 코인 구매 전용)</small>
           </div>
           <div class="pn">${pct}%</div>
         </div>
