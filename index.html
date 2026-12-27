@@ -8613,8 +8613,8 @@ window.__V4_MASKS = {
     }));
     const LEGACY_AURA_ORDER = ['classic', 'gold', 'blue_god', 'lightning', 'crimson', 'ultra'];
 
-    /* v4: 드래곤볼 1~7성구 — 코인 구매 불가. 어려운 미션 전용.
-       7개 완성 = 순수 명예 업적(배지 + 칭호)만. 최상위 프레임(오메가 프리즘)은 1,000 코인 구매 전용 */
+    /* v4: 드래곤볼 1~7성구 — 어려운 미션으로만 획득.
+       7개 완성 = 순수 명예 업적(배지 + 칭호) */
     const BALLS = [
       { n: 1, name: '1성구', desc: '스토리 모드 <b>1~3단계 클리어</b>', parts: [{ cur: (p) => Math.min(p.storyClears, 3), goal: 3 }] },
       { n: 2, name: '2성구', desc: '<b>누적 20승</b> 달성', parts: [{ cur: (p) => p.wins, goal: 20 }] },
@@ -8773,7 +8773,7 @@ window.__V4_MASKS = {
     function checkUnlocks(p) {
       const out = { badges: [], balls: [], titles: [] };
       // 성구 미션을 먼저 반영(드래곤 마스터 배지가 7/7 성구를 보도록) → 배지 → 칭호
-      // v4: 7성구 완성은 순수 명예 업적(배지 + 칭호)만 — 최상위 프레임은 코인 구매 전용
+      // v4: 7성구 완성은 순수 명예 업적(배지 + 칭호)
       BALLS.forEach((ball) => {
         const i = ball.n - 1;
         if (!p.ownedBalls[i] && ballDone(ball, p)) { p.ownedBalls[i] = true; out.balls.push(ball); }
@@ -9506,8 +9506,8 @@ window.__V4_MASKS = {
           <div class="big">${ownedN}<small> / 7</small></div>
           <div class="txt">
             <div class="tt">미션 전용 드래곤볼</div>
-            <span class="sh-mbadge">${LOCK_SVG}코인 구매 불가 · 미션으로만 획득</span>
-            <small>미션을 달성하면 자동으로 모여요. 7개를 모두 모으면 <b>명예 업적 배지 + 칭호</b>를 받아요. (프레임 보상 없음 · 프레임은 코인 구매 전용)</small>
+            <span class="sh-mbadge">${LOCK_SVG}미션으로만 획득</span>
+            <small>미션을 달성하면 자동으로 모여요. 7개를 모두 모으면 <b>명예 업적 배지 + 칭호</b>를 받아요.</small>
           </div>
           <div class="pn">${pct}%</div>
         </div>
