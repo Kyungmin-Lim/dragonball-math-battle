@@ -4739,19 +4739,13 @@ button:active {
         ans = a * b;
       } else { b = randInt(3, 12); ans = randInt(3, 14); a = b * ans; }
     } else {
-      // normal (default, great for 10yo + dad): +/− prefer carrying/borrowing (~75%)
+      // normal (default, great for 10yo + dad): natural random +/− (no carry/borrow retry bias)
       if (op === '+') {
         a = randInt(18, 95); b = randInt(15, 89);
-        if (Math.random() < 0.75) {
-          for (let t = 0; t < 20 && !colCarryNeeded(a, b); t++) { a = randInt(18, 95); b = randInt(15, 89); }
-        }
         ans = a + b;
       }
       else if (op === '-') {
         b = randInt(16, 69); ans = randInt(18, 79); a = b + ans;
-        if (Math.random() < 0.75) {
-          for (let t = 0; t < 20 && !colBorrowNeeded(a, b); t++) { b = randInt(16, 69); ans = randInt(18, 79); a = b + ans; }
-        }
       }
       else if (op === '×') {
         if (Math.random() < 0.6) { a = randInt(3, 12); b = randInt(3, 12); }
