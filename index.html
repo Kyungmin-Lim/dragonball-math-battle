@@ -2945,6 +2945,10 @@ button:active {
 .rp-new { font-size: 11px; font-weight: 700; color: #ffe0a0; line-height: 1.4; word-break: keep-all; }
 .rp-new .rp-new-lbl { color: #9aa6ba; margin-right: 4px; font-weight: 700; }
 .rp-muted { font-size: 12px; font-weight: 700; color: #aab4c8; line-height: 1.35; }
+/* 2인 마주보기(친선전) 결과: 보상 없음 안내 */
+.rp-friendly { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 4px; row-gap: 1px; font-size: 11.5px; font-weight: 700; color: #dbe3f2; line-height: 1.35; word-break: keep-all; }
+.rp-friendly b { font-weight: 800; color: #ffe6ae; white-space: nowrap; }
+.rp-friendly span { color: #9aa6ba; white-space: nowrap; }
 .rp-shop {
   min-height: 38px; border-radius: 10px; font-family: var(--font-ui); font-size: 14px; letter-spacing: 0.2px;
   color: #2a1802; background: linear-gradient(180deg, #ffe190 0%, #f7b52f 55%, #d98710 100%);
@@ -3716,7 +3720,7 @@ button:active {
 
       <div class="panel">
         <div class="seg-row">
-          <button class="seg-btn mode-p2 active" data-mode="2p" id="btn-mode-2p">⚔️ 2인 마주보기 대결</button>
+          <button class="seg-btn mode-p2 active" data-mode="2p" id="btn-mode-2p" title="친선전 · 전적만 기록 (보상·배지·성구는 1P·스토리)">⚔️ 2인 마주보기 대결</button>
           <button class="seg-btn" data-mode="1p" id="btn-mode-1p">🤖 1인 vs CPU 연습</button>
           <button class="seg-btn story-entry" id="btn-story-entry" type="button">📖 스토리 모드 · 다섯 강적과 차례로 대결!</button>
         </div>
@@ -6035,6 +6039,7 @@ button:active {
     match = {
       id: ++matchSeq,
       isStory: !!storyStage,
+      mode: storyStage ? 'story' : state.mode,
       stage: storyStage || null,
       story: storyStage ? { phase: 1 } : null,
       isCpu: !!storyStage || state.mode === '1p',
@@ -6334,7 +6339,7 @@ button:active {
 
       const attackerChar = player === 1 ? match.c1 : match.c2;
       const useUlt = match.combo[player] >= 2;
-      if (match.lian === player) Reward.onCorrect(match.q, useUlt);
+      if (match.lian === player && match.mode !== '2p') Reward.onCorrect(match.q, useUlt, match.mode);
       let skill;
       if (useUlt) {
         skill = attackerChar.skills[2];
@@ -9139,7 +9144,10 @@ window.__V4_MASKS = {
       return 'int';
     }
 
-    function onCorrect(q, useUlt) {
+    function onCorrect(q, useUlt, mode) {
+      // 2인 마주보기(친선전)는 정답·궁극기 카운터를 쌓지 않는다 (혼자 2P로 배지 파밍 차단)
+      const m = mode || (typeof match !== 'undefined' && match && match.mode) || (state.mode === '2p' ? '2p' : '1p');
+      if (m === '2p') return false;
       profile.totalQuestionsCorrect += 1;
       const k = questionKind(q);
       if (k === 'fraction') profile.fractionCorrect += 1;
@@ -9147,6 +9155,7 @@ window.__V4_MASKS = {
       else profile.intCorrect += 1;
       if (useUlt) profile.ultCount += 1;
       saveProfile();
+      return true;
     }
 
     function onMatchEnd(info) {
@@ -9155,15 +9164,27 @@ window.__V4_MASKS = {
       // 2P 키는 사람 기준: dmb_wins_p1 = 아빠 승리(dadWins), dmb_wins_p2 = 리안 승리(p2Wins)
       p.dadWins = LS.getInt('dmb_wins_p1');
 
-      const isVersus = info.mode === '1p' || info.mode === '2p';
-      const isHard = isVersus && state.diff === 'hard'; // 스토리 제외 — 1P·2P 어려움만
+      // 2인 마주보기(친선전): 전적만 기록 — 코인·연승·배지·성구·칭호·누적 기록은 1P·스토리 전용
+      // (한 사람이 양쪽을 조작해도 보상·업적이 쌓이지 않도록 여기서 전부 스킵한다)
+      if (info.mode === '2p') {
+        p.p2Wins = LS.getInt('dmb_wins_p2');
+        res.friendly = true;
+        res.streak = p.streak;
+        res.coins = 0; res.breakdown = []; res.newBadges = []; res.newBalls = []; res.newTitles = [];
+        res.coinsAfter = p.coins;
+        saveProfile();
+        refreshUI();
+        return res;
+      }
+
+      const isVersus = info.mode === '1p';
+      const isHard = isVersus && state.diff === 'hard'; // 스토리·2P 제외 — 1P 어려움만
       const isSsj = info.mode === '1p' && state.cpuLv === 'ssj';
       const isFlawless = (info.wrong || 0) === 0;
 
       if (info.lianWon) {
         p.wins += 1;
-        if (info.mode === '2p') p.p2Wins += 1;
-        else if (info.mode === '1p') p.wins1p += 1;
+        if (info.mode === '1p') p.wins1p += 1;
         else if (info.mode === 'story') p.storyWins += 1;
         p.streak += 1;
         if (p.streak > p.bestStreak) p.bestStreak = p.streak;
@@ -9467,6 +9488,10 @@ window.__V4_MASKS = {
       if (!res) { el.hidden = true; el.innerHTML = ''; return; }
       el.hidden = false;
       let html = '';
+      if (res.friendly && res.mode === '2p') {
+        el.innerHTML = `<div class="rp-friendly"><b>친선전 · 전적만 기록</b><span>(보상·배지·성구는 1P·스토리)</span></div>`;
+        return;
+      }
       if (res.lianWon) {
         html += `<div class="rp-head">${coinSVG(18)}<b>+${fmt(res.coins)} 코인</b><span class="rp-total">보유 ${fmt(res.coinsAfter)} 코인</span></div>`;
         if (res.breakdown.length) {
