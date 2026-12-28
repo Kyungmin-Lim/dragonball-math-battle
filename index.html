@@ -4584,6 +4584,7 @@ button:active {
     bgm: LS.get('dmb_bgm', '1') === '1',
     p1Char: LS.get('dmb_p1_char', 'goku'),
     p2Char: LS.get('dmb_p2_char', 'vegeta'),
+    lianChar: '',
     picking: 1
   };
 
@@ -4654,6 +4655,41 @@ button:active {
 
   function findChar(id) {
     return CHARACTERS.find(c => c.id === id) || CHARACTERS[0];
+  }
+
+  // ==================== LIAN PROFILE AVATAR (Rian's character sync) ====================
+  // The profile picture in the lobby reward bar (.rb-avatar) and the shop header (.sh-avatar)
+  // follows the character Rian selects / last plays: 2P -> P2, 1P -> P1, Story -> stage hero.
+  // All 9 fighters (6 lobby + kid_goku / tien / raditz) are resolved through anyChar().
+  const LIAN_CHAR_KEY = 'dmb_lian_char';
+  function anyChar(id) {
+    if (!id) return null;
+    return STORY_CHARS[id] || CHARACTERS.find(c => c.id === id) || null;
+  }
+  function lianLobbyCharId() {
+    return state.mode === '2p' ? state.p2Char : state.p1Char;
+  }
+  function initLianChar() {
+    const saved = anyChar(LS.get(LIAN_CHAR_KEY, ''));
+    if (saved) { state.lianChar = saved.id; return; }
+    // First launch after this update: follow Rian's current lobby slot, else the legacy gohan default
+    const cur = anyChar(lianLobbyCharId());
+    state.lianChar = cur ? cur.id : 'gohan';
+  }
+  // Single helper: persists Rian's character (when an id is passed) and paints BOTH profile avatars.
+  function updateProfileAvatar(charId) {
+    if (charId) {
+      const picked = anyChar(charId);
+      if (picked) {
+        state.lianChar = picked.id;
+        LS.set(LIAN_CHAR_KEY, picked.id);
+      }
+    }
+    const ch = anyChar(state.lianChar) || anyChar('gohan') || CHARACTERS[0];
+    document.querySelectorAll('.rb-avatar img, .sh-avatar img').forEach((img) => {
+      img.src = ch.img;
+      img.alt = ch.name;
+    });
   }
 
   function randInt(min, max) {
@@ -5322,6 +5358,10 @@ button:active {
           state.p2Char = c.id;
           LS.set('dmb_p2_char', c.id);
         }
+        // Rian's own pick only: P2 in 2P mode (dad = P1), P1 in 1P mode (CPU = P2)
+        if ((state.mode === '2p' && state.picking === 2) || (state.mode === '1p' && state.picking === 1)) {
+          updateProfileAvatar(c.id);
+        }
         renderLobby();
       });
       grid.appendChild(btn);
@@ -5344,6 +5384,7 @@ button:active {
       playSfx('tap');
       state.mode = btn.dataset.mode;
       LS.set('dmb_mode', state.mode);
+      updateProfileAvatar(lianLobbyCharId());
       renderLobby();
     });
   });
@@ -5954,6 +5995,9 @@ button:active {
       lian: storyStage ? 1 : (state.mode === '2p' ? 2 : 1),
       wrong: { 1: 0, 2: 0 }
     };
+
+    // Starting a battle: Rian's profile picture follows the fighter Rian plays (2P=P2 · 1P=P1 · Story=hero)
+    updateProfileAvatar(match.lian === 2 ? match.c2.id : match.c1.id);
 
     const scr = document.getElementById('screen-battle');
     scr.className = 'screen active ' + (storyStage ? 'battle-1p battle-story' : (state.mode === '2p' ? 'battle-2p' : 'battle-1p'));
@@ -9328,6 +9372,7 @@ window.__V4_MASKS = {
     }
 
     function renderShopHeader() {
+      updateProfileAvatar(); // keep the shop header avatar on Rian's selected / last-played character
       const c = document.getElementById('sh-coins');
       if (!c) return;
       c.textContent = fmt(profile.coins);
@@ -9757,8 +9802,10 @@ window.__V4_MASKS = {
 
   // Boot
   window.__REWARD = Reward;
+  initLianChar();
   Reward.init();
   renderLobby();
+  updateProfileAvatar();
 })();
 </script>
 </body>
