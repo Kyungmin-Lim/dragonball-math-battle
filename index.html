@@ -128,7 +128,7 @@ button:active {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 3px;
+  gap: 2px;
 }
 
 .hero-head {
@@ -278,12 +278,16 @@ button:active {
   color: #fff;
 }
 
-/* Versus preview strip */
+/* Versus preview strip.
+   The active slot's selection ring (3px outline + 2px offset = 5px) and its 5px ink shadow
+   both sit outside the card box. 7px top/bottom margin + the 2px column gap = 4px of crisp
+   clearance from the panels above and below when either P1 or P2 is active. */
 .versus-strip {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: stretch;
   gap: 6px;
+  margin: 7px 0;
 }
 
 .slot-card {
@@ -295,16 +299,16 @@ button:active {
   border: 3px solid var(--ink);
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
-  padding: 5px 8px;
+  padding: 4px 8px;
   text-align: left;
   min-width: 0;
   transition: transform 0.1s, border-color 0.12s, background 0.12s;
 }
 
+/* No upward lift on the active slot: the selection ring must never climb into the panel above. */
 .slot-card.picking {
   background: #fff3b0;
   border-color: var(--ink);
-  transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
 
@@ -371,7 +375,7 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   font-family: var(--font-ui);
   font-size: 14px;
 }
@@ -464,7 +468,7 @@ button:active {
 .sel-badge.b2 { background: var(--p2); }
 
 .skills-preview {
-  margin-top: 3px;
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -532,8 +536,8 @@ button:active {
 }
 
 /* Compact options panel so fighter cards NEVER jump when switching 1P/2P */
-#screen-select .select-inner { gap: 3px; }
-#screen-select .panel { padding: 4px 10px; }
+#screen-select .select-inner { gap: 2px; }
+#screen-select .panel { padding: 2px 10px; }
 #screen-select .seg-btn { min-height: 34px; font-size: 13.5px; padding: 3px 8px; }
 #screen-select .opt-group { margin-top: 4px !important; }
 #screen-select .sub-options > .opt-group { margin-top: 0 !important; }
@@ -1485,7 +1489,7 @@ button:active {
     animation: dmgFloatRot 0.82s ease-out forwards;
   }
 
-  /* Rotate P2's attack cut-in & callout 180° so Rian sees his OWN attack right-side-up! */
+  /* Rotate P2's attack cut-in & callout 180° so P2 (아빠, top side) sees his OWN attack right-side-up! */
   .battle-2p .fx-cutin.from-right.show {
     animation: cutinSweepRot 2.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
@@ -2974,7 +2978,8 @@ button:active {
 .shop-shell {
   position: relative; z-index: 1; width: 100%; max-width: 760px; height: 100%; margin: 0 auto;
   display: flex; flex-direction: column;
-  padding: max(calc(env(safe-area-inset-top) + 6px), 10px) 14px 0;
+  /* Keep the profile bar comfortably below the notch / Dynamic Island / mini-app top bar */
+  padding: max(22px, calc(env(safe-area-inset-top, 0px) + 18px)) 14px 0;
 }
 
 /* profile bar */
@@ -3695,7 +3700,7 @@ button:active {
           </svg>
         </h1>
         <button class="score-pill" id="lobby-score" type="button" title="눌러서 전적 초기화">
-          아빠 vs 리안<br><strong>0 : 0</strong><span class="reset-tag">초기화</span>
+          리안 vs 아빠<br><strong>0 : 0</strong><span class="reset-tag">초기화</span>
         </button>
       </div>
 
@@ -3758,7 +3763,7 @@ button:active {
         <button class="slot-card p1 picking" id="slot-p1" type="button">
           <img class="slot-thumb" id="slot-p1-img" src="assets/goku.jpg" alt="P1">
           <div class="slot-meta">
-            <span class="slot-tag">P1 · 아빠</span>
+            <span class="slot-tag" id="slot-p1-tag">P1 · 리안</span>
             <div class="slot-name" id="slot-p1-name">손오공</div>
             <div class="slot-hint">눌러서 선택</div>
           </div>
@@ -3767,7 +3772,7 @@ button:active {
         <button class="slot-card p2" id="slot-p2" type="button">
           <img class="slot-thumb" id="slot-p2-img" src="assets/vegeta.jpg" alt="P2">
           <div class="slot-meta">
-            <span class="slot-tag" id="slot-p2-tag">P2 · 리안</span>
+            <span class="slot-tag" id="slot-p2-tag">P2 · 아빠</span>
             <div class="slot-name" id="slot-p2-name">베지터</div>
             <div class="slot-hint">눌러서 선택</div>
           </div>
@@ -3777,7 +3782,7 @@ button:active {
       <div class="panel">
         <div class="roster-head">
           <span>전사를 선택하세요</span>
-          <span class="picking-indicator p1" id="picking-indicator">P1 아빠 고르는 중</span>
+          <span class="picking-indicator p1" id="picking-indicator">P1 리안 고르는 중</span>
         </div>
         <div class="char-grid" id="char-grid"></div>
         <div class="skills-preview" id="skills-preview"></div>
@@ -3805,7 +3810,7 @@ button:active {
         <img class="hud-avatar" id="hud-p2-img" src="assets/vegeta.jpg" alt="P2">
         <div class="hud-info">
           <div class="hud-top">
-            <span class="hud-name" id="hud-p2-name">리안 · 베지터</span>
+            <span class="hud-name" id="hud-p2-name">P2 · 아빠 · 베지터</span>
             <span class="hud-hp-num" id="hud-p2-hp">100</span>
           </div>
           <div class="hp-track"><div class="hp-fill" id="bar-p2"></div></div>
@@ -3827,7 +3832,7 @@ button:active {
       <div class="cpu-hud">
         <div class="cpu-hud-card">
           <div class="hud-top">
-            <span class="hud-name" id="hud1p-p1-name">P1 · 손오공</span>
+            <span class="hud-name" id="hud1p-p1-name">P1 · 리안 · 손오공</span>
             <span class="hud-hp-num" id="hud1p-p1-hp">100</span>
           </div>
           <div class="hp-track"><div class="hp-fill" id="bar1p-p1"></div></div>
@@ -3884,7 +3889,7 @@ button:active {
         <img class="hud-avatar" id="hud-p1-img" src="assets/goku.jpg" alt="P1">
         <div class="hud-info">
           <div class="hud-top">
-            <span class="hud-name" id="hud-p1-name">아빠 · 손오공</span>
+            <span class="hud-name" id="hud-p1-name">P1 · 리안 · 손오공</span>
             <span class="hud-hp-num" id="hud-p1-hp">100</span>
           </div>
           <div class="hp-track"><div class="hp-fill" id="bar-p1"></div></div>
@@ -3915,7 +3920,7 @@ button:active {
           <div class="result-cut-badge" id="res-lose-badge">😭 패배</div>
         </div>
       </div>
-      <h2 class="winner-title" id="res-title">아빠 손오공 승리!</h2>
+      <h2 class="winner-title" id="res-title">리안 손오공 승리!</h2>
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val" id="res-hits">5</div>
@@ -3930,7 +3935,7 @@ button:active {
           <div class="stat-lbl">평균 속도</div>
         </div>
       </div>
-      <div class="record-strip" id="res-record">누적 전적: 아빠 1승 vs 리안 0승</div>
+      <div class="record-strip" id="res-record">누적 전적: 리안 1승 vs 아빠 0승</div>
       <div class="reward-pill" id="res-reward" hidden></div>
       <div class="result-btns">
         <button class="btn-rematch" id="btn-rematch" type="button">🔥 한 판 더!</button>
@@ -4668,8 +4673,9 @@ button:active {
   }
 
   // ==================== LIAN PROFILE AVATAR (Rian's character sync) ====================
+  // P1 = 리안 (2P P1 slot, 1P human side, Story hero), P2 = 아빠(2P) / CPU(1P).
   // The profile picture in the lobby reward bar (.rb-avatar) and the shop header (.sh-avatar)
-  // follows the character Rian selects / last plays: 2P -> P2, 1P -> P1, Story -> stage hero.
+  // follows the character Rian selects / last plays: 2P -> P1, 1P -> P1, Story -> stage hero.
   // All 9 fighters (6 lobby + kid_goku / tien / raditz) are resolved through anyChar().
   const LIAN_CHAR_KEY = 'dmb_lian_char';
   function anyChar(id) {
@@ -4677,7 +4683,7 @@ button:active {
     return STORY_CHARS[id] || CHARACTERS.find(c => c.id === id) || null;
   }
   function lianLobbyCharId() {
-    return state.mode === '2p' ? state.p2Char : state.p1Char;
+    return state.p1Char; // P1 = 리안 (2P·1P 공통). P2(아빠/CPU)를 골라도 리안 아바타는 바뀌지 않는다.
   }
   function initLianChar() {
     const saved = anyChar(LS.get(LIAN_CHAR_KEY, ''));
@@ -5299,13 +5305,22 @@ button:active {
   }
 
   // ==================== LOBBY / SELECT ====================
+  // 2P 누적 전적 localStorage 키 — 역할 전환(P1=리안, P2=아빠) 후에도 기존에 쌓인 전적이
+  // 뒤바뀌지 않도록 키는 '사람' 기준을 그대로 유지한다(키 이름의 p1/p2는 구 슬롯 기준).
+  //   dmb_wins_p2 = 리안의 2P 승리 (구 P2=리안) → 로비 전적 왼쪽 / Reward p2Wins / 세이브 'pw'
+  //   dmb_wins_p1 = 아빠의 2P 승리 (구 P1=아빠) → 로비 전적 오른쪽 / Reward dadWins / 세이브 'dw'
+  //   dmb_wins_cpu = 리안의 1P 연습 승리 → Reward wins1p
+  const WIN_KEY_RIAN = 'dmb_wins_p2';
+  const WIN_KEY_DAD = 'dmb_wins_p1';
+  const WIN_KEY_CPU = 'dmb_wins_cpu';
+
   function renderLobby() {
-    const w1 = LS.getInt('dmb_wins_p1');
-    const w2 = LS.getInt('dmb_wins_p2');
-    const wCpu = LS.getInt('dmb_wins_cpu');
+    const wRian = LS.getInt(WIN_KEY_RIAN);
+    const wDad = LS.getInt(WIN_KEY_DAD);
+    const wCpu = LS.getInt(WIN_KEY_CPU);
     document.getElementById('lobby-score').innerHTML =
       state.mode === '2p'
-        ? `아빠 vs 리안<br><strong>${w1} : ${w2}</strong><span class="reset-tag">초기화</span>`
+        ? `리안 vs 아빠<br><strong>${wRian} : ${wDad}</strong><span class="reset-tag">초기화</span>`
         : `연습 승리 기록<br><strong>${wCpu}승</strong><span class="reset-tag">초기화</span>`;
 
     document.querySelectorAll('[data-mode]').forEach(b => {
@@ -5332,7 +5347,8 @@ button:active {
     document.getElementById('slot-p1-name').textContent = p1.name;
     document.getElementById('slot-p2-img').src = p2.img;
     document.getElementById('slot-p2-name').textContent = p2.name;
-    document.getElementById('slot-p2-tag').textContent = state.mode === '2p' ? 'P2 · 리안' : 'CPU · 상대';
+    document.getElementById('slot-p1-tag').textContent = 'P1 · 리안';
+    document.getElementById('slot-p2-tag').textContent = state.mode === '2p' ? 'P2 · 아빠' : 'CPU · 상대';
 
     document.getElementById('slot-p1').classList.toggle('picking', state.picking === 1);
     document.getElementById('slot-p2').classList.toggle('picking', state.picking === 2);
@@ -5340,8 +5356,8 @@ button:active {
     const ind = document.getElementById('picking-indicator');
     ind.className = 'picking-indicator ' + (state.picking === 1 ? 'p1' : 'p2');
     ind.textContent = state.picking === 1
-      ? 'P1 아빠 고르는 중'
-      : (state.mode === '2p' ? 'P2 리안 고르는 중' : 'CPU 상대 고르는 중');
+      ? 'P1 리안 고르는 중'
+      : (state.mode === '2p' ? 'P2 아빠 고르는 중' : 'CPU 상대 고르는 중');
 
     const grid = document.getElementById('char-grid');
     grid.innerHTML = '';
@@ -5368,8 +5384,9 @@ button:active {
           state.p2Char = c.id;
           LS.set('dmb_p2_char', c.id);
         }
-        // Rian's own pick only: P2 in 2P mode (dad = P1), P1 in 1P mode (CPU = P2)
-        if ((state.mode === '2p' && state.picking === 2) || (state.mode === '1p' && state.picking === 1)) {
+        // Rian's own pick only: P1 in both 2P (Dad = P2) and 1P (CPU = P2).
+        // Picking Dad/CPU (P2) must never change Rian's profile avatar.
+        if (state.picking === 1) {
           updateProfileAvatar(c.id);
         }
         renderLobby();
@@ -6002,12 +6019,12 @@ button:active {
       qStart: 0,
       c1,
       c2,
-      lian: storyStage ? 1 : (state.mode === '2p' ? 2 : 1),
+      lian: 1, // 리안은 항상 플레이어 1 (2P=P1·리안, 1P=P1·리안, 스토리=히어로)
       wrong: { 1: 0, 2: 0 }
     };
 
-    // Starting a battle: Rian's profile picture follows the fighter Rian plays (2P=P2 · 1P=P1 · Story=hero)
-    updateProfileAvatar(match.lian === 2 ? match.c2.id : match.c1.id);
+    // Starting a battle: Rian's profile picture follows the fighter Rian plays (2P=P1 · 1P=P1 · Story=hero)
+    updateProfileAvatar(match.c1.id);
 
     const scr = document.getElementById('screen-battle');
     scr.className = 'screen active ' + (storyStage ? 'battle-1p battle-story' : (state.mode === '2p' ? 'battle-2p' : 'battle-1p'));
@@ -6023,9 +6040,9 @@ button:active {
 
     document.getElementById('hud-p1-img').src = c1.img;
     document.getElementById('hud-p2-img').src = c2.img;
-    document.getElementById('hud-p1-name').textContent = storyStage ? c1.name : `아빠 · ${c1.name}`;
-    document.getElementById('hud-p2-name').textContent = storyStage ? c2.name : (state.mode === '2p' ? `리안 · ${c2.name}` : `CPU · ${c2.name}`);
-    document.getElementById('hud1p-p1-name').textContent = `P1 · ${c1.name}`;
+    document.getElementById('hud-p1-name').textContent = storyStage ? c1.name : `P1 · 리안 · ${c1.name}`;
+    document.getElementById('hud-p2-name').textContent = storyStage ? c2.name : (state.mode === '2p' ? `P2 · 아빠 · ${c2.name}` : `CPU · ${c2.name}`);
+    document.getElementById('hud1p-p1-name').textContent = `P1 · 리안 · ${c1.name}`;
     document.getElementById('hud1p-p2-name').textContent = storyStage ? `BOSS · ${c2.name}` : `CPU · ${c2.name}`;
 
     document.getElementById('fighter-p1').className = 'fighter p1';
@@ -6575,7 +6592,7 @@ button:active {
     playSfx('tap');
     document.getElementById('reset-modal-msg').innerHTML =
       state.mode === '2p'
-        ? '아빠 vs 리안 누적 전적을<br>0 : 0으로 초기화할까요?'
+        ? '리안 vs 아빠 누적 전적을<br>0 : 0으로 초기화할까요?'
         : 'CPU 연습 승리 기록을<br>0승으로 초기화할까요?';
     resetModal.classList.add('show');
   });
@@ -6584,10 +6601,10 @@ button:active {
   });
   document.getElementById('reset-ok').addEventListener('click', () => {
     if (state.mode === '2p') {
-      LS.set('dmb_wins_p1', 0);
-      LS.set('dmb_wins_p2', 0);
+      LS.set(WIN_KEY_RIAN, 0);
+      LS.set(WIN_KEY_DAD, 0);
     } else {
-      LS.set('dmb_wins_cpu', 0);
+      LS.set(WIN_KEY_CPU, 0);
     }
     resetModal.classList.remove('show');
     renderLobby();
@@ -6599,26 +6616,27 @@ button:active {
     const wChar = winner === 1 ? match.c1 : match.c2;
     const lChar = winner === 1 ? match.c2 : match.c1;
     const label = winner === 1
-      ? '아빠'
-      : (state.mode === '2p' ? '리안' : 'CPU');
+      ? '리안'
+      : (state.mode === '2p' ? '아빠' : 'CPU');
     const loseLabel = winner === 1
-      ? (state.mode === '2p' ? '리안' : 'CPU')
-      : '아빠';
+      ? (state.mode === '2p' ? '아빠' : 'CPU')
+      : '리안';
 
     document.getElementById('res-win-img').src = artUrl(`assets/${wChar.id}_win.jpg`);
     document.getElementById('res-lose-img').src = artUrl(`assets/${lChar.id}_lose.jpg`);
     document.getElementById('res-win-badge').textContent = `🏆 ${label} ${wChar.name}`;
     document.getElementById('res-lose-badge').textContent = `😭 ${loseLabel} ${lChar.name}`;
 
+    // 2P 누적 전적: side 1 = 리안(P1) → dmb_wins_p2, side 2 = 아빠(P2) → dmb_wins_p1 (사람 기준 키 유지)
     if (state.mode === '2p') {
-      if (winner === 1) LS.set('dmb_wins_p1', LS.getInt('dmb_wins_p1') + 1);
-      else LS.set('dmb_wins_p2', LS.getInt('dmb_wins_p2') + 1);
+      if (winner === 1) LS.set(WIN_KEY_RIAN, LS.getInt(WIN_KEY_RIAN) + 1);
+      else LS.set(WIN_KEY_DAD, LS.getInt(WIN_KEY_DAD) + 1);
     } else if (winner === 1) {
-      LS.set('dmb_wins_cpu', LS.getInt('dmb_wins_cpu') + 1);
+      LS.set(WIN_KEY_CPU, LS.getInt(WIN_KEY_CPU) + 1);
     }
 
-    // 리안 보상 정산 (코인·연승·배지·성구·칭호)
-    const lianSide = match.lian || (state.mode === '2p' ? 2 : 1);
+    // 리안 보상 정산 (코인·연승·배지·성구·칭호) — 리안은 항상 side 1 (2P=P1, 1P=P1)
+    const lianSide = match.lian || 1;
     const lianTimes = match.times[lianSide] || [];
     const lianAvg = lianTimes.length ? (lianTimes.reduce((a, b) => a + b, 0) / lianTimes.length) : 0;
     const winReward = Reward.onMatchEnd({
@@ -6639,7 +6657,7 @@ button:active {
 
     if (state.mode === '2p') {
       document.getElementById('res-record').textContent =
-        `누적 전적: 아빠 ${LS.getInt('dmb_wins_p1')}승 vs 리안 ${LS.getInt('dmb_wins_p2')}승`;
+        `누적 전적: 리안 ${LS.getInt(WIN_KEY_RIAN)}승 vs 아빠 ${LS.getInt(WIN_KEY_DAD)}승`;
     } else {
       document.getElementById('res-record').textContent =
         `CPU 연습 누적 승리: ${LS.getInt('dmb_wins_cpu')}승`;
@@ -8660,6 +8678,10 @@ window.__V4_MASKS = {
   const Reward = (function () {
     const V4 = window.V4;
     const LS_KEY = 'dmb_reward_v1';
+    /* 프로필 필드 ↔ 로비 전적 키 (사람 기준 — 2026-12-28 P1=리안/P2=아빠 역할 전환 후에도 유지):
+       p2Wins = 리안의 2P 승리 ↔ dmb_wins_p2 / 세이브 'pw'
+       dadWins = 아빠의 2P 승리 ↔ dmb_wins_p1 / 세이브 'dw'
+       wins1p = 리안의 1P 승리 ↔ dmb_wins_cpu */
 
     /* v4: 가격 오름차순(무료 → 200 → 350 → 450 → 650 → 1,000). id 는 기존 세이브와 호환 유지 */
     const AURAS = V4.TIERS.map((t) => ({
@@ -8957,7 +8979,7 @@ window.__V4_MASKS = {
         const card = document.getElementById(id);
         if (card) card.classList.remove('aura-live', 'aura-gold', 'aura-blue_god', 'aura-lightning', 'aura-crimson', 'aura-ultra');
       });
-      const lianSide = state.mode === '2p' ? 2 : 1;
+      const lianSide = 1; // P1 = 리안 (2P·1P 공통) → 리안 슬롯에만 장착 오라/프레임 적용
       [1, 2].forEach((side) => {
         const img = document.getElementById(side === 2 ? 'slot-p2-img' : 'slot-p1-img');
         if (!img) return;
@@ -8987,7 +9009,7 @@ window.__V4_MASKS = {
 
     function applyBattleAura(matchObj) {
       if (!matchObj) return;
-      const lianSide = matchObj.lian === 2 ? 2 : 1;
+      const lianSide = 1; // P1 = 리안 → 장착 오메가 프리즘 v6 등은 fighter-p1에만 적용
       [1, 2].forEach((side) => {
         const el = document.getElementById('fighter-p' + side);
         if (!el) return;
@@ -9077,6 +9099,7 @@ window.__V4_MASKS = {
     function onMatchEnd(info) {
       const p = profile;
       const res = { lianWon: !!info.lianWon, mode: info.mode, coins: 0, breakdown: [], newBadges: [], newBalls: [], newTitles: [], streak: p.streak, coinsAfter: p.coins };
+      // 2P 키는 사람 기준: dmb_wins_p1 = 아빠 승리(dadWins), dmb_wins_p2 = 리안 승리(p2Wins)
       p.dadWins = LS.getInt('dmb_wins_p1');
 
       if (info.lianWon) {
@@ -9594,7 +9617,7 @@ window.__V4_MASKS = {
     function openShop(tab) {
       shop.open = true;
       if (tab) shop.tab = tab;
-      if (!shop.previewTouched) shop.previewChar = state.mode === '2p' ? state.p2Char : state.p1Char;
+      if (!shop.previewTouched) shop.previewChar = state.p1Char; // 리안(P1)의 현재 캐릭터
       const ov = document.getElementById('shop-overlay');
       ov.classList.add('show');
       ov.setAttribute('aria-hidden', 'false');
