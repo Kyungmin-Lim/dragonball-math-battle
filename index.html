@@ -3748,7 +3748,7 @@ button:active {
           </div>
         </div>
         <div class="opt-group" id="cpu-lv-row" style="margin-top:5px;">
-          <span class="opt-label">CPU 실력</span>
+          <span class="opt-label">CPU 속도</span>
           <div class="mini-segs">
             <button class="mini-btn" data-cpulv="relaxed">느긋</button>
             <button class="mini-btn active" data-cpulv="normal">보통</button>
@@ -4731,14 +4731,28 @@ button:active {
 
     let a = 0, b = 0, ans = 0;
     if (state.diff === 'easy') {
-      if (op === '+') { a = randInt(2, 20); b = randInt(2, 19); ans = a + b; }
-      else if (op === '-') { b = randInt(2, 15); ans = randInt(2, 18); a = b + ans; }
-      else if (op === '×') { a = randInt(2, 9); b = randInt(2, 9); ans = a * b; }
-      else { b = randInt(2, 9); ans = randInt(2, 9); a = b * ans; }
+      if (op === '+') { a = randInt(5, 49); b = randInt(5, 39); ans = a + b; }
+      else if (op === '-') { b = randInt(5, 29); ans = randInt(5, 39); a = b + ans; }
+      else if (op === '×') {
+        if (Math.random() < 0.6) { a = randInt(3, 12); b = randInt(3, 12); }
+        else { a = randInt(12, 25); b = randInt(3, 9); }
+        ans = a * b;
+      } else { b = randInt(3, 12); ans = randInt(3, 14); a = b * ans; }
     } else {
-      // normal (default, great for 10yo + dad)
-      if (op === '+') { a = randInt(12, 78); b = randInt(11, 69); ans = a + b; }
-      else if (op === '-') { b = randInt(11, 49); ans = randInt(12, 58); a = b + ans; }
+      // normal (default, great for 10yo + dad): +/− prefer carrying/borrowing (~75%)
+      if (op === '+') {
+        a = randInt(18, 95); b = randInt(15, 89);
+        if (Math.random() < 0.75) {
+          for (let t = 0; t < 20 && !colCarryNeeded(a, b); t++) { a = randInt(18, 95); b = randInt(15, 89); }
+        }
+        ans = a + b;
+      }
+      else if (op === '-') {
+        b = randInt(16, 69); ans = randInt(18, 79); a = b + ans;
+        if (Math.random() < 0.75) {
+          for (let t = 0; t < 20 && !colBorrowNeeded(a, b); t++) { b = randInt(16, 69); ans = randInt(18, 79); a = b + ans; }
+        }
+      }
       else if (op === '×') {
         if (Math.random() < 0.6) { a = randInt(3, 12); b = randInt(3, 12); }
         else { a = randInt(12, 25); b = randInt(3, 9); }
@@ -5174,8 +5188,8 @@ button:active {
   // Hard mode stays mental-math friendly:
   //  - 3-digit − 2-digit subtraction that always needs borrowing (받아내림)
   //  - 3-digit + 2-digit addition that always needs carrying (받아올림)
-  //  - multiplication only in friendly shapes (1-digit × 2-digit, ×10s, 11×n, 12×n,
-  //    15×even, 25×multiple of 4) — never an arbitrary 2-digit × 2-digit
+  //  - multiplication only in friendly shapes (1-digit × 2-digit, ×10s, 11×n,
+  //    15×even, 25×multiple of 4) — no ×12 and never an arbitrary 2-digit × 2-digit
   //  - fraction & decimal +, −, ×, ÷ reusing the story generators; every answer is a
   //    positive integer (finishSpecialQuestion keeps choices positive & unique)
   function colBorrowNeeded(a, b) {
@@ -5220,22 +5234,21 @@ button:active {
     return finishQuestion(186, 47, '+', 233); // 186 + 47 = 233
   }
 
-  // 2-digit × 2-digit / 1-digit × 2-digit that can be done mentally.
+  // 2-digit × 2-digit / 1-digit × 2-digit that can be done mentally (×12 removed;
+  // no operand is 12 — the 25× branch skips 12 too).
   function makeHardMulFriendly() {
     const r = randInt(0, 99);
     let a, b;
-    if (r < 30) {         // single-digit × 2-digit (e.g. 17 × 6)
+    if (r < 35) {         // single-digit × 2-digit (e.g. 17 × 6)
       a = randInt(4, 9); b = randInt(13, 29);
-    } else if (r < 55) {  // multiple of 10 × 2-digit (e.g. 20 × 14, 30 × 15)
-      a = randInt(2, 9) * 10; b = randInt(12, 19);
-    } else if (r < 70) {  // 11 × n
-      a = 11; b = randInt(12, 39);
-    } else if (r < 82) {  // 12 × n
-      a = 12; b = randInt(11, 19);
-    } else if (r < 92) {  // 15 × even
-      a = 15; b = randInt(6, 14) * 2;
-    } else {              // 25 × multiple of 4
-      a = 25; b = randInt(1, 4) * 4;
+    } else if (r < 63) {  // multiple of 10 × 2-digit (e.g. 20 × 14, 30 × 15)
+      a = randInt(2, 9) * 10; b = randInt(13, 19);
+    } else if (r < 79) {  // 11 × n (e.g. 11 × 13 ~ 11 × 39)
+      a = 11; b = randInt(13, 39);
+    } else if (r < 91) {  // 15 × even (14 ~ 28)
+      a = 15; b = randInt(7, 14) * 2;
+    } else {              // 25 × multiple of 4 (4, 8, 16 — no 12)
+      a = 25; b = [4, 8, 16][randInt(0, 2)];
     }
     if (Math.random() < 0.5) { const t = a; a = b; b = t; }
     return finishQuestion(a, b, '×', a * b);
@@ -5248,7 +5261,8 @@ button:active {
   }
 
   // Fractions reuse story tiers 4–5 (denominators 4~12, answers 1~30); decimals use level 1
-  // (tenths/quarters up to 3.0, answers 1~24). Respects the lobby 연산 filter (+− / ×÷).
+  // for ×/÷ (tenths/quarters up to 3.0, answers 1~24) and makeHardDecimalAddSub() for +/−
+  // (general hundredths like 1.37 + 2.63 = 4, answers 1~10). Respects the lobby 연산 filter (+− / ×÷).
   function makeHardFraction() {
     const ops = state.ops || 'all';
     if (ops === 'addsub') return makeFractionAddSub(4);
@@ -5260,33 +5274,59 @@ button:active {
     return makeFractionDiv(tier);
   }
 
+  // Hard-mode decimal + / − (2P / 1P only; story Stage 5 keeps makeDecimalAddSub tiers).
+  // General hundredths (e.g. 1.37 + 2.63 = 4, 5.48 − 1.48 = 4), computed in integer
+  // hundredths so no floating-point artifacts appear; every answer is a natural number 1~10.
+  function makeHardDecimalAddSub() {
+    let q;
+    if (Math.random() < 0.20) q = randInt(1, 9) * 10;       // tenths (0.1 ~ 0.9)
+    else do { q = randInt(1, 99); } while (q % 5 === 0);     // general hundredths (not ×0.05)
+    if (Math.random() < 0.5) {
+      // addition: q + (100 − q) = 1.00 → a + b = whole number 2~10
+      const q2 = 100 - q;
+      const k = randInt(2, 10);
+      const lo1 = Math.max(0, k - 1 - 5);
+      const w1 = randInt(lo1, Math.min(k - 1, 5));
+      const w2 = k - 1 - w1;
+      const aH = w1 * 100 + q, bH = w2 * 100 + q2;
+      const text = `${decStr(aH)} + ${decStr(bH)} = ?`;
+      return finishSpecialQuestion(text, null, k);
+    }
+    // subtraction: the same decimal part cancels → a − b = whole number 1~10
+    const k = randInt(1, 10);
+    const wb = randInt(0, 5);
+    const aH = (k + wb) * 100 + q, bH = wb * 100 + q;
+    const text = `${decStr(aH)} - ${decStr(bH)} = ?`;
+    return finishSpecialQuestion(text, null, k);
+  }
+
   function makeHardDecimal() {
     const ops = state.ops || 'all';
-    if (ops === 'addsub') return makeDecimalAddSub(1);
+    if (ops === 'addsub') return makeHardDecimalAddSub();
     if (ops === 'muldiv') return Math.random() < 0.5 ? makeDecimalMul(1) : makeDecimalDiv(1);
     const r = Math.random();
-    if (r < 0.34) return makeDecimalAddSub(1);
+    if (r < 0.34) return makeHardDecimalAddSub();
     if (r < 0.67) return makeDecimalMul(1);
     return makeDecimalDiv(1);
   }
 
   // Weighted hard-mode mix for the chosen 출제 연산 filter:
-  //   전체:   3d−2d 받아내림 20% · 3d+2d 받아올림 12% · 암산 곱셈 20% · 나눗셈 14% · 분수 17% · 소수 17%
-  //   + −  :  뺄셈 20 · 덧셈 12 · 분수 17 · 소수 17 (합계 기준으로 비례 배분)
-  //   × ÷  :  곱셈 20 · 나눗셈 14 · 분수 17 · 소수 17 (합계 기준으로 비례 배분)
+  //   전체:   3d−2d 받아내림 24% · 3d+2d 받아올림 16% · 암산 곱셈 18% · 나눗셈 12% · 분수 15% · 소수 15%
+  //   + −  :  뺄셈 24 · 덧셈 16 · 분수 15 · 소수 15 (합계 기준으로 비례 배분)
+  //   × ÷  :  곱셈 18 · 나눗셈 12 · 분수 15 · 소수 15 (합계 기준으로 비례 배분)
   function makeHardQuestion() {
     const ops = state.ops || 'all';
     const table = [];
     if (ops !== 'muldiv') {
-      table.push([20, makeHardSubBorrow]);
-      table.push([12, makeHardAddCarry]);
+      table.push([24, makeHardSubBorrow]);
+      table.push([16, makeHardAddCarry]);
     }
     if (ops !== 'addsub') {
-      table.push([20, makeHardMulFriendly]);
-      table.push([14, makeHardDiv]);
+      table.push([18, makeHardMulFriendly]);
+      table.push([12, makeHardDiv]);
     }
-    table.push([17, makeHardFraction]);
-    table.push([17, makeHardDecimal]);
+    table.push([15, makeHardFraction]);
+    table.push([15, makeHardDecimal]);
     let total = 0;
     for (const t of table) total += t[0];
     let r = Math.random() * total;
