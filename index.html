@@ -3077,7 +3077,6 @@ button:active {
   box-shadow: 0 0 14px -2px rgba(255, 175, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   text-shadow: 0 0 10px rgba(255, 190, 80, 0.55);
 }
-.sh-tab .cnt { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.03em; margin-left: 3px; color: #ffe0a0; }
 
 /* body */
 .sh-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 10px 0 calc(env(safe-area-inset-bottom) + 26px); }
@@ -4140,7 +4139,7 @@ button:active {
       <nav class="sh-tabs" id="sh-tabs" role="tablist">
         <button class="sh-tab on" type="button" data-act="tab" data-tab="aura" role="tab">오라·프레임</button>
         <button class="sh-tab" type="button" data-act="tab" data-tab="title" role="tab">칭호</button>
-        <button class="sh-tab" type="button" data-act="tab" data-tab="badge" role="tab">배지 도감<span class="cnt" id="sh-tab-badge-cnt">0/24</span></button>
+        <button class="sh-tab" type="button" data-act="tab" data-tab="badge" role="tab">배지 도감</button>
         <button class="sh-tab" type="button" data-act="tab" data-tab="ball" role="tab">성구</button>
       </nav>
       <div class="sh-body" id="sh-body"></div>
@@ -8672,7 +8671,7 @@ window.__V4_MASKS = {
 
 
   /* ========================================================================
-     REWARD SHOP v4 · 보상 상점 · 컬렉터 프레임 6종 · 배지 24 · 미션 전용 성구 · 칭호 · 세이브
+     REWARD SHOP v4 · 보상 상점 · 컬렉터 프레임 6종 · 배지 30 · 미션 전용 성구 · 칭호 · 세이브
      (v4 프레임/아트 엔진은 위에서 window.V4 로 로드됨)
      ======================================================================== */
   const Reward = (function () {
@@ -8756,7 +8755,14 @@ window.__V4_MASKS = {
       { id: 'story5', cat: 'story', name: '천하제일', cond: '스토리 5단계 클리어', grade: 'gold', shape: 'crest', icon: 'trophy', cur: (p) => p.storyClears, goal: 5 },
       { id: 'wins100', cat: 'story', name: '암산 황제', cond: '누적 100승 달성', grade: 'platinum', shape: 'crest', icon: 'crownStar', cur: (p) => p.wins, goal: 100 },
       { id: 'coins2k', cat: 'story', name: '코인 컬렉터', cond: '누적 코인 2,000개 모으기', grade: 'gold', shape: 'crest', icon: 'coins', cur: (p) => p.totalCoins, goal: 2000 },
-      { id: 'dragon7', cat: 'story', name: '드래곤 마스터', cond: '7성구 완성', grade: 'platinum', shape: 'crest', icon: 'dragonball', cur: (p) => p.ownedBalls.filter(Boolean).length, goal: 7 }
+      { id: 'dragon7', cat: 'story', name: '드래곤 마스터', cond: '7성구 완성', grade: 'platinum', shape: 'crest', icon: 'dragonball', cur: (p) => p.ownedBalls.filter(Boolean).length, goal: 7 },
+      // 추가 6종 (인덱스 24~29 — 기존 24개 순서·조건·아이콘 유지, DMB2 30비트 비트마스크)
+      { id: 'flawless_s3', cat: 'skill', name: '정밀 사격', cond: '연속 3판 무결점 승리', grade: 'gold', shape: 'hex', icon: 'target', cur: (p) => p.bestFlawlessStreak, goal: 3 },
+      { id: 'hard_s3', cat: 'battle', name: '어려움 3연승', cond: '어려움 난이도 3연승', grade: 'gold', shape: 'shield', icon: 'chev3', cur: (p) => p.bestHardStreak, goal: 3 },
+      { id: 'hard_f3', cat: 'learn', name: '어려움 무결점 3회', cond: '어려움 난이도 무결점 3승', grade: 'platinum', shape: 'diamond', icon: 'crackShield', cur: (p) => p.hardFlawlessWins, goal: 3 },
+      { id: 'ssj_s3', cat: 'battle', name: '황금 전사', cond: '초사이어인 CPU 3연승', grade: 'gold', shape: 'shield', icon: 'crownBolt', cur: (p) => p.bestSsjStreak, goal: 3 },
+      { id: 'ssj_f1', cat: 'learn', name: '무결점 초사이어인', cond: '초사이어인 CPU 무결점 1승', grade: 'platinum', shape: 'diamond', icon: 'cpuBolt', cur: (p) => p.ssjFlawlessWins, goal: 1 },
+      { id: 'hard_ssj_f1', cat: 'story', name: '전설의 완벽주의자', cond: '어려움 + 초사이어인 무결점 1승', grade: 'platinum', shape: 'crest', icon: 'trophy', cur: (p) => p.hardSsjFlawlessWins, goal: 1 }
     ];
 
     /* ---------------- 작은 유틸 ---------------- */
@@ -8770,12 +8776,14 @@ window.__V4_MASKS = {
     const LOCK_SVG = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>`;
 
     /* ---------------- 프로필 (리안 단일 통합) ---------------- */
-    const NUM_KEYS = ['coins', 'totalCoins', 'wins', 'p2Wins', 'wins1p', 'storyWins', 'streak', 'bestStreak', 'flawlessWins', 'storyClears', 'storyMask', 'cpuHardWins', 'cpuSsjWins', 'intCorrect', 'fractionCorrect', 'decimalCorrect', 'lowHpWins', 'fastWins', 'ultCount', 'totalQuestionsCorrect', 'dadWins'];
+    const NUM_KEYS = ['coins', 'totalCoins', 'wins', 'p2Wins', 'wins1p', 'storyWins', 'streak', 'bestStreak', 'flawlessWins', 'flawlessStreak', 'bestFlawlessStreak', 'hardStreak', 'bestHardStreak', 'hardFlawlessWins', 'ssjStreak', 'bestSsjStreak', 'ssjFlawlessWins', 'hardSsjFlawlessWins', 'storyClears', 'storyMask', 'cpuHardWins', 'cpuSsjWins', 'intCorrect', 'fractionCorrect', 'decimalCorrect', 'lowHpWins', 'fastWins', 'ultCount', 'totalQuestionsCorrect', 'dadWins'];
 
     function blankProfile() {
       return {
         v: 1, coins: 0, totalCoins: 0, wins: 0, p2Wins: 0, wins1p: 0, storyWins: 0,
         streak: 0, bestStreak: 0, flawlessWins: 0, storyClears: 0, storyMask: 0,
+        flawlessStreak: 0, bestFlawlessStreak: 0, hardStreak: 0, bestHardStreak: 0, hardFlawlessWins: 0,
+        ssjStreak: 0, bestSsjStreak: 0, ssjFlawlessWins: 0, hardSsjFlawlessWins: 0,
         cpuHardWins: 0, cpuSsjWins: 0, intCorrect: 0, fractionCorrect: 0, decimalCorrect: 0,
         lowHpWins: 0, fastWins: 0, ultCount: 0, totalQuestionsCorrect: 0,
         ownedAuras: ['classic'], equippedAura: 'classic',
@@ -8887,6 +8895,8 @@ window.__V4_MASKS = {
         et: Math.max(0, TITLES.findIndex((t) => t.id === p.equippedTitle)),
         ob: p.ownedBalls.reduce((m, v, i) => (v ? (m | (1 << i)) : m), 0),
         obd: p.ownedBadges.reduce((m, id) => { const i = BADGES.findIndex((bd) => bd.id === id); return i >= 0 ? (m | (1 << i)) : m; }, 0),
+        fsl: p.flawlessStreak, bfs: p.bestFlawlessStreak, hs: p.hardStreak, bhs: p.bestHardStreak, hfw: p.hardFlawlessWins,
+        ss: p.ssjStreak, bss: p.bestSsjStreak, sfw: p.ssjFlawlessWins, hsf: p.hardSsjFlawlessWins,
         dw: p.dadWins
       };
     }
@@ -8901,6 +8911,10 @@ window.__V4_MASKS = {
         throw new Error('세이브 코드 내용이 올바르지 않아요. (항목 오류)');
       }
       return v;
+    }
+    /* 구 DMB1-/DMB2- 코드에 없는 신규 카운터는 0 으로 안전하게 읽음 */
+    function optIntField(o, k) {
+      return (o && o[k] !== undefined && o[k] !== null) ? intField(o, k) : 0;
     }
     function decodeSave(code) {
       const s = String(code == null ? '' : code).replace(/\s+/g, '');
@@ -8930,6 +8944,11 @@ window.__V4_MASKS = {
       p.intCorrect = intField(o, 'ic'); p.fractionCorrect = intField(o, 'fc'); p.decimalCorrect = intField(o, 'dc');
       p.lowHpWins = intField(o, 'lh'); p.fastWins = intField(o, 'fs'); p.ultCount = intField(o, 'uc');
       p.totalQuestionsCorrect = intField(o, 'tq'); p.dadWins = intField(o, 'dw');
+      p.flawlessStreak = optIntField(o, 'fsl'); p.bestFlawlessStreak = optIntField(o, 'bfs');
+      p.hardStreak = optIntField(o, 'hs'); p.bestHardStreak = optIntField(o, 'bhs');
+      p.hardFlawlessWins = optIntField(o, 'hfw'); p.ssjStreak = optIntField(o, 'ss');
+      p.bestSsjStreak = optIntField(o, 'bss'); p.ssjFlawlessWins = optIntField(o, 'sfw');
+      p.hardSsjFlawlessWins = optIntField(o, 'hsf');
       p.storyClears = 0;
       for (let n = 0; n < 5; n++) if (p.storyMask & (1 << n)) p.storyClears++;
 
@@ -8952,7 +8971,7 @@ window.__V4_MASKS = {
 
       const ob = intField(o, 'ob', 127);
       p.ownedBalls = BALLS.map((ball) => !!(ob & (1 << (ball.n - 1))));
-      const obd = intField(o, 'obd', 0xFFFFFF);
+      const obd = intField(o, 'obd', (1 << BADGES.length) - 1);
       p.ownedBadges = BADGES.filter((bd, i) => !!(obd & (1 << i))).map((bd) => bd.id);
       return p;
     }
@@ -9102,6 +9121,11 @@ window.__V4_MASKS = {
       // 2P 키는 사람 기준: dmb_wins_p1 = 아빠 승리(dadWins), dmb_wins_p2 = 리안 승리(p2Wins)
       p.dadWins = LS.getInt('dmb_wins_p1');
 
+      const isVersus = info.mode === '1p' || info.mode === '2p';
+      const isHard = isVersus && state.diff === 'hard'; // 스토리 제외 — 1P·2P 어려움만
+      const isSsj = info.mode === '1p' && state.cpuLv === 'ssj';
+      const isFlawless = (info.wrong || 0) === 0;
+
       if (info.lianWon) {
         p.wins += 1;
         if (info.mode === '2p') p.p2Wins += 1;
@@ -9113,7 +9137,26 @@ window.__V4_MASKS = {
         let coins = 20;
         res.breakdown.push({ label: '승리', n: 20 });
         if (p.streak >= 3) { coins += 15; res.breakdown.push({ label: p.streak + '연승 보너스', n: 15 }); }
-        if ((info.wrong || 0) === 0) { coins += 10; p.flawlessWins += 1; res.breakdown.push({ label: '무결점', n: 10 }); }
+        if (isFlawless) {
+          coins += 10; p.flawlessWins += 1; res.breakdown.push({ label: '무결점', n: 10 });
+          p.flawlessStreak += 1;
+          if (p.flawlessStreak > p.bestFlawlessStreak) p.bestFlawlessStreak = p.flawlessStreak;
+        } else {
+          p.flawlessStreak = 0;
+        }
+        if (isHard) {
+          coins += 15; res.breakdown.push({ label: '어려움 승리', n: 15 });
+          if (isFlawless) { coins += 10; p.hardFlawlessWins += 1; res.breakdown.push({ label: '어려움 무결점', n: 10 }); }
+          p.hardStreak += 1;
+          if (p.hardStreak > p.bestHardStreak) p.bestHardStreak = p.hardStreak;
+        }
+        if (isSsj) {
+          coins += 20; res.breakdown.push({ label: '초사이어인 격파', n: 20 });
+          if (isFlawless) { coins += 15; p.ssjFlawlessWins += 1; res.breakdown.push({ label: '초사이어인 무결점', n: 15 }); }
+          if (isHard && isFlawless) p.hardSsjFlawlessWins += 1;
+          p.ssjStreak += 1;
+          if (p.ssjStreak > p.bestSsjStreak) p.bestSsjStreak = p.ssjStreak;
+        }
         if (info.mode === 'story' && info.firstClear) {
           const bonus = info.stageNo <= 2 ? 30 : (info.stageNo <= 4 ? 40 : 60);
           coins += bonus;
@@ -9131,6 +9174,9 @@ window.__V4_MASKS = {
         res.coins = coins;
       } else {
         p.streak = 0;
+        p.flawlessStreak = 0;
+        if (isHard) p.hardStreak = 0; // 어려움 패배 시 리셋 (보통·쉬움 플레이·스토리는 유지)
+        if (isSsj) p.ssjStreak = 0;   // 초사이어인 CPU 패배 시 리셋
         if (info.mode === 'story') syncStoryClears(p);
       }
       res.streak = p.streak;
@@ -9423,8 +9469,6 @@ window.__V4_MASKS = {
         const on = !!profile.ownedBalls[b.n - 1];
         return `<div class="sh-orbwrap ${on ? 'lit' : 'dim'}" title="${b.n}성구">${orbSVG(b.n, on, 's')}<span class="sh-orbnum">${b.n}</span></div>`;
       }).join('');
-      const bcnt = document.getElementById('sh-tab-badge-cnt');
-      if (bcnt) bcnt.textContent = profile.ownedBadges.length + '/24';
     }
 
     /* v4 프레임 타일 */
@@ -9548,12 +9592,12 @@ window.__V4_MASKS = {
         return `<section class="sh-cat">
           <div class="sh-cathead" style="--cat:${cat.accent}">
             <span class="sh-catnum">${cat.num}</span><span class="sh-catname">${cat.name}</span><span class="sh-catsub">${cat.sub}</span>
-            <span class="sh-catcount"><b>${catOwned}</b> / 6</span>
+            <span class="sh-catcount"><b>${catOwned}</b> / ${list.length}</span>
           </div>
           <div class="sh-bgrid">${cells}</div>
         </section>`;
       }).join('');
-      return `<div class="sh-bsum"><span class="sh-bsum-l">금속·에나멜 배지 도감</span><span class="sh-bsum-r">${ownedN}<i> / 24</i></span></div>
+      return `<div class="sh-bsum"><span class="sh-bsum-l">금속·에나멜 배지 도감</span><span class="sh-bsum-r">${ownedN}<i> / ${BADGES.length}</i></span></div>
         ${legend}${cats}`;
     }
 
@@ -9738,7 +9782,7 @@ window.__V4_MASKS = {
         const p2 = decodeSave(ta ? ta.value : '');
         pendingImport = p2;
         const sum = document.getElementById('sh-import-sum');
-        if (sum) sum.innerHTML = `이 코드의 기록: <b>${fmt(p2.coins)} 코인</b> · 승리 <b>${fmt(p2.wins)}승</b> · 배지 <b>${p2.ownedBadges.length}/24</b> · 성구 <b>${p2.ownedBalls.filter(Boolean).length}/7</b> · 칭호 <b>${p2.ownedTitles.length}개</b><br>지금 기록(코인 ${fmt(profile.coins)} · 승리 ${fmt(profile.wins)}승)을 덮어써요.`;
+        if (sum) sum.innerHTML = `이 코드의 기록: <b>${fmt(p2.coins)} 코인</b> · 승리 <b>${fmt(p2.wins)}승</b> · 배지 <b>${p2.ownedBadges.length}/${BADGES.length}</b> · 성구 <b>${p2.ownedBalls.filter(Boolean).length}/7</b> · 칭호 <b>${p2.ownedTitles.length}개</b><br>지금 기록(코인 ${fmt(profile.coins)} · 승리 ${fmt(profile.wins)}승)을 덮어써요.`;
         if (cf) cf.classList.add('show');
         saveMsg('info', '코드를 확인했어요. 덮어쓰기를 누르면 적용됩니다.');
         playSfx('tap');
