@@ -467,31 +467,6 @@ button:active {
 .sel-badge.b1 { background: var(--p1); }
 .sel-badge.b2 { background: var(--p2); }
 
-.skills-preview {
-  margin-top: 2px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-  font-size: 11px;
-}
-
-.skills-preview-label {
-  font-family: var(--font-ui);
-  color: #334155;
-  margin-right: 2px;
-}
-
-.skill-chip {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  padding: 1.5px 7px;
-  border-radius: 99px;
-  border: 2px solid var(--ink);
-  color: #fff;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.4);
-}
-
 .start-bar {
   display: flex;
   gap: 8px;
@@ -1653,7 +1628,7 @@ button:active {
   100% { opacity: 0; left: 18%; top: 52%; transform: translate(-50%, -50%) scale(1.85); }
 }
 
-/* Cross double slash (파이널 호프) */
+/* Ult slash accent arc (Frieza Death Saucer) */
 .fx-slash.ult::after {
   content: '';
   position: absolute;
@@ -3957,7 +3932,6 @@ button:active {
           </span>
         </div>
         <div class="char-grid" id="char-grid"></div>
-        <div class="skills-preview" id="skills-preview"></div>
       </div>
 
       <div class="start-bar">
@@ -4483,7 +4457,7 @@ button:active {
       skills: [
         { name: '버닝 어택!', kind: 'orb', min: 16, max: 22, color: '#fb923c', dark: '#c2410c', atkImg: 'assets/trunks_burning_atk.jpg', pos: 'center 22%' },
         { name: '샤이닝 소드!!', kind: 'slash', min: 20, max: 25, color: '#67e8f9', dark: '#0e7490', atkImg: 'assets/trunks_atk.jpg', pos: 'center 22%' },
-        { name: '파이널 호프!!!', kind: 'slash', ult: true, min: 28, max: 33, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/trunks_hope_atk.jpg', pos: 'center 22%' }
+        { name: '버스터 캐논!!!', kind: 'beam', ult: true, min: 28, max: 33, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/trunks_hope_atk.jpg?v=cut4', pos: 'center 22%' }
       ]
     },
     {
@@ -5658,13 +5632,6 @@ button:active {
       });
       grid.appendChild(btn);
     });
-
-    const activeChar = state.picking === 1 ? p1 : p2;
-    const prev = document.getElementById('skills-preview');
-    prev.innerHTML = `<span class="skills-preview-label">${activeChar.name} 기술:</span>` +
-      activeChar.skills.map(s =>
-        `<span class="skill-chip" style="background:${s.dark}">${s.ult ? '★ ' : ''}${s.name.replace(/!+/g, '')}</span>`
-      ).join('');
 
     syncAudioButtons();
     Reward.renderLobbyBar();
@@ -10285,7 +10252,7 @@ window.__V4_MASKS = {
         desc: [
           '두 손으로 불꽃 에너지를 쏘아내는 폭발 공격!',
           '빛나는 검으로 그어내는 정확한 일도!',
-          '모든 희망을 검에 담아 날리는 최후의 참격!'
+          '양손을 앞으로 뻗어 거대한 황금빛 에너지파를 쏘아낸다!'
         ]
       },
       frieza: {
