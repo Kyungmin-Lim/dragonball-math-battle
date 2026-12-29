@@ -3676,6 +3676,172 @@ button:active {
 .fighter.v4-mini .v4card .art { border-radius: 5px; }
 .fighter.v4-fighter .v4card.ti-ultra .plaque { display: none; }
 
+
+/* ==================== CHARACTER SKILL CODEX · 캐릭터 기술 도감 (dark glass / titanium-gold) ==================== */
+.roster-head-r { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.codex-entry {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  height: 24px; padding: 0 8px 0 6px; border-radius: 99px;
+  font-family: var(--font-ui); font-size: 11.5px; line-height: 1; letter-spacing: .01em;
+  color: #ffdf9a;
+  background: linear-gradient(180deg, #2a3552 0%, #131b31 55%, #0b1120 100%);
+  border: 1.5px solid #eab24c;
+  box-shadow: 0 2px 0 rgba(20, 24, 36, .9), inset 0 1px 0 rgba(255, 255, 255, .18);
+  white-space: nowrap;
+}
+.codex-entry svg { width: 11px; height: 11px; display: block; color: #ffd071; flex: none; }
+.codex-entry .ce-go { font-size: 12px; line-height: 1; color: #f6c453; margin-left: -1px; padding-bottom: 1px; }
+.codex-entry:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(20, 24, 36, .9); }
+
+/* overlay */
+.codex-overlay {
+  position: absolute; inset: 0; z-index: 130; display: none; overflow: hidden;
+  background: #05070b; color: #f2f6fd; font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  --cx-gold: #ffd071; --cx-violet: #c07bff;
+  --cx-txt: #f2f6fd; --cx-txt2: #b9c4d8; --cx-dim: #7e8aa2;
+  --cx-line: rgba(255, 255, 255, .12);
+  --cx-acc: #38bdf8; --cx-acc-soft: rgba(56, 189, 248, .34);
+  --cx-t1: #7cd0ff; --cx-t2: #1e73f0; --cx-tglow: rgba(62, 168, 255, .55);
+}
+.codex-overlay.show { display: block; }
+.codex-overlay.cxt-rush { --cx-t1: #ff9a70; --cx-t2: #e0431f; --cx-tglow: rgba(255, 107, 74, .55); }
+.codex-overlay.cxt-beam { --cx-t1: #7cd0ff; --cx-t2: #1e73f0; --cx-tglow: rgba(62, 168, 255, .55); }
+.codex-overlay.cxt-orb { --cx-t1: #ffd86a; --cx-t2: #ef8a00; --cx-tglow: rgba(255, 176, 46, .55); }
+.codex-overlay.cxt-slash { --cx-t1: #78f0dc; --cx-t2: #0e9c89; --cx-tglow: rgba(63, 214, 192, .55); }
+.codex-overlay.cxt-disc { --cx-t1: #e4a4ff; --cx-t2: #8a3fe0; --cx-tglow: rgba(200, 121, 255, .6); }
+.cx-bg { position: absolute; inset: -26px; background: url('assets/arena.jpg') center 42% / cover no-repeat; filter: blur(4px) brightness(.5) saturate(1.12) contrast(1.05); transform: scale(1.05); }
+.cx-veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(340px 260px at 50% 6%, rgba(72, 102, 172, .36), transparent 70%), linear-gradient(180deg, rgba(6, 9, 15, .58) 0%, rgba(6, 9, 15, .74) 34%, rgba(6, 8, 13, .9) 64%, rgba(4, 6, 10, .97) 100%); }
+.cx-veil::after { content: ""; position: absolute; inset: 0; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cx-shell { position: relative; z-index: 1; width: 100%; max-width: 560px; height: 100%; margin: 0 auto; display: flex; flex-direction: column;
+  padding: max(14px, calc(env(safe-area-inset-top, 0px) + 8px)) 14px max(14px, env(safe-area-inset-bottom, 0px)); }
+
+/* top bar — title + emblem + close only (no English subtitle) */
+.cx-top { flex: none; height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 8px; border-radius: 15px;
+  background: linear-gradient(180deg, rgba(28, 34, 49, .74), rgba(10, 13, 20, .84));
+  border: 1px solid var(--cx-line); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.cx-emblem { width: 32px; height: 32px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #fff0c2 0%, #f4bb52 42%, #b6771c 78%, #f2cd7a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(90, 50, 0, .5), 0 3px 8px -2px rgba(0, 0, 0, .6), 0 0 12px -2px rgba(255, 196, 90, .45); }
+.cx-emblem svg { width: 19px; height: 19px; display: block; color: #2a1a05; }
+.cx-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1; letter-spacing: .01em; white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 8%, #ffe8b5 54%, #eeb65a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-top: 2px; }
+.cx-top-sp { flex: 1; min-width: 0; }
+.cx-close { width: 36px; height: 36px; flex: none; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+  border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+  font-family: var(--font-body); font-size: 16px; font-weight: 700; color: #e8eefb; line-height: 1; }
+.cx-close:active { transform: translateY(1px); }
+
+/* character bar */
+.cx-chars { flex: none; margin-top: 8px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 6px 6px 5px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 30, 44, .68), rgba(9, 12, 18, .80));
+  border: 1px solid rgba(255, 255, 255, .11); -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .12); }
+.cx-cb { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.cx-cb:active { transform: scale(.97); }
+.cx-cb-th { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #0b0f18;
+  border: 1.5px solid rgba(255, 255, 255, .13); transition: box-shadow .15s, border-color .15s; }
+.cx-cb-th img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: saturate(.85) brightness(.66); transition: filter .15s; display: block; }
+.cx-cb-n { font-family: var(--font-ui); font-size: 11.5px; line-height: 1; color: #93a0b6; white-space: nowrap; transition: color .15s; }
+.cx-cb.on .cx-cb-th { border-color: transparent; box-shadow: 0 0 0 1.5px #0a0e16, 0 0 0 3px #ffd071, 0 0 14px rgba(255, 205, 100, .52), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.cx-cb.on .cx-cb-th img { filter: none; }
+.cx-cb.on .cx-cb-n { color: #ffdc88; }
+
+/* scroll region (stage + skill cards) — keeps the header and close button pinned on short screens */
+.cx-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
+.cx-stage { position: relative; flex: 1 0 auto; min-height: 500px; margin-top: 10px; }
+.cx-view { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transform: scale(.985); transition: opacity .2s ease, transform .2s ease; }
+.cx-view.on { opacity: 1; pointer-events: auto; transform: none; }
+
+/* portrait mode — 3:4 base cut + name + bio */
+.cx-pcard { position: relative; width: 314px; max-width: 100%; flex: none; }
+.cx-bezel { position: relative; padding: 8px; border-radius: 23px;
+  background: repeating-linear-gradient(112deg, rgba(255, 255, 255, .05) 0 1px, rgba(0, 0, 0, 0) 1px 3px), linear-gradient(135deg, #727b91 0%, #2c313d 16%, #4d566a 32%, #20242d 50%, #566074 68%, #282d37 84%, #444c5e 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 0 0 2px rgba(0, 0, 0, .72), 0 0 48px -10px var(--cx-acc-soft), 0 26px 40px -22px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(0, 0, 0, .7); }
+.cx-hair { padding: 1.5px; border-radius: 14.5px; background: linear-gradient(155deg, #fff3d0 0%, #eeb04a 26%, #7c5216 52%, #f0c56a 78%, #fff3d0 100%); }
+.cx-part { border-radius: 13px; overflow: hidden; aspect-ratio: 3 / 4; background: #05060a; }
+.cx-part img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.cx-gem { position: absolute; top: -5.5px; left: 50%; width: 11px; height: 11px; transform: translateX(-50%) rotate(45deg); border-radius: 2.5px;
+  background: linear-gradient(135deg, #fff7d6 0%, #f2b544 45%, #8a5a12 100%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 10px rgba(255, 200, 90, .75); }
+.cx-pname-row { display: flex; align-items: center; gap: 8px; margin-top: 11px; height: 30px; }
+.cx-state-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-family: var(--font-ui); font-size: 11px; line-height: 1; color: #231604; background: linear-gradient(180deg, #ffe596, #f0a93a 70%, #de8c1c); white-space: nowrap; box-shadow: 0 2px 8px -2px rgba(255, 180, 60, .5), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.cx-pname { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1; letter-spacing: .01em; color: #fff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .7), 0 0 22px var(--cx-acc-soft); padding-top: 2px; }
+.cx-bio { margin: 3px 0 0; max-width: 334px; font-family: var(--font-body); font-weight: 500; font-size: 13px; line-height: 1.45; color: #cbd5e5; text-align: center; letter-spacing: -.005em; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* skill mode — 16:9 action cut + overline + name + chips + desc + damage gauge */
+.cx-scard { width: 362px; max-width: 100%; flex: none; }
+.cx-sbezel { position: relative; padding: 6px; border-radius: 19px;
+  background: repeating-linear-gradient(112deg, rgba(255, 255, 255, .055) 0 1px, rgba(0, 0, 0, 0) 1px 3px), linear-gradient(135deg, #727b91 0%, #2c313d 16%, #4d566a 32%, #20242d 50%, #566074 68%, #282d37 84%, #444c5e 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 0 0 2px rgba(0, 0, 0, .72), 0 0 34px -8px var(--cx-tglow), 0 22px 36px -22px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(0, 0, 0, .7); }
+.cx-scard.ult .cx-sbezel { background: repeating-linear-gradient(112deg, rgba(255, 255, 255, .08) 0 1px, rgba(0, 0, 0, 0) 1px 3px), linear-gradient(135deg, #fff3cd 0%, #e9a84c 16%, #8a54b8 44%, #d68bff 62%, #f3c35f 84%, #fff1c4 100%);
+  box-shadow: 0 0 0 1px rgba(255, 240, 200, .5), 0 0 0 2px rgba(0, 0, 0, .72), 0 0 30px -4px rgba(206, 126, 255, .55), 0 0 22px -8px rgba(255, 200, 90, .55), 0 22px 36px -22px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(0, 0, 0, .5); }
+.cx-shair { padding: 1.5px; border-radius: 13.5px; background: linear-gradient(155deg, #fff3d0 0%, #eeb04a 26%, #7c5216 52%, #f0c56a 78%, #fff3d0 100%); }
+.cx-scard.ult .cx-shair { background: linear-gradient(155deg, #fff6da 0%, #ffd071 28%, #b75fd8 55%, #ffd071 80%, #fff6da 100%); }
+.cx-sart { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #05060a; }
+.cx-sart img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.cx-sinfo { margin-top: 13px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.cx-sover { display: inline-flex; align-items: center; gap: 5px; height: 16px; font-family: var(--font-ui); font-size: 12px; line-height: 1; letter-spacing: .05em; color: #ffd97e; white-space: nowrap; }
+.cx-sover .cx-dia { width: 6px; height: 6px; transform: rotate(45deg); border-radius: 1.5px; background: linear-gradient(135deg, #fff3cd, #f0b040); box-shadow: 0 0 7px rgba(255, 200, 90, .85); }
+.cx-sover.normal { color: #a7b4ca; }
+.cx-sover.normal .cx-dia { background: linear-gradient(135deg, #eef3fb, #8e9db6); box-shadow: none; opacity: .85; }
+.cx-sname { margin: 5px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 35px; line-height: 1.06; letter-spacing: .005em; color: #fff; white-space: nowrap; text-shadow: 0 3px 16px rgba(0, 0, 0, .7); padding-top: 2px; }
+.cx-sname.ult { background: linear-gradient(180deg, #fff9e8 4%, #ffd678 46%, #f2acff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 9px rgba(0, 0, 0, .75)) drop-shadow(0 0 16px rgba(214, 130, 255, .35)); }
+.cx-chips { display: flex; align-items: center; gap: 8px; margin-top: 11px; }
+.cx-chip-type { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 13px; border-radius: 999px; font-family: var(--font-ui); font-size: 13px; line-height: 1; color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, var(--cx-t1), var(--cx-t2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -1px 0 rgba(0, 0, 0, .28), 0 4px 14px -4px var(--cx-tglow); }
+.cxt-orb .cx-chip-type, .cxt-orb .cx-tmini { color: #2a1700; }
+.cx-chip-dmg { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 11px; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 255, 255, .19); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+.cx-chip-dmg small { font-family: var(--font-ui); font-size: 11.5px; color: #b6c2d6; line-height: 1; padding-top: 1px; }
+.cx-chip-dmg b { font-family: var(--font-display); font-weight: 400; font-size: 14px; letter-spacing: .04em; color: #ffdc8a; line-height: 1; padding-top: 2px; }
+.cx-sdesc { margin: 11px 0 0; max-width: 340px; font-family: var(--font-body); font-weight: 500; font-size: 13.5px; line-height: 1.45; color: #ccd6e6; text-align: center; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+.cx-dgauge { width: 272px; max-width: 100%; margin-top: 12px; }
+.cx-dg-top { display: flex; align-items: baseline; justify-content: space-between; }
+.cx-dg-top span { font-family: var(--font-ui); font-size: 10.5px; line-height: 1; color: #8996ad; letter-spacing: .02em; }
+.cx-dg-track { position: relative; height: 6px; margin-top: 6px; border-radius: 99px; background: rgba(255, 255, 255, .085); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .65); }
+.cx-dg-track::before { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 9px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .16) 0 1px, transparent 1px 25%); opacity: .55; border-radius: 99px; pointer-events: none; }
+.cx-dg-fill { position: absolute; top: 0; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cx-t1), var(--cx-t2)); box-shadow: 0 0 10px var(--cx-tglow), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.cx-dg-fill::after { content: ""; position: absolute; right: -2px; top: 50%; width: 10px; height: 10px; transform: translateY(-50%) rotate(45deg); border-radius: 2px; background: linear-gradient(135deg, #fff7d6, #f2b544 55%, #8a5a12); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 8px rgba(255, 205, 100, .8); }
+.cx-dg-scale { display: flex; justify-content: space-between; margin-top: 5px; font-family: var(--font-display); font-size: 10.5px; letter-spacing: .04em; color: #6d7a93; line-height: 1; }
+.cx-back-base { margin-top: 12px; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 13px; border-radius: 99px; font-family: var(--font-ui); font-size: 11.5px; line-height: 1; color: #d5deee; background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); white-space: nowrap; }
+.cx-back-base:active { transform: translateY(1px); }
+
+/* skill cards */
+.cx-skills { flex: none; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 96px; }
+.cx-sk { position: relative; display: block; padding: 1px; border-radius: 15px; height: 100%; text-align: left;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .19), rgba(255, 255, 255, .06)); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, .9); }
+.cx-sk:active { transform: translateY(1px); }
+.cx-sk-in { height: 100%; border-radius: 14px; padding: 7px 8px 7px; display: flex; flex-direction: column; gap: 2px; background: linear-gradient(180deg, rgba(27, 33, 48, .84), rgba(9, 12, 19, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.cx-sk.cx-sk-ult { padding: 1.4px; background: linear-gradient(135deg, #ffe7a6 0%, #c884d8 44%, #9a5cf0 58%, #ffd071 100%); box-shadow: 0 0 16px -6px rgba(190, 120, 255, .55), 0 0 14px -6px rgba(255, 200, 90, .45), 0 10px 20px -14px rgba(0, 0, 0, .9); }
+.cx-sk-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; height: 13px; }
+.cx-sk-lab { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-ui); font-size: 10.5px; line-height: 1; color: #94a1b8; white-space: nowrap; }
+.cx-sk-lab .cx-dia { width: 5px; height: 5px; transform: rotate(45deg); border-radius: 1px; background: linear-gradient(135deg, #fff3cd, #f0b040); box-shadow: 0 0 6px rgba(255, 200, 90, .8); }
+.cx-sk-ult .cx-sk-lab { color: #ffd97e; }
+.cx-sk-dmg { font-family: var(--font-display); font-size: 12px; letter-spacing: .03em; color: #f1d391; line-height: 1; padding-top: 1.5px; white-space: nowrap; }
+.cx-sk-name { flex: 1; display: flex; align-items: center; font-family: var(--font-display); font-weight: 400; font-size: 13.5px; line-height: 1.22; color: #eef2fa; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.cx-sk.long .cx-sk-name { font-size: 11.5px; }
+.cx-sk-foot { flex: none; display: flex; align-items: center; height: 16px; }
+.cx-tmini { display: inline-flex; align-items: center; height: 16px; padding: 0 6px 0 5px; border-radius: 6px; font-family: var(--font-ui); font-size: 9.5px; line-height: 1; color: #fff; white-space: nowrap; background: linear-gradient(180deg, var(--cx-t1), var(--cx-t2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(0, 0, 0, .25); }
+.cx-sk.on { background: linear-gradient(180deg, #fff0c4 0%, #f3ac40 60%, #de8f1c 100%); box-shadow: 0 0 0 1px rgba(255, 225, 160, .55), 0 0 22px -2px rgba(255, 190, 60, .6), 0 10px 20px -14px rgba(0, 0, 0, .9); }
+.cx-sk.on .cx-sk-in { background: linear-gradient(180deg, rgba(72, 58, 26, .72), rgba(24, 18, 8, .9)); }
+.cx-sk.on .cx-sk-lab { color: #ffe2a0; }
+.cx-sk.cx-sk-ult.on { background: linear-gradient(135deg, #fff3c9 0%, #e7b3ff 34%, #b06cff 58%, #ffd071 100%); box-shadow: 0 0 0 1px rgba(255, 235, 190, .7), 0 0 26px -2px rgba(210, 130, 255, .7), 0 0 18px -4px rgba(255, 200, 90, .6), 0 10px 20px -14px rgba(0, 0, 0, .9); }
+.cx-sk.cx-sk-ult.on .cx-sk-in { background: linear-gradient(180deg, rgba(74, 44, 110, .74), rgba(20, 12, 30, .92)); }
+.cx-sk.cx-sk-ult.on .cx-sk-lab { color: #ffd97e; }
+.cx-sk.on .cx-sk-name { color: #fff; }
+
+/* short screens (375×667 etc.): tighter stage, scroll region scrolls gracefully under the pinned header */
+@media (max-height: 780px) {
+  .cx-shell { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 4px)); padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+  .cx-stage { min-height: 470px; }
+  .cx-pcard { width: 286px; }
+  .cx-scard { width: 336px; }
+  .cx-skills { height: 88px; }
+  .cx-sname { font-size: 31px; }
+}
 </style>
 </head>
 <body>
@@ -3785,7 +3951,10 @@ button:active {
       <div class="panel">
         <div class="roster-head">
           <span>전사를 선택하세요</span>
-          <span class="picking-indicator p1" id="picking-indicator">P1 리안 고르는 중</span>
+          <span class="roster-head-r">
+            <span class="picking-indicator p1" id="picking-indicator">P1 리안 고르는 중</span>
+            <button class="codex-entry" id="btn-codex" type="button" aria-label="캐릭터 기술 도감 열기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.6c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.5c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.6v12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>기술 도감<span class="ce-go">›</span></button>
+          </span>
         </div>
         <div class="char-grid" id="char-grid"></div>
         <div class="skills-preview" id="skills-preview"></div>
@@ -4115,6 +4284,61 @@ button:active {
     </div>
   </div>
 
+  <!-- ========== CHARACTER SKILL CODEX OVERLAY · 캐릭터 기술 도감 ========== -->
+  <div class="codex-overlay" id="codex-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="캐릭터 기술 도감">
+    <div class="cx-bg" aria-hidden="true"></div>
+    <div class="cx-veil" aria-hidden="true"></div>
+    <div class="cx-shell">
+      <header class="cx-top">
+        <span class="cx-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.6c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.5c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.6v12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.8 9.3c1.2-.2 2.4-.1 3.4.3M6.8 12.2c1.2-.2 2.4-.1 3.4.3M13.8 9.6c1-.4 2.2-.5 3.4-.3M13.8 12.5c1-.4 2.2-.5 3.4-.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity=".8"/></svg></span>
+        <h2 class="cx-title">기술 도감</h2>
+        <span class="cx-top-sp"></span>
+        <button class="cx-close" id="cx-close" type="button" aria-label="기술 도감 닫기">✕</button>
+      </header>
+      <nav class="cx-chars" id="cx-chars" aria-label="전사 선택"></nav>
+      <div class="cx-scroll" id="cx-scroll">
+        <main class="cx-stage" id="cx-stage">
+          <section class="cx-view cx-portrait on" id="cx-view-portrait">
+            <div class="cx-pcard" id="cx-pcard">
+              <div class="cx-bezel">
+                <div class="cx-hair"><div class="cx-part"><img id="cx-p-img" src="assets/goku.jpg" alt="손오공"></div></div>
+                <span class="cx-gem"></span>
+              </div>
+            </div>
+            <div class="cx-pname-row">
+              <span class="cx-state-tag">기본 컷</span>
+              <h3 class="cx-pname" id="cx-p-name">손오공</h3>
+            </div>
+            <p class="cx-bio" id="cx-p-bio"></p>
+          </section>
+          <section class="cx-view cx-skill" id="cx-view-skill">
+            <div class="cx-scard" id="cx-scard">
+              <div class="cx-sbezel">
+                <div class="cx-shair"><div class="cx-sart"><img id="cx-s-img" src="assets/goku_atk.jpg" alt="기술 컷"></div></div>
+              </div>
+            </div>
+            <div class="cx-sinfo">
+              <div class="cx-sover" id="cx-s-over"><i class="cx-dia"></i><span id="cx-s-label">기술 1</span></div>
+              <h3 class="cx-sname" id="cx-s-name">계왕권 러시!</h3>
+              <div class="cx-chips">
+                <span class="cx-chip-type" id="cx-s-type">러시</span>
+                <span class="cx-chip-dmg"><small>데미지</small><b id="cx-s-dmg">16 ~ 21</b></span>
+              </div>
+              <p class="cx-sdesc" id="cx-s-desc"></p>
+              <div class="cx-dgauge">
+                <div class="cx-dg-top"><span>데미지 범위</span><span>최대 40</span></div>
+                <div class="cx-dg-track"><div class="cx-dg-fill" id="cx-s-fill"></div></div>
+                <div class="cx-dg-scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+              </div>
+              <button class="cx-back-base" id="cx-back-base" type="button">↵ 기본 컷으로</button>
+            </div>
+          </section>
+        </main>
+        <div class="cx-skills" id="cx-skills"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== REWARD SHOP OVERLAY (v2 dark glass editorial) ========== -->
   <div class="shop-overlay" id="shop-overlay" aria-hidden="true">
     <div class="shop-bg" aria-hidden="true"></div>
@@ -4232,8 +4456,8 @@ button:active {
       dark: '#ca8a04',
       skills: [
         { name: '마섬광!', kind: 'beam', min: 16, max: 22, color: '#fde047', dark: '#ca8a04', atkImg: 'assets/gohan_atk.jpg?v=cut3', pos: 'center 22%' },
-        { name: '초에네르기파!!', kind: 'beam', min: 20, max: 25, color: '#60a5fa', dark: '#1d4ed8', atkImg: 'assets/gohan_kame_atk.jpg?v=cut3', pos: 'center 22%' },
-        { name: '분노의 킥!!!', kind: 'rush', ult: true, min: 27, max: 33, color: '#f472b6', dark: '#be185d', atkImg: 'assets/gohan_beast_atk.jpg?v=cut3', pos: 'center 24%' }
+        { name: '분노의 킥!', kind: 'rush', min: 20, max: 25, color: '#f472b6', dark: '#be185d', atkImg: 'assets/gohan_beast_atk.jpg?v=cut3', pos: 'center 24%' },
+        { name: '초에네르기파!!!', kind: 'beam', ult: true, min: 27, max: 33, color: '#60a5fa', dark: '#1d4ed8', atkImg: 'assets/gohan_kame_atk.jpg?v=cut3', pos: 'center 22%' }
       ]
     },
     {
@@ -4245,8 +4469,8 @@ button:active {
       dark: '#15803d',
       skills: [
         { name: '폭렬마파!', kind: 'orb', min: 17, max: 22, color: '#4ade80', dark: '#15803d', atkImg: 'assets/piccolo_grenade_atk.jpg', pos: 'center 22%' },
-        { name: '마관광살포!!', kind: 'drill', min: 21, max: 26, color: '#facc15', dark: '#7e22ce', atkImg: 'assets/piccolo_atk.jpg', pos: 'center 22%' },
-        { name: '마족 초스매시!!!', kind: 'rush', ult: true, min: 27, max: 32, color: '#34d399', dark: '#047857', atkImg: 'assets/piccolo_smash_atk.jpg', pos: 'center 22%' }
+        { name: '마족 초스매시!', kind: 'rush', min: 21, max: 26, color: '#34d399', dark: '#047857', atkImg: 'assets/piccolo_smash_atk.jpg', pos: 'center 22%' },
+        { name: '마관광살포!!!', kind: 'drill', ult: true, min: 27, max: 32, color: '#facc15', dark: '#7e22ce', atkImg: 'assets/piccolo_atk.jpg', pos: 'center 22%' }
       ]
     },
     {
@@ -4392,7 +4616,7 @@ button:active {
         { w: 'h', t: '만만한 상대가 아니야… 끝까지 가자!' }
       ],
       ultHero: '원기옥!!!',
-      ultEnemy: '마족 초스매시!!!',
+      ultEnemy: '마관광살포!!!',
       win: [
         { w: 'h', t: '이겼다! 피콜로, 이제 나쁜 짓은 그만두자!' },
         { w: 'e', t: '흥… 네 실력은 진짜였군. 다음엔 내가 이기고 말 거다!' }
@@ -10018,10 +10242,253 @@ window.__V4_MASKS = {
     };
   })();
 
+
+  // ==================== CHARACTER SKILL CODEX · 캐릭터 기술 도감 ====================
+  // Dark-glass codex overlay opened from the lobby roster header ("기술 도감 ›").
+  // Copy is the user-approved text verbatim; damage ranges are read live from CHARACTERS so they never drift.
+  const Codex = (function () {
+    const COPY = {
+      goku: {
+        bio: '강한 상대를 만날수록 가슴이 뛰는 지구 최강의 사이어인!',
+        desc: [
+          '몸이 붉게 타오르며 전력으로 몰아치는 연속 공격!',
+          '모은 기를 한곳에 모아 쏘아내는 손오공의 대표 필살기!',
+          '온 세상의 기를 모아 던지는 지구 최강의 한 방!'
+        ]
+      },
+      vegeta: {
+        bio: '자존심 강한 사이어인 왕자, 누구에게도 지는 걸 참지 못한다!',
+        desc: [
+          '손끝에 압축한 푸른 에너지 구체를 쏘아낸다!',
+          '공중에서 몸을 활처럼 젖혀 양손을 내리찍는 왕자다운 강습!',
+          '보라빛 번개를 휘감은 베지터의 최종 필살 빔!'
+        ]
+      },
+      gohan: {
+        bio: '과학자를 꿈꾸는 평화주의자지만, 분노하면 엄청난 잠재력이 깨어난다!',
+        desc: [
+          '두 손바닥으로 황금빛 섬광을 쏘아내는 빠른 빔!',
+          '보랏빛 기운으로 날아드는 초강력 발차기!',
+          '한층 더 커진 푸른 에네르기파! 정면으로 밀어붙인다.'
+        ]
+      },
+      piccolo: {
+        bio: '사악한 마족이었지만 오반을 가르치며 동료애를 배운 전사!',
+        desc: [
+          '손에 모은 초록 기를 폭발 구체로 발사!',
+          '온몸을 불태워 날리는 마족의 일격!',
+          '손끝에서 쏟아지는 나선형 드릴 빔!'
+        ]
+      },
+      trunks: {
+        bio: '미래에서 온 차분한 검술 전사, 참격이 특기!',
+        desc: [
+          '두 손으로 불꽃 에너지를 쏘아내는 폭발 공격!',
+          '빛나는 검으로 그어내는 정확한 일도!',
+          '모든 희망을 검에 담아 날리는 최후의 참격!'
+        ]
+      },
+      frieza: {
+        bio: '온 우주를 공포에 떨게 하는 냉혹한 은하의 황제!',
+        desc: [
+          '손끝에서 스치는 자비 없는 레이저 빔!',
+          '손 위로 떠오르는 보랏빛 소용돌이 구체!',
+          '풀파워의 보랏빛 기운으로 거대한 원반을 던진다!'
+        ]
+      }
+    };
+    const ACCENTS = {
+      goku: ['#38bdf8', 'rgba(56, 189, 248, .34)'],
+      vegeta: ['#a855f7', 'rgba(168, 85, 247, .36)'],
+      gohan: ['#facc15', 'rgba(250, 204, 21, .34)'],
+      piccolo: ['#22c55e', 'rgba(34, 197, 94, .34)'],
+      trunks: ['#22d3ee', 'rgba(34, 211, 238, .34)'],
+      frieza: ['#ec4899', 'rgba(236, 72, 153, .36)']
+    };
+    // game kind → codex type label + palette
+    const TYPES = {
+      rush: { label: '러시', cls: 'rush' },
+      beam: { label: '빔', cls: 'beam' },
+      laser: { label: '빔', cls: 'beam' },
+      drill: { label: '빔', cls: 'beam' },
+      orb: { label: '에너지볼', cls: 'orb' },
+      spirit: { label: '에너지볼', cls: 'orb' },
+      slash: { label: '참격', cls: 'slash' }
+    };
+    // 데스 소서!!! only — Frieza's ultimate is a disc (원반), not a slash
+    const TYPE_OVERRIDE = { frieza: { 2: { label: '원반', cls: 'disc' } } };
+    const MAXDMG = 40;
+    const TYPE_CLASSES = ['cxt-rush', 'cxt-beam', 'cxt-orb', 'cxt-slash', 'cxt-disc'];
+    const cx = { open: false, ci: 0, mode: 'base', skill: 0 };
+    let builtFor = -1;
+
+    const el = (id) => document.getElementById(id);
+
+    function typeOf(c, s, i) {
+      const o = TYPE_OVERRIDE[c.id];
+      if (o && o[i]) return o[i];
+      return TYPES[s.kind] || TYPES.beam;
+    }
+    function labelOf(s, i) { return s.ult ? '궁극기' : (i === 0 ? '기술 1' : '기술 2'); }
+    function copyOf(c) { return COPY[c.id] || { bio: '', desc: ['', '', ''] }; }
+
+    function buildChars() {
+      const bar = el('cx-chars');
+      if (!bar) return;
+      bar.innerHTML = '';
+      CHARACTERS.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cx-cb';
+        b.dataset.ci = String(i);
+        b.setAttribute('aria-label', c.name + ' 기술 보기');
+        b.innerHTML = '<span class="cx-cb-th"><img src="' + c.img + '" alt=""></span><span class="cx-cb-n">' + c.name + '</span>';
+        b.addEventListener('click', () => {
+          playSfx('tap');
+          if (i !== cx.ci) { cx.ci = i; cx.mode = 'base'; cx.skill = 0; }
+          else if (cx.mode !== 'base') { cx.mode = 'base'; }
+          render();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    function buildSkills() {
+      const c = CHARACTERS[cx.ci];
+      const wrap = el('cx-skills');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      c.skills.forEach((s, i) => {
+        const t = typeOf(c, s, i);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cx-sk' + (s.ult ? ' cx-sk-ult' : '') + (s.name.length >= 9 ? ' long' : '');
+        b.dataset.si = String(i);
+        b.setAttribute('aria-label', s.name + ' 기술 설명 보기');
+        b.innerHTML = '<span class="cx-sk-in">' +
+          '<span class="cx-sk-top"><span class="cx-sk-lab">' + (s.ult ? '<i class="cx-dia"></i>' : '') + labelOf(s, i) + '</span><span class="cx-sk-dmg">' + s.min + '~' + s.max + '</span></span>' +
+          '<span class="cx-sk-name">' + s.name + '</span>' +
+          '<span class="cx-sk-foot"><span class="cx-tmini">' + t.label + '</span></span>' +
+          '</span>';
+        b.addEventListener('click', () => {
+          playSfx('tap');
+          if (cx.mode === 'skill' && cx.skill === i) { cx.mode = 'base'; }
+          else { cx.mode = 'skill'; cx.skill = i; }
+          render();
+        });
+        wrap.appendChild(b);
+      });
+      builtFor = cx.ci;
+    }
+
+    function render() {
+      const root = el('codex-overlay');
+      if (!root) return;
+      const c = CHARACTERS[cx.ci];
+      const cp = copyOf(c);
+      const acc = ACCENTS[c.id] || [c.color || '#38bdf8', 'rgba(56, 189, 248, .34)'];
+      root.style.setProperty('--cx-acc', acc[0]);
+      root.style.setProperty('--cx-acc-soft', acc[1]);
+
+      // character bar
+      Array.prototype.forEach.call(el('cx-chars').children, (b, i) => {
+        const on = i === cx.ci;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      // skill cards are rebuilt whenever the character changes
+      if (builtFor !== cx.ci) buildSkills();
+      Array.prototype.forEach.call(el('cx-skills').children, (b, i) => {
+        const on = cx.mode === 'skill' && cx.skill === i;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      // stage palette follows the shown skill (base portrait uses the char's first skill palette)
+      const shownIdx = cx.mode === 'skill' ? cx.skill : 0;
+      const shownSkill = c.skills[shownIdx] || c.skills[0];
+      root.classList.remove.apply(root.classList, TYPE_CLASSES);
+      root.classList.add('cxt-' + typeOf(c, shownSkill, shownIdx).cls);
+
+      // crossfade between the 3:4 base portrait and the 16:9 skill cut
+      const inSkill = cx.mode === 'skill';
+      el('cx-view-portrait').classList.toggle('on', !inSkill);
+      el('cx-view-skill').classList.toggle('on', inSkill);
+
+      // base portrait
+      const pImg = el('cx-p-img');
+      if (pImg.getAttribute('src') !== c.img) pImg.setAttribute('src', c.img);
+      pImg.alt = c.name;
+      el('cx-p-name').textContent = c.name;
+      el('cx-p-bio').textContent = cp.bio || '';
+
+      // skill cut
+      const si = cx.skill;
+      const s = c.skills[si] || c.skills[0];
+      const st = typeOf(c, s, si);
+      el('cx-scard').className = 'cx-scard' + (s.ult ? ' ult' : '');
+      const sImg = el('cx-s-img');
+      if (sImg.getAttribute('src') !== s.atkImg) sImg.setAttribute('src', s.atkImg);
+      sImg.style.objectPosition = s.pos || 'center 22%';
+      sImg.alt = s.name;
+      el('cx-s-over').className = 'cx-sover' + (s.ult ? '' : ' normal');
+      el('cx-s-label').textContent = labelOf(s, si);
+      el('cx-s-name').className = 'cx-sname' + (s.ult ? ' ult' : '');
+      el('cx-s-name').textContent = s.name;
+      el('cx-s-type').textContent = st.label;
+      el('cx-s-dmg').textContent = s.min + ' ~ ' + s.max;
+      el('cx-s-desc').textContent = (cp.desc && cp.desc[si]) || '';
+      const fill = el('cx-s-fill');
+      fill.style.left = (s.min / MAXDMG * 100).toFixed(2) + '%';
+      fill.style.width = ((s.max - s.min) / MAXDMG * 100).toFixed(2) + '%';
+    }
+
+    function open() {
+      const root = el('codex-overlay');
+      if (!root) return;
+      const curId = LS.get('dmb_p1_char', 'goku');
+      const cur = CHARACTERS.findIndex(c => c.id === curId);
+      cx.ci = cur >= 0 ? cur : 0;
+      cx.mode = 'base';
+      cx.skill = 0;
+      cx.open = true;
+      root.classList.add('show');
+      root.setAttribute('aria-hidden', 'false');
+      render();
+      const sc = el('cx-scroll');
+      if (sc) sc.scrollTop = 0;
+    }
+    function close() {
+      const root = el('codex-overlay');
+      if (!root) return;
+      cx.open = false;
+      root.classList.remove('show');
+      root.setAttribute('aria-hidden', 'true');
+    }
+
+    function init() {
+      buildChars();
+      const btn = el('btn-codex');
+      if (btn) btn.addEventListener('click', () => { playSfx('tap'); open(); });
+      const cl = el('cx-close');
+      if (cl) cl.addEventListener('click', () => { playSfx('tap'); close(); });
+      const back = el('cx-back-base');
+      if (back) back.addEventListener('click', () => { playSfx('tap'); cx.mode = 'base'; render(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cx.open) close();
+      });
+    }
+
+    return { init, open, close, _t: { state: cx, render, COPY, TYPE_OVERRIDE, typeOf } };
+  })();
+  window.__CODEX = Codex;
+
   // Boot
   window.__REWARD = Reward;
   initLianChar();
   Reward.init();
+  Codex.init();
   renderLobby();
   updateProfileAvatar();
 })();
